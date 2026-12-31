@@ -72,7 +72,7 @@ test.describe('SpeakQuick Landing Page', () => {
     await expect(fullVersion).toBeVisible();
     
     // Check for price
-    const price = page.getByText(/\$38/i);
+    const price = page.getByText(/€38/i);
     await expect(price).toBeVisible();
   });
 

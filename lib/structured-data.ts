@@ -133,7 +133,7 @@ export function buildSoftwareApplicationJsonLd(): Record<string, unknown> {
     offers: {
       '@type': 'Offer',
       price: '38',
-      priceCurrency: 'USD',
+      priceCurrency: 'EUR',
     },
     publisher: {
       '@type': 'Organization',
