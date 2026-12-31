@@ -3,13 +3,17 @@ import type { Copy } from '../copy/types';
 import Base from '../layouts/Base.astro';
 import { appData } from '../lib/site';
 import Footer from './Footer.astro';
+import Ai from './landing/Ai.astro';
 import End from './landing/End.astro';
 import Hero from './landing/Hero.astro';
+import Languages from './landing/Languages.astro';
 import Long from './landing/Long.astro';
 import Price from './landing/Price.astro';
 import Privacy from './landing/Privacy.astro';
 import Questions from './landing/Questions.astro';
+import Recordings from './landing/Recordings.astro';
 import Said from './landing/Said.astro';
+import Small from './landing/Small.astro';
 import Speed from './landing/Speed.astro';
 import Texts from './landing/Texts.astro';
 interface Props { copy: Copy }
@@ -22,7 +26,11 @@ const other = copy.lang === 'de' ? '/' : '/de';
     <Said copy={copy} />
     <Speed copy={copy} />
     <Long copy={copy} />
+    <Recordings copy={copy} />
+    <Ai copy={copy} />
     <Texts copy={copy} />
+    <Small copy={copy} />
+    <Languages copy={copy} />
     <Privacy copy={copy} />
     <Price copy={copy} />
     <Questions copy={copy} />

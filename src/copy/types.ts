@@ -1,3 +1,5 @@
+import type { Kind } from '../lib/languages';
+
 /** Words that differ between Windows (two keys) and a Mac (one key). Both are in the page, CSS shows one. */
 export type Both = { win: string; mac: string };
 type Lines = [string, string];
@@ -27,6 +29,23 @@ export interface Copy {
   };
   speed: { title: Lines } & Record<'text' | 'spoken' | 'typed' | 'window' | 'message' | 'typedText', string>;
   long: { title: Lines; text: Both; window: string; speech: string };
+  recordings: {
+    title: Lines; text: string; formats: string;
+    /** The first one becomes the text in the window. */
+    files: [name: string, kind: string][];
+    window: string; speech: string[];
+  };
+  ai: {
+    title: Lines; text: string; quote: [text: string, out?: boolean][];
+    mail: { title: string; text: string };
+    chat: Record<'title' | 'them' | 'you', string>;
+    other: { title: string; text: string; lang: string };
+    /** Under the three windows: where, and the tone it has there. */
+    tones: [where: string, tone: string][];
+    note: Both;
+  };
+  small: Record<'undo' | 'quiet' | 'keys' | 'keep' | 'bar', [title: string, text: string]>;
+  languages: { title: Lines; text: string; legend: Record<Kind, [mark: string, meaning: string]> };
   texts: {
     title: Lines; text: string;
     days: [day: string, texts: [time: string, text: string, app: string][]][];

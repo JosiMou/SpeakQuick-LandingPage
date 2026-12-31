@@ -1,0 +1,86 @@
+---
+import type { Copy } from '../../copy/types';
+import Cursor from '../Cursor.astro';
+import Os from '../Os.astro';
+import Window from '../Window.astro';
+interface Props { copy: Copy }
+const { ai } = Astro.props.copy;
+// On a phone the voice comes in from the left. The further left, the older: wide screens see more of it.
+const waves = Array.from({ length: 13 }, (_, i) => `S${i * 37 + 22} ${i % 2 ? 12 : 72} ${i * 37 + 38} ${i % 2 ? 12 : 72}`).join('');
+---
+<section class="ai">
+  <div class="stage">
+    <div class="words">
+      <h2>{ai.title[0]} <br />{ai.title[1]}</h2>
+      <p>{ai.text}</p>
+    </div>
+    <p class="quote">{ai.quote.map(([text, out]) => out ? <s>{text}</s> : text)}</p>
+    <svg class="across" viewBox="0 0 1440 150" aria-hidden="true">
+      <defs><linearGradient id="tones-across" gradientUnits="userSpaceOnUse" x2="1000"><stop stop-color="#12100F" stop-opacity="0" /><stop offset=".07" stop-color="#12100F" /><stop offset=".12" stop-color="#12100F" /><stop offset=".215" stop-color="#FF5B1A" /></linearGradient></defs>
+      <path d="M-20 62C-4 62 2 26 20 26S44 98 62 98S84 34 102 34S124 86 142 86S162 46 178 46S198 62 218 62H1112A50 50 0 0 1 1162 112V150" stroke="url(#tones-across)" />
+      <path d="M228 62A50 50 0 0 1 278 112V150M670 62A50 50 0 0 1 720 112V150" stroke="#FF5B1A" />
+    </svg>
+    <div class="windows">
+      <svg class="down" viewBox="0 0 700 112" width="700" height="112" aria-hidden="true">
+        <defs><linearGradient id="tones-down" gradientUnits="userSpaceOnUse" x2="700"><stop stop-color="#12100F" stop-opacity="0" /><stop offset=".3" stop-color="#12100F" /><stop offset=".62" stop-color="#12100F" /><stop offset=".78" stop-color="#FF5B1A" /></linearGradient></defs>
+        <path d={`M0 42${waves}S504 30 519 30S540 42 556 42H626A36 36 0 0 1 662 78V112`} stroke="url(#tones-down)" />
+      </svg>
+      <div class="one">
+        <Window title={ai.mail.title} day><p class="text">{ai.mail.text}<br /><Cursor size={1.3} paper /></p></Window>
+        <p class="tone">{ai.tones[0][0]}: <b>{ai.tones[0][1]}</b></p>
+      </div>
+      <div class="one">
+        <Window title={ai.chat.title} night day><div class="talk"><p>{ai.chat.them}</p><p class="you">{ai.chat.you}</p></div></Window>
+        <p class="tone">{ai.tones[1][0]}: <b>{ai.tones[1][1]}</b></p>
+      </div>
+      <div class="one">
+        <Window title={ai.other.title} day lang={ai.other.lang}><p class="text">{ai.other.text}<br /><Cursor size={1.3} paper /></p></Window>
+        <p class="tone">{ai.tones[2][0]}: <b>{ai.tones[2][1]}</b></p>
+      </div>
+    </div>
+    <p class="note"><Os text={ai.note} /></p>
+  </div>
+</section>
+<style>
+  .ai { position: relative; overflow: clip; background: radial-gradient(120% 34% at 50% 58%, #eac9a8b3, #ead9c566 50%, #ead9c500), var(--paper); color: var(--ink-text); }
+  .stage { padding: 72px var(--side); }
+  .words { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
+  h2 { color: var(--ink); font-size: clamp(38px, 11.3vw, 64px); line-height: 1.04; letter-spacing: -.04em; }
+  h2:lang(de) { font-size: clamp(32px, 9.3vw, 60px); }
+  .quote { max-width: 620px; margin-top: 40px; color: var(--ink); font-size: 28px; font-weight: 500; line-height: 38px; letter-spacing: -.02em; }
+  s { color: var(--cursor-on-paper); text-decoration-thickness: 1px; }
+  svg { fill: none; stroke-width: 5; stroke-linecap: round; }
+  .across { display: none; }
+  .windows { position: relative; display: flex; flex-direction: column; gap: 30px; max-width: 480px; padding-top: 112px; }
+  .down { position: absolute; right: 0; top: 0; max-width: none; stroke-linecap: butt; }
+  .one { position: relative; }
+  /* The line goes on behind each window to the next one. */
+  .one:not(:last-child)::after { content: ''; position: absolute; right: 35.5px; bottom: -30px; width: 5px; height: 66px; background: var(--cursor); }
+  .ai :global(.window) { min-height: 150px; }
+  .text { padding: 18px 18px 20px; color: var(--ink); font-size: 18px; font-weight: 500; line-height: 28px; }
+  .text :global(.cursor) { margin-top: .1em; vertical-align: -.3em; }
+  .talk { display: flex; flex-direction: column; gap: 10px; padding: 16px 14px; color: var(--paper); font-size: 16px; line-height: 24px; }
+  .talk p { align-self: flex-start; padding: 8px 14px; border-radius: 18px; background: #3a332e; }
+  .talk .you { align-self: flex-end; max-width: 76%; background: #ede4db; color: var(--ink); }
+  .tone { margin-top: 12px; font-size: 16px; line-height: 24px; }
+  b { color: var(--ink); font-weight: 600; }
+  .note { max-width: 620px; margin-top: 32px; font-size: 16px; line-height: 25px; }
+  @media (min-width: 1100px) {
+    .ai { background: radial-gradient(calc(750 * var(--u)) calc(550 * var(--u)) at calc(50vw - 230 * var(--u)) calc(790 * var(--u)), #eac9a8b3, #ead9c566 50%, #ead9c500), var(--paper); }
+    .stage { width: calc(1440 * var(--u)); margin: auto; padding: calc(112 * var(--u)) calc(72 * var(--u)) calc(84 * var(--u)); }
+    .words { flex-direction: row; justify-content: space-between; gap: 0; max-width: none; font-size: max(17px, calc(20 * var(--u))); line-height: 1.6; }
+    .words p { width: calc(440 * var(--u)); padding-top: calc(10 * var(--u)); }
+    h2, h2:lang(de) { font-size: calc(72 * var(--u)); line-height: calc(74 * var(--u)); white-space: nowrap; }
+    .quote { max-width: none; margin-top: calc(92 * var(--u)); font-size: calc(46 * var(--u)); line-height: calc(60 * var(--u)); letter-spacing: -.025em; }
+    .down, .one::after { display: none; }
+    .across { display: block; width: calc(1440 * var(--u)); height: calc(150 * var(--u)); margin: calc(18 * var(--u)) calc(-72 * var(--u)) 0; stroke-width: 6; }
+    .windows { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(30 * var(--u)); max-width: none; padding: 0; }
+    .ai :global(.window) { height: calc(214 * var(--u)); min-height: 0; }
+    .text { padding: calc(26 * var(--u)); font-size: calc(22 * var(--u)); line-height: calc(33 * var(--u)); letter-spacing: -.01em; }
+    .talk { gap: calc(12 * var(--u)); padding: calc(20 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(25 * var(--u)); }
+    .talk p { padding: calc(10 * var(--u)) calc(16 * var(--u)); }
+    .talk .you { max-width: calc(278 * var(--u)); }
+    .tone { margin-top: calc(20 * var(--u)); font-size: max(15px, calc(17 * var(--u))); }
+    .note { max-width: calc(900 * var(--u)); margin-top: calc(48 * var(--u)); font-size: max(15px, calc(17 * var(--u))); line-height: 1.6; }
+  }
+</style>

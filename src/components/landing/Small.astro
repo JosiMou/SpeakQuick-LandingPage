@@ -1,0 +1,70 @@
+---
+import type { Copy } from '../../copy/types';
+interface Props { copy: Copy }
+const { small } = Astro.props.copy;
+---
+<section class="small">
+  <div class="list">
+    <div class="one">
+      <div class="piece" aria-hidden="true" lang="en"><div class="bar done">
+        <svg width="10" height="26" viewBox="0 0 10.4 26"><path d="M1.5 1.5H8.9M1.5 24.5H8.9M5.2 1.5V24.5" stroke="#FF5B1A" stroke-width="2.6" /></svg>
+        Text inserted <b>Undo</b>
+      </div></div>
+      <h3>{small.undo[0]}</h3><p>{small.undo[1]}</p>
+    </div>
+    <div class="one">
+      <div class="piece" aria-hidden="true"><svg width="210" height="48" viewBox="0 0 210 48">
+        <path d="M3 18H11L22 8V40L11 30H3Z" stroke="#FAF6F1" stroke-width="3" />
+        <path d="M33 18L45 30M45 18L33 30" stroke="#FF5B1A" stroke-width="3" />
+        <path d="M66 24H204" stroke="#FFECE0" stroke-opacity=".22" stroke-width="6" />
+        <circle cx="68" cy="24" r="10" fill="#FAF6F1" />
+      </svg></div>
+      <h3>{small.quiet[0]}</h3><p>{small.quiet[1]}</p>
+    </div>
+    <div class="one">
+      <div class="piece" aria-hidden="true" lang="en"><kbd class="on-win">Ctrl</kbd><kbd class="on-mac">⌥ Option</kbd><kbd>Space</kbd></div>
+      <h3>{small.keys[0]}</h3><p>{small.keys[1]}</p>
+    </div>
+    <div class="one">
+      <div class="piece keep" aria-hidden="true" lang="en"><span>For a year</span>
+        <span class="now">For a month <svg width="16" height="13" viewBox="0 0 16 13"><path d="M2 7L6 11L14 2" stroke="#FF5B1A" stroke-width="2.6" /></svg></span>
+        <span>Don’t keep any</span></div>
+      <h3>{small.keep[0]}</h3><p>{small.keep[1]}</p>
+    </div>
+    <div class="one">
+      <div class="piece bars" aria-hidden="true" lang="en">
+        <div class="bar tiny"><svg width="28" height="20" viewBox="0 0 28 20"><path d="M2 8C5 8 5 14 8.5 14S12 7 16 7" stroke="#ECE4DC" stroke-width="3" /><path d="M21 2H26M21 18H26M23.5 2V18" stroke="#FF5B1A" stroke-width="2.4" /></svg></div>
+        <div class="bar"><svg width="66" height="28" viewBox="0 0 66 28"><path d="M3 19C9 19 10 8 17 8S25 20 32 20S41 9 50 9" stroke="#ECE4DC" stroke-width="4.5" /><path d="M57 2H65M57 26H65M61 2V26" stroke="#FF5B1A" stroke-width="3.2" /></svg> Listening</div>
+      </div>
+      <h3>{small.bar[0]}</h3><p>{small.bar[1]}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .small { padding: 0 var(--side) 84px; background: var(--night); font-size: 17px; line-height: 26px; }
+  .list { display: grid; gap: 44px 32px; }
+  .piece { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 18px; }
+  svg { flex: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  h3 { margin-bottom: 4px; color: var(--paper); font-size: 20px; line-height: 28px; letter-spacing: -.01em; }
+  .bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 22px 0 20px; border-radius: 99px; color: var(--paper); font-size: 15px; font-weight: 500; white-space: nowrap; background: radial-gradient(circle 66px at 42% 50%, #ff5b1a80, #ff5b1a00), var(--panel); box-shadow: inset 0 0 0 1px #ffece033; }
+  .tiny { height: 34px; padding: 0 15px; background: radial-gradient(circle 34px at 68% 50%, #ff5b1a80, #ff5b1a00), var(--panel); }
+  .done { padding: 0 5px 0 18px; background: var(--panel); }
+  .done b { padding: 6px 16px; border-radius: 99px; background: var(--paper); color: var(--ink); font-weight: 600; }
+  kbd { padding: 8px 16px 10px; border-radius: 9px; background: linear-gradient(#4a423c, #2f2925); box-shadow: 0 3px #0b0a09, inset 0 1px #ffece02e; color: var(--paper); font: inherit; font-size: 16px; font-weight: 500; line-height: 24px; }
+  .keep, .bars { flex-direction: column; align-items: flex-start; }
+  .keep { gap: 0; color: var(--quiet); font-size: 16px; }
+  .keep span { width: 200px; padding: 5px 14px; }
+  .keep .now { display: flex; align-items: center; justify-content: space-between; padding-block: 6px; border-radius: 10px; background: #2c2521; box-shadow: inset 0 0 0 1px #ffece033; color: var(--paper); font-weight: 500; }
+  @media (min-width: 700px) {
+    .list { grid-template-columns: repeat(2, 1fr); }
+    .piece { height: 110px; justify-content: flex-start; }
+    .keep, .bars { justify-content: flex-end; }
+  }
+  @media (min-width: 1100px) {
+    .small { padding: calc(20 * var(--u)) var(--edge) calc(120 * var(--u)); }
+    .list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(40 * var(--u)); }
+    .piece { margin-bottom: 26px; }
+  }
+  /* The pieces keep their size, so a narrow computer screen gets less room between them. */
+  @media (min-width: 1100px) and (max-width: 1279px) { .list { gap: 20px; } .done { gap: 8px; padding-left: 12px; } .done b { padding-inline: 12px; } .keep span { width: 170px; } .piece > svg { width: 170px; } }
+</style>

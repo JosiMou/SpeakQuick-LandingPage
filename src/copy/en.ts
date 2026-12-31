@@ -54,6 +54,39 @@ export const en: Copy = {
     window: 'Speech for Grandma’s 80th',
     speech: 'Dear Grandma, I was told to keep this short, so I practised with a stopwatch and failed every time. When I was seven you taught me how to make dumplings. You never told me how much flour. You said the dough would let me know, and I have been waiting for a dough to speak to me ever since. You kept every drawing I ever gave you, even the horse that looked like a table. Last week I found it on your fridge again, thirty years later, next to the one from my daughter. Hers looks like a horse. So this is what I wanted to say. Thank you for the dumplings, for the fridge, and for never once telling me it was a table.',
   },
+  recordings: {
+    title: ['Turn recordings', 'into text.'],
+    text: 'Drop in a voice memo, an interview or a video. An hour of speech takes about 75 seconds on an M5 Mac, and the file stays on your computer.',
+    formats: 'Opens m4a, mp3, wav, flac, ogg, mp4, mov and more. A longer pause starts a new paragraph. It doesn’t mark who is speaking.',
+    files: [['Interview with Jonas.m4a', 'Sound, 42:10'], ['Lecture 4.mp3', 'Sound, 1:28:05'], ['Mum’s birthday.mov', 'Video, 6:20']],
+    window: 'Interview with Jonas',
+    speech: ['How did you end up building boats? Your family had a bakery.', 'By accident, really. A customer needed a hand with an old dinghy, and I said I’d come by for one afternoon. I stayed the whole summer.', 'And the bakery?', 'My sister runs it now. She’s better at getting up at three in the morning than I ever was. I still bring the bread to the yard on Fridays, so nobody there complains.'],
+  },
+  ai: {
+    title: ['Casual in chats.', 'Formal in emails.'],
+    text: 'Connect an AI and it tidies up what you said. Pick a tone for each app, or have it written in another language.',
+    quote: [['“'], ['Um, so', true], [' I think '], ['we should,', true], [' we should meet on '], ['Tuesday, no, wait,', true], [' Wednesday at three.”']],
+    mail: { title: 'Re: Plans for the kitchen', text: 'I suggest that we meet on Wednesday at three o’clock.' },
+    chat: { title: 'Mira', them: 'When do we look at the tiles?', you: 'How about we meet on Wednesday at three?' },
+    other: { title: 'Obra de la cocina', text: 'Creo que deberíamos vernos el miércoles a las tres.', lang: 'es' },
+    tones: [['Emails', 'Formal'], ['Chats', 'Friendly'], ['Browser', 'Spanish']],
+    note: {
+      win: 'It’s off until you choose an AI. Free ones run on your computer: Ollama or LM Studio. Or use your own account at OpenAI or Anthropic. Then your texts go there, your voice never does.',
+      mac: 'It’s off until you choose an AI. Free ones run on your computer: Apple’s (macOS 26), Ollama or LM Studio. Or use your own account at OpenAI or Anthropic. Then your texts go there, your voice never does.',
+    },
+  },
+  small: {
+    undo: ['Take it back', 'One click removes the text you just spoke.'],
+    quiet: ['Quiet while you speak', 'Music goes off when you start and comes back when you stop.'],
+    keys: ['Your own keys', 'Pick the keys you hold down to speak.'],
+    keep: ['Texts that expire', 'Keep them for good, for a while, or not at all.'],
+    bar: ['A bar you can shrink', 'Three sizes, three looks, or hidden.'],
+  },
+  languages: {
+    title: ['Speak any of', '78 languages.'],
+    text: 'Choose the ones you speak, and SpeakQuick hears which one it is. Five are there from the start, the others are a small download each.',
+    legend: { start: ['Orange', 'there from the start'], mistakes: ['Dotted', 'makes more mistakes'], untested: ['Grey', 'not tested yet'] },
+  },
   texts: {
     title: ['Lost a text?', 'Search for it.'],
     text: 'SpeakQuick keeps everything you’ve dictated, on your computer only. Copy it again, or delete it.',
@@ -84,7 +117,7 @@ export const en: Copy = {
     list: [
       ['Will it get every word right?', 'No, and names are the hardest. Fix a word once and it’s spelled right from then on. How well it hears you depends on your voice and microphone, so try it for 14 days first.'],
       ['What computer do I need?', 'A PC with Windows 11, or a Mac with an Apple chip and macOS 13 or newer.'],
-      ['Which languages does it write?', '78. English, French, German, Russian and Ukrainian are there from the start, the others download when you pick them. Some make more mistakes than others, and the app tells you which. If it hears the wrong language, one click writes the text again.'],
+      ['Which languages does it write?', 'The 78 in the list above. English, French, German, Russian and Ukrainian are there from the start, the others download when you pick them. Some make more mistakes than others, and the app tells you which. If it hears the wrong language, one click writes the text again.'],
       ['What happens after the 14 days?', 'Dictation stops until you buy it. Nothing is charged, because we never asked for a card. Your texts are still there.'],
       ['Can I move it to a new computer?', 'Yes. Remove the key on the old computer, then enter it on the new one.'],
       ['Does voice to text work in every app?', 'It writes wherever your cursor is: email, chats, documents, your browser. If a window won’t take the text, it’s copied for you to paste.'],

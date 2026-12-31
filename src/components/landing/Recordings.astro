@@ -1,0 +1,79 @@
+---
+import type { Copy } from '../../copy/types';
+import Cursor from '../Cursor.astro';
+import Window from '../Window.astro';
+interface Props { copy: Copy }
+const { recordings } = Astro.props.copy;
+const [first, ...others] = recordings.files;
+const voices = [
+  'M4 30C14 30 16 20 28 20S44 42 58 42S74 10 88 10S104 52 118 52S134 18 148 18S164 38 178 38S194 16 208 16S226 30 244 30',
+  'M4 30C14 30 16 14 28 14S44 48 58 48S74 20 88 20S104 40 118 40S134 8 148 8S164 50 178 50S194 24 208 24S226 32 244 32',
+];
+---
+<section class="recordings">
+  <div class="stage">
+    <div class="words">
+      <h2>{recordings.title[0]} <br />{recordings.title[1]}</h2>
+      <p>{recordings.text}</p>
+    </div>
+    <div class="files" aria-hidden="true">
+      {others.map(([name, kind], i) => (
+        <div class={`file other-${i}`}><b>{name}</b><span>{kind}</span><svg viewBox="0 0 250 60"><path d={voices[i]} stroke="#FAF6F1" stroke-width="5" /></svg></div>
+      ))}
+      <div class="file first"><b>{first[0]}</b><span>{first[1]}</span></div>
+      <!-- The voice runs out of the file and into the text: to the right on a computer, down on a phone. -->
+      <svg class="run across" viewBox="0 0 420 120">
+        <defs><linearGradient id="file-across" gradientUnits="userSpaceOnUse" x2="420"><stop offset=".45" stop-color="#FAF6F1" /><stop offset=".75" stop-color="#FF5B1A" /></linearGradient></defs>
+        <path d="M6 64C16 64 18 40 30 40S44 94 58 94S74 30 88 30S104 88 118 88S134 42 146 42S160 80 172 80S186 48 198 48S214 60 234 60H374" stroke="url(#file-across)" stroke-width="6" />
+      </svg>
+      <svg class="run down" viewBox="0 0 320 170" width="320" height="170">
+        <defs><linearGradient id="file-down" gradientUnits="userSpaceOnUse" x2="320"><stop offset=".55" stop-color="#FAF6F1" /><stop offset=".8" stop-color="#FF5B1A" /></linearGradient></defs>
+        <path d="M24 58C34 58 36 38 48 38S62 84 76 84S90 28 104 28S120 78 134 78S150 40 162 40S178 66 194 66H254A36 36 0 0 1 290 102V148" stroke="url(#file-down)" stroke-width="5" />
+      </svg>
+    </div>
+    <Window class="written" title={recordings.window}>
+      <div class="text">{recordings.speech.map((text, i) => <p>{text}{i === recordings.speech.length - 1 && <>&nbsp;<Cursor size={1.4} paper /></>}</p>)}</div>
+    </Window>
+    <p class="formats">{recordings.formats}</p>
+  </div>
+</section>
+<style>
+  .recordings { position: relative; margin-top: -1px; overflow: clip; background: radial-gradient(130% 34% at 45% 40%, #ff5b1a59, #c2410c2e 45%, #c2410c00), var(--night); }
+  .stage { display: flex; flex-direction: column; padding: 56px var(--side) 84px; }
+  .words { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
+  h2 { color: var(--paper); font-size: clamp(38px, 11.3vw, 64px); line-height: 1.04; letter-spacing: -.04em; }
+  svg { fill: none; stroke-linecap: round; }
+  .files { position: relative; width: 312px; height: 216px; margin-top: 40px; }
+  .file { position: absolute; display: flex; flex-direction: column; border-radius: 16px; font-size: 14px; line-height: 20px; }
+  .file b { color: var(--paper); font-size: 17px; line-height: 26px; font-weight: 600; white-space: nowrap; }
+  .first { left: 0; top: 12px; width: 270px; height: 156px; padding: 18px; rotate: -4deg; background: linear-gradient(160deg, #4a3a32, #2c2420); box-shadow: inset 0 0 0 1px #ffece04d, 0 30px 50px -14px #000000b3; }
+  .other-0 { left: 126px; top: 2px; width: 250px; height: 146px; rotate: 8deg; background: linear-gradient(160deg, #38302b, #231e1b); box-shadow: inset 0 0 0 1px #ffece02e, 0 30px 50px -14px #000000a6; }
+  .other-0 > *, .other-1, .across { display: none; }
+  .down { position: absolute; left: 0; top: 68px; }
+  .recordings :global(.written) { max-width: 560px; }
+  .text { display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 26px; font-size: 17px; line-height: 26px; }
+  .formats { max-width: 560px; margin-top: 22px; color: var(--quiet); font-size: 16px; line-height: 25px; }
+  @media (max-width: 699px) { .text p:last-child { display: none; } }
+  @media (min-width: 1100px) {
+    .recordings { background: radial-gradient(calc(650 * var(--u)) calc(500 * var(--u)) at calc(50vw - 350 * var(--u)) calc(560 * var(--u)), #ff5b1a59, #c2410c2e 45%, #c2410c00), var(--night); }
+    .stage { position: relative; display: block; width: calc(1440 * var(--u)); min-height: calc(920 * var(--u)); margin: auto; padding: calc(110 * var(--u)) calc(72 * var(--u)) calc(70 * var(--u)) calc(808 * var(--u)); }
+    .words { position: absolute; left: calc(72 * var(--u)); gap: calc(26 * var(--u)); width: calc(640 * var(--u)); max-width: none; font-size: max(17px, calc(20 * var(--u))); line-height: 1.6; }
+    .words p { width: calc(470 * var(--u)); }
+    h2 { font-size: calc(72 * var(--u)); line-height: calc(74 * var(--u)); white-space: nowrap; }
+    .files { position: static; height: 0; margin: 0; }
+    .file { padding: calc(22 * var(--u)); border-radius: calc(18 * var(--u)); font-size: calc(15 * var(--u)); line-height: calc(26 * var(--u)); }
+    .file b { font-size: calc(18 * var(--u)); }
+    .file svg { width: calc(250 * var(--u)); height: calc(60 * var(--u)); margin-top: calc(18 * var(--u)); opacity: .45; }
+    .first { left: calc(420 * var(--u)); top: calc(500 * var(--u)); width: calc(320 * var(--u)); height: calc(190 * var(--u)); }
+    .first b { font-size: calc(19 * var(--u)); }
+    .other-0 { left: calc(272 * var(--u)); top: calc(690 * var(--u)); width: calc(300 * var(--u)); height: calc(176 * var(--u)); rotate: 7deg; z-index: 1; }
+    .other-0 > * { display: block; }
+    .other-1 { display: flex; left: calc(40 * var(--u)); top: calc(640 * var(--u)); width: calc(300 * var(--u)); height: calc(176 * var(--u)); rotate: -11deg; background: linear-gradient(160deg, #2e2824, #1e1a18); box-shadow: inset 0 0 0 1px #ffece026, 0 30px 50px -14px #000000a6; }
+    .other-1 svg { opacity: .28; }
+    .down { display: none; }
+    .across { display: block; position: absolute; left: calc(446 * var(--u)); top: calc(572 * var(--u)); width: calc(420 * var(--u)); }
+    .recordings :global(.written) { position: relative; max-width: none; min-height: calc(640 * var(--u)); }
+    .text { gap: calc(20 * var(--u)); padding: calc(34 * var(--u)) calc(40 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(32 * var(--u)); }
+    .formats { max-width: none; margin-top: calc(32 * var(--u)); font-size: max(15px, calc(17 * var(--u))); line-height: 1.6; }
+  }
+</style>

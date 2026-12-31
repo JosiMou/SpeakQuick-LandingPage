@@ -54,6 +54,39 @@ export const de: Copy = {
     window: 'Rede zu Omas 80. Geburtstag',
     speech: 'Liebe Oma, man hat mir gesagt, ich soll mich kurz fassen. Ich habe mit der Stoppuhr geübt und bin jedes Mal gescheitert. Als ich sieben war, hast du mir beigebracht, wie man Klöße macht. Wie viel Mehl hineinkommt, hast du nie verraten. Du hast gesagt, das sagt mir der Teig schon, und seitdem warte ich darauf, dass ein Teig mit mir spricht. Du hast jedes Bild von mir aufgehoben, sogar das Pferd, das aussah wie ein Tisch. Letzte Woche hing es wieder an deinem Kühlschrank, dreißig Jahre später, neben dem von meiner Tochter. Ihres sieht aus wie ein Pferd. Danke für die Klöße, für den Kühlschrank und dafür, dass du nie gesagt hast, dass es ein Tisch ist.',
   },
+  recordings: {
+    title: ['Aus Aufnahmen', 'wird Text.'],
+    text: 'Zieh eine Sprachmemo, ein Interview oder ein Video hinein. Für eine Stunde Sprache braucht ein M5-Mac etwa 75 Sekunden, und die Datei bleibt auf deinem Computer.',
+    formats: 'Öffnet m4a, mp3, wav, flac, ogg, mp4, mov und mehr. Nach einer längeren Pause beginnt ein neuer Absatz. Wer gerade spricht, steht nicht dabei.',
+    files: [['Interview mit Jonas.m4a', 'Ton, 42:10'], ['Vorlesung 4.mp3', 'Ton, 1:28:05'], ['Mamas Geburtstag.mov', 'Video, 6:20']],
+    window: 'Interview mit Jonas',
+    speech: ['Wie bist du zum Bootsbau gekommen? Deine Familie hatte doch eine Bäckerei.', 'Durch Zufall. Ein Kunde brauchte Hilfe mit einem alten Ruderboot, und ich habe gesagt, ich komme mal einen Nachmittag vorbei. Geblieben bin ich den ganzen Sommer.', 'Und die Bäckerei?', 'Die macht jetzt meine Schwester. Um drei Uhr aufstehen konnte sie schon immer besser als ich. Freitags bringe ich noch Brot mit in die Werft, da beschwert sich keiner.'],
+  },
+  ai: {
+    title: ['Locker im Chat.', 'Förmlich per E-Mail.'],
+    text: 'Verbinde eine KI, und sie räumt auf, was du gesagt hast. Wähle für jede App einen Ton, oder lass sie in einer anderen Sprache schreiben.',
+    quote: [['„'], ['Ähm, also', true], [' ich glaube, '], ['wir sollten,', true], [' wir sollten uns am '], ['Dienstag, nein, warte,', true], [' Mittwoch um drei treffen.“']],
+    mail: { title: 'AW: Pläne für die Küche', text: 'Ich schlage vor, dass wir uns am Mittwoch um drei Uhr treffen.' },
+    chat: { title: 'Mira', them: 'Wann schauen wir uns die Fliesen an?', you: 'Wollen wir uns am Mittwoch um drei treffen?' },
+    other: { title: 'Obra de la cocina', text: 'Creo que deberíamos vernos el miércoles a las tres.', lang: 'es' },
+    tones: [['E-Mails', 'förmlich'], ['Chats', 'freundlich'], ['Browser', 'Spanisch']],
+    note: {
+      win: 'Das ist aus, bis du eine KI auswählst. Kostenlos und auf deinem Computer laufen Ollama und LM Studio. Oder du nimmst dein eigenes Konto bei OpenAI oder Anthropic. Dann gehen deine Texte dorthin, deine Stimme nie.',
+      mac: 'Das ist aus, bis du eine KI auswählst. Kostenlos und auf deinem Computer laufen die von Apple (macOS 26), Ollama und LM Studio. Oder du nimmst dein eigenes Konto bei OpenAI oder Anthropic. Dann gehen deine Texte dorthin, deine Stimme nie.',
+    },
+  },
+  small: {
+    undo: ['Wieder weg', 'Ein Klick nimmt den Text zurück, den du gerade gesprochen hast.'],
+    quiet: ['Ruhe beim Sprechen', 'Musik geht aus, wenn du anfängst, und kommt zurück, wenn du aufhörst.'],
+    keys: ['Deine eigenen Tasten', 'Such dir aus, welche du zum Sprechen hältst.'],
+    keep: ['Texte auf Zeit', 'Behalte sie für immer, eine Weile oder gar nicht.'],
+    bar: ['Leiste nach Maß', 'Drei Größen, drei Arten, oder ganz versteckt.'],
+  },
+  languages: {
+    title: ['Sprich in', '78 Sprachen.'],
+    text: 'Wähle die aus, die du sprichst, und SpeakQuick hört, welche es gerade ist. Fünf sind von Anfang an da, die anderen sind je ein kleiner Download.',
+    legend: { start: ['Orange', 'von Anfang an da'], mistakes: ['Gepunktet', 'macht mehr Fehler'], untested: ['Grau', 'noch nicht getestet'] },
+  },
   texts: {
     title: ['Text verloren?', 'Einfach suchen.'],
     text: 'SpeakQuick hebt alles auf, was du diktiert hast, und zwar nur auf deinem Computer. Kopier es noch mal, oder lösch es.',
@@ -84,7 +117,7 @@ export const de: Copy = {
     list: [
       ['Schreibt es jedes Wort richtig?', 'Nein, und Namen sind am schwersten. Verbessere ein Wort einmal, ab dann stimmt es. Wie gut es dich versteht, hängt von deiner Stimme und deinem Mikrofon ab. Teste es deshalb erst mal 14 Tage.'],
       ['Welchen Computer brauche ich?', 'Einen PC mit Windows 11 oder einen Mac mit Apple-Chip und macOS 13 oder neuer.'],
-      ['Welche Sprachen schreibt es?', '78. Deutsch, Englisch, Französisch, Russisch und Ukrainisch sind von Anfang an da, die anderen lädt es, wenn du sie auswählst. Manche machen mehr Fehler als andere, und die App sagt dir, welche. Hört es die falsche Sprache, schreibt ein Klick den Text neu. Die App selbst ist auf Englisch.'],
+      ['Welche Sprachen schreibt es?', 'Die 78 aus der Liste oben. Deutsch, Englisch, Französisch, Russisch und Ukrainisch sind von Anfang an da, die anderen lädt es, wenn du sie auswählst. Manche machen mehr Fehler als andere, und die App sagt dir, welche. Hört es die falsche Sprache, schreibt ein Klick den Text neu. Die App selbst ist auf Englisch.'],
       ['Was passiert nach den 14 Tagen?', 'Das Diktieren hört auf, bis du die App kaufst. Abgebucht wird nichts, denn nach einer Karte haben wir nie gefragt. Deine Texte sind noch da.'],
       ['Kann ich den Computer wechseln?', 'Ja. Entferne den Schlüssel auf dem alten Computer und gib ihn auf dem neuen ein.'],
       ['Funktioniert die Spracheingabe in jeder App?', 'Es schreibt da, wo dein Cursor ist: in E-Mails, Chats, Dokumenten, im Browser. Nimmt ein Fenster den Text nicht an, ist er schon kopiert und du fügst ihn selbst ein.'],

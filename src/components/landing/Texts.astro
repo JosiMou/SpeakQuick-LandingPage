@@ -10,7 +10,7 @@ const line = Array.from({ length: 181 }, (_, i) => {
   const d = i * 2, swing = 5 * speaking(i / 180) * (0.8 + 0.5 * Math.sin(d / 47));
   return `${i ? 'L' : 'M'}${360 - d} ${(18 + swing * Math.sin(d / 8.6)).toFixed(1)}`;
 }).join('');
-const app = ['Words', 'Settings', 'Licence', 'About'];
+const app = ['Words', 'AI', 'Settings', 'Licence', 'About'];
 ---
 <section class="texts">
   <div class="stage">
