@@ -1,30 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// The tests look at the built site, served the way Cloudflare serves it.
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
-  use: {
-    baseURL: 'http://localhost:3000',
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-  },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'Mobile Chrome',
-      use: { ...devices['Pixel 5'] },
-    },
-  ],
+  reporter: 'list',
+  use: { ...devices['Desktop Chrome'], channel: 'chrome', baseURL: 'http://localhost:4398', screenshot: 'only-on-failure' },
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
+    command: 'npm run build && npx wrangler dev --port 4398 --local',
+    url: 'http://localhost:4398',
+    env: { WRANGLER_SEND_METRICS: 'false' },
   },
 });

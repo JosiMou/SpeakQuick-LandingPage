@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import { coverOf, type Article } from '../../lib/blog';
+import type { Lang } from '../../copy/blog';
+/** The picture of an article. It only repeats what the title says, so it has no text of its own. */
+interface Props { lang: Lang; article: Article; sizes: string; first?: boolean }
+const { lang, article, sizes, first = false } = Astro.props;
+---
+<Image src={coverOf(lang, article)} alt="" widths={[240, 480, 800, 1200, 1600]} sizes={sizes} quality={82} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : undefined} />
+<style>
+  img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border-radius: inherit; outline: 1px solid #ffece01c; outline-offset: -1px; }
+</style>

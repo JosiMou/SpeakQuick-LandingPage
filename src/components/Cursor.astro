@@ -1,0 +1,14 @@
+---
+/** The text cursor of the logo. Its height is the font size times `size`. */
+interface Props { size?: number; paper?: boolean; still?: boolean }
+const { size = 1.35, paper = false, still = false } = Astro.props;
+---
+<svg class:list={['cursor', { paper, still }]} viewBox="0 0 10.4 26" style={`--size:${size}`} aria-hidden="true">
+  <path d="M1.5 1.5H8.9M1.5 24.5H8.9M5.2 1.5V24.5" />
+</svg>
+<style>
+  /* After a word it sits in the line without making the line taller. */
+  .cursor { display: inline-block; vertical-align: .2em; margin-block: -.5em; height: calc(1em * var(--size)); width: auto; flex: none; fill: none; stroke: var(--cursor); stroke-width: 2.6; stroke-linecap: round; animation: blink 1.15s infinite; }
+  .paper { stroke: var(--cursor-on-paper); }
+  .still { animation: none; }
+</style>

@@ -1,0 +1,96 @@
+---
+import type { Copy } from '../../copy/types';
+import Bar from '../Bar.astro';
+import Cursor from '../Cursor.astro';
+import Downloads from '../Downloads.astro';
+import Keyboard from '../Keyboard.astro';
+import Os from '../Os.astro';
+import TopBar from '../TopBar.astro';
+import Window from '../Window.astro';
+interface Props { copy: Copy; other: string }
+const { copy, other } = Astro.props;
+const { hero } = copy;
+---
+<section class="hero">
+  <TopBar copy={copy} other={other} />
+  <div class="stage">
+    <div class="light"></div>
+    <div class="words">
+      <p class="kind">{hero.kind}</p>
+      <h1>{hero.title[0]} <br />{hero.title[1]}</h1>
+      <p class="lead"><Os text={hero.lead} /></p>
+      <Downloads copy={copy} where="top" />
+      <p class="terms">{hero.terms}</p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <Window class="inbox" title={hero.inbox.title} night>
+        {hero.inbox.mails.map(([from, time, about], i) => (
+          <div class:list={['row', { open: i === 0 }]}><b>{from}</b><i>{time}</i><span>{about}</span></div>
+        ))}
+      </Window>
+      <Window class="mail" title={hero.mail.title}>
+        <p class="to"><span>{hero.mail.to}</span> Lena Hoffmann</p>
+        <div class="text">
+          {hero.mail.text.map((text, i) => <p>{text}{i > 0 && <>&nbsp;<Cursor size={1.4} paper /></>}</p>)}
+        </div>
+      </Window>
+      <div class="warm"></div>
+      <Keyboard class="keys" lang={copy.lang} first />
+      <div class="listening"><Bar>{copy.bar.listening}</Bar></div>
+      <p class="said">{hero.said.map((line) => <>{line} <br /></>)}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { position: relative; overflow: clip; background: var(--night); }
+  .stage { position: relative; }
+  .light { position: absolute; left: -80px; top: 330px; width: 560px; height: 460px; background: radial-gradient(50% 50%, #faf6f12e, #ead9c514 45%, #ead9c500); }
+  .words { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; padding: 22px var(--side) 0; }
+  .kind { color: #ffb08a; font-size: 16px; font-weight: 500; line-height: 22px; margin-bottom: -6px; }
+  h1 { color: var(--paper); font-size: clamp(48px, 16.6vw, 104px); line-height: .98; letter-spacing: -.045em; }
+  h1:lang(de) { font-size: clamp(44px, 14.6vw, 96px); }
+  .lead { max-width: 30em; line-height: 27px; }
+  .terms { font-size: 15px; line-height: 22px; }
+  .scene { position: relative; height: 560px; margin-top: 34px; }
+  .scene :global(.inbox) { display: none; }
+  .said { position: absolute; top: 0; left: var(--side); color: #ffb08a; font-size: 20px; font-weight: 500; line-height: 28px; letter-spacing: -.01em; }
+  .said br { display: none; }
+  .scene :global(.mail) { position: absolute; top: 54px; left: var(--side); right: var(--side); max-width: 560px; height: 270px; }
+  .to { display: none; }
+  .text { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 0 20px; font-size: 17px; line-height: 27px; }
+  .text p:first-child { display: none; }
+  .warm { position: absolute; left: -240px; top: 226px; width: 760px; height: 420px; background: radial-gradient(50% 50%, #ff5b1a6b, #ff5b1a2e 40%, #ff5b1a00); }
+  .scene :global(.keys) { position: absolute; left: -27px; top: 240px; width: 1042px; }
+  .listening { position: absolute; top: 188px; right: 16px; }
+
+  @media (min-width: 700px) and (max-width: 1099px) {
+    .scene { height: 660px; }
+    .scene :global(.keys) { width: 1300px; }
+    .listening { right: auto; left: 420px; }
+  }
+  @media (min-width: 1100px) {
+    .stage { width: calc(1440 * var(--u)); height: calc(1090 * var(--u)); margin: -88px auto 0; }
+    .light { left: calc(480 * var(--u)); top: calc(-60 * var(--u)); width: calc(1180 * var(--u)); height: calc(860 * var(--u)); }
+    .words { position: absolute; left: calc(72 * var(--u)); top: calc(124 * var(--u)); width: calc(560 * var(--u)); padding: 0; gap: calc(24 * var(--u)); }
+    .kind { font-size: max(15px, calc(18 * var(--u))); margin-bottom: calc(-8 * var(--u)); }
+    h1, h1:lang(de) { font-size: calc(108 * var(--u)); line-height: calc(104 * var(--u)); white-space: nowrap; }
+    h1:lang(de) { font-size: calc(92 * var(--u)); line-height: calc(92 * var(--u)); }
+    .lead { width: calc(470 * var(--u)); font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; }
+    .scene { position: static; margin: 0; }
+    .scene :global(.inbox) { display: flex; position: absolute; left: calc(1112 * var(--u)); top: calc(112 * var(--u)); width: calc(470 * var(--u)); height: calc(420 * var(--u)); }
+    .row { display: grid; grid-template-columns: 1fr auto; padding: calc(13 * var(--u)) calc(160 * var(--u)) calc(13 * var(--u)) calc(76 * var(--u)); box-shadow: inset 0 -1px #ffece012; color: var(--text); font-size: calc(14 * var(--u)); line-height: calc(22 * var(--u)); }
+    .row b { color: var(--paper); font-size: calc(15 * var(--u)); font-weight: 600; }
+    .row i { font-style: normal; color: var(--quiet); }
+    .open { background: #3a332e; }
+    .scene :global(.mail) { left: calc(634 * var(--u)); top: calc(164 * var(--u)); width: calc(528 * var(--u)); max-width: none; height: calc(452 * var(--u)); }
+    .to { display: flex; gap: 14px; align-items: center; height: calc(48 * var(--u)); padding: 0 calc(28 * var(--u)); box-shadow: inset 0 -1px #12100f14; font-size: calc(15 * var(--u)); font-weight: 500; }
+    .to span { color: #6b625b; font-weight: 400; }
+    .text { gap: calc(14 * var(--u)); padding: calc(24 * var(--u)) calc(36 * var(--u)) 0 calc(28 * var(--u)); font-size: calc(18 * var(--u)); line-height: calc(29 * var(--u)); }
+    .text p:first-child { display: block; }
+    .warm { left: calc(-340 * var(--u)); top: calc(630 * var(--u)); width: calc(1040 * var(--u)); height: calc(520 * var(--u)); }
+    .scene :global(.keys) { left: calc(-30 * var(--u)); top: calc(604 * var(--u)); width: calc(1500 * var(--u)); }
+    .listening { right: auto; left: calc(808 * var(--u)); top: calc(534 * var(--u)); }
+    .said { left: calc(72 * var(--u)); top: calc(656 * var(--u)); font-size: calc(22 * var(--u)); line-height: calc(28 * var(--u)); }
+    .said br { display: inline; }
+  }
+</style>

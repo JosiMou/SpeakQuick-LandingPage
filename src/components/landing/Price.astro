@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import type { Copy } from '../../copy/types';
+import Downloads from '../Downloads.astro';
+interface Props { copy: Copy }
+const { copy } = Astro.props;
+const { price } = copy;
+const { receipt } = price;
+const lines = [[receipt.trial, price.nothing], [receipt.app, price.price], ...receipt.rest.map((when) => [when, price.nothing])];
+// The torn edge of the receipt.
+const teeth = 'M0 0H420V3' + Array.from({ length: 21 }, (_, i) => `L${410 - i * 20} 14L${400 - i * 20} 3`).join('') + 'Z';
+---
+<section class="price" id="price">
+  <div class="stage">
+    <div class="words">
+      <h2><span class="big">{price.price}</span> <span class="once">{price.title}</span></h2>
+      <p>{price.text}</p>
+      <Downloads copy={copy} paper where="price" />
+    </div>
+    <div class="receipt">
+      <div class="slip">
+        <h3>SpeakQuick</h3>
+        <p class="small">{receipt.for}</p>
+        <hr />
+        <dl>{lines.map(([what, costs]) => <div><dt>{what}</dt><dd>{costs}</dd></div>)}</dl>
+        <hr />
+        <p class="total"><span>{receipt.total}</span> <b>{price.price}</b></p>
+        <p class="small">{receipt.end}</p>
+      </div>
+      <svg viewBox="0 0 420 14" aria-hidden="true"><defs><linearGradient id="edge"><stop stop-color="#FCF9F6" /><stop offset=".45" stop-color="#F8F2EC" /><stop offset="1" stop-color="#EADCCF" /></linearGradient></defs><path d={teeth} fill="url(#edge)" /></svg>
+    </div>
+  </div>
+</section>
+<style>
+  .price { position: relative; overflow: clip; color: var(--ink); font-weight: 500; background: radial-gradient(110% 50% at 60% 72%, #ffa473, #f4682e 50%, #e35119); }
+  .stage { display: flex; flex-direction: column; gap: 44px; padding: 72px var(--side) 90px; }
+  .words { display: flex; flex-direction: column; gap: 18px; max-width: 600px; }
+  h2 { display: flex; flex-direction: column; gap: 14px; }
+  .big { font-size: clamp(150px, 48.7vw, 320px); line-height: .88; letter-spacing: -.065em; margin-left: -.02em; white-space: nowrap; }
+  .big:lang(de) { font-size: clamp(120px, 40vw, 280px); }
+  .once { font-size: clamp(30px, 9.2vw, 54px); line-height: 1.1; letter-spacing: -.04em; }
+  .receipt { align-self: center; width: min(100%, 340px); rotate: 3deg; filter: drop-shadow(0 34px 34px #5a1a0466); }
+  .slip { display: flex; flex-direction: column; gap: 10px; padding: 30px 28px 20px; background: linear-gradient(100deg, #fff, var(--paper) 45%, #eadccf); font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-weight: 400; font-size: 15px; line-height: 24px; color: #2a1206; }
+  .slip h3 { font: 600 24px/30px 'Host Grotesk Variable', sans-serif; letter-spacing: -.02em; }
+  .small { color: #6b5a4e; font-size: 14px; }
+  hr { width: 100%; margin: 0; border: 0; height: 1.5px; background: repeating-linear-gradient(90deg, #2a120680 0 6px, #0000 6px 11px); }
+  dl { display: flex; flex-direction: column; gap: inherit; }
+  dl div, .total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .total { color: var(--ink); font: 600 20px/36px 'Host Grotesk Variable', sans-serif; }
+  .total b { font-size: 32px; font-weight: 600; letter-spacing: -.03em; }
+  .receipt svg { display: block; width: 100%; margin-top: -1px; }
+  @media (min-width: 1100px) {
+    .price { background: radial-gradient(70% 95% at 74% 38%, #ffa473, #f4682e 48%, #e35119); }
+    .stage { position: relative; display: block; width: calc(1440 * var(--u)); min-height: calc(940 * var(--u)); margin: auto; padding: calc(140 * var(--u)) calc(72 * var(--u)) calc(90 * var(--u)); }
+    .words { gap: calc(24 * var(--u)); width: calc(780 * var(--u)); max-width: none; font-size: max(17px, calc(20 * var(--u))); }
+    .words > p { width: calc(560 * var(--u)); padding-bottom: calc(10 * var(--u)); }
+    h2 { gap: calc(20 * var(--u)); }
+    .big, .big:lang(de) { font-size: calc(340 * var(--u)); line-height: calc(300 * var(--u)); }
+    .big:lang(de) { font-size: calc(310 * var(--u)); }
+    .once { font-size: calc(60 * var(--u)); line-height: calc(66 * var(--u)); white-space: nowrap; }
+    .receipt { position: absolute; left: calc(900 * var(--u)); top: calc(120 * var(--u)); width: calc(420 * var(--u)); rotate: 3.5deg; transform-origin: 0 0; }
+    .slip { gap: calc(15 * var(--u)); padding: calc(44 * var(--u)) calc(36 * var(--u)) calc(30 * var(--u)); font-size: calc(16 * var(--u)); line-height: calc(26 * var(--u)); }
+    .slip h3 { font-size: calc(28 * var(--u)); line-height: 1.2; }
+    .small { font-size: calc(14 * var(--u)); }
+    .total { font-size: calc(24 * var(--u)); line-height: calc(40 * var(--u)); }
+    .total b { font-size: calc(40 * var(--u)); }
+  }
+</style>

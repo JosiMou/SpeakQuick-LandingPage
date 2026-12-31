@@ -1,0 +1,6 @@
+---
+/** A quiet box in an article: <Panel title="…">…</Panel>. */
+interface Props { title?: string }
+const { title } = Astro.props;
+---
+<aside class="panel">{title && <p class="name">{title}</p>}<slot /></aside>

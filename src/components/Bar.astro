@@ -1,0 +1,37 @@
+---
+import { WAVE, speaking, wave } from '../lib/wave';
+/** The little bar of the app while it listens. The words come as the slot. */
+const x = WAVE.long + WAVE.gap;
+---
+<div class="bar" lang="en" aria-hidden="true">
+  <svg viewBox={`-3 -3 ${x + 9} ${WAVE.height + 6}`}>
+    <path data-wave d={wave(0, speaking)} stroke="#ECE4DC" stroke-width="4.5" />
+    <path d={`M${x} 1.2V${WAVE.height - 1.2}M${x - 3.75} 1.2H${x + 3.75}M${x - 3.75} ${WAVE.height - 1.2}H${x + 3.75}`} stroke="#FF5B1A" stroke-width="3.5" />
+  </svg>
+  <span><slot /></span>
+</div>
+<style>
+  .bar { display: inline-flex; align-items: center; gap: 14px; height: 48px; padding: 0 24px 0 20px; border-radius: 999px; color: var(--paper); font-size: 15px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums;
+    background: radial-gradient(circle 66px at 96px 50%, #ff5b1a80, #ff5b1a2b 50%, #ff5b1a00), var(--night); box-shadow: inset 0 0 0 1px #ffece033, 0 8px 22px #0000004d; }
+  svg { height: 31px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+<script>
+  import { wave } from '../lib/wave';
+  // The line moves as if somebody spoke, but only while it can be seen.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new Set<Element>();
+    let running = false;
+    const draw = (now: number) => {
+      const t = now / 1000;
+      const loud = (part: number) => 0.62 + 0.24 * Math.sin(t * 5.1 - part * 3) + 0.14 * Math.sin(t * 8.7 - part * 5);
+      for (const line of seen) line.setAttribute('d', wave(-t * 46, loud));
+      running = seen.size > 0;
+      if (running) requestAnimationFrame(draw);
+    };
+    const watch = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) isIntersecting ? seen.add(target) : seen.delete(target);
+      if (seen.size && !running) { running = true; requestAnimationFrame(draw); }
+    });
+    document.querySelectorAll('[data-wave]').forEach((line) => watch.observe(line));
+  }
+</script>

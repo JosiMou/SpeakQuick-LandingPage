@@ -1,0 +1,61 @@
+---
+import type { Copy } from '../copy/types';
+import logo from '../assets/logo-with-name-on-dark.svg?url';
+/** `other`: this page in the other language, or its home page. */
+interface Props { copy: Copy; other: string; blog?: boolean }
+const { copy, other, blog = false } = Astro.props;
+const { nav, home } = copy;
+const blogHref = copy.lang === 'de' ? '/de/blog' : '/blog';
+const links = [[nav.how, `${home}#how`], [nav.privacy, `${home}#privacy`], [nav.price, `${home}#price`], [nav.questions, `${home}#questions`], [nav.blog, blogHref]];
+const otherLang = copy.lang === 'de' ? 'en' : 'de';
+---
+<header class="top">
+  <a class="logo" href={home}><img src={logo} width="164" height="24" alt="SpeakQuick" /></a>
+  <nav class="wide" aria-label={nav.menu}>
+    {links.map(([name, href]) => <a href={href} aria-current={blog && href === blogHref ? 'page' : undefined}>{name}</a>)}
+  </nav>
+  <div class="end">
+    <a class="wide" href={other} lang={otherLang} hreflang={otherLang}>{nav.other}</a>
+    <a class="download wide" href={`${home}#price`}>{nav.download}</a>
+    <details class="small">
+      <summary aria-label={nav.menu}><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21M3 16H21" fill="none" stroke="#FAF6F1" stroke-width="2" stroke-linecap="round" /></svg></summary>
+      <nav aria-label={nav.menu}>
+        {links.map(([name, href]) => <a href={href}>{name}</a>)}
+        <a href={other} lang={otherLang} hreflang={otherLang}>{nav.other}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .top { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 var(--side); }
+  a { text-decoration: none; }
+  .logo img { height: 21px; width: auto; }
+  .wide { display: none; }
+  .end { display: flex; align-items: center; gap: 24px; }
+  .small { position: relative; }
+  summary { list-style: none; cursor: pointer; padding: 10px; margin: -10px; }
+  summary::-webkit-details-marker { display: none; }
+  .small nav { position: absolute; right: 0; top: 44px; display: flex; flex-direction: column; min-width: 220px; padding: 10px; border-radius: 18px; background: #26211e; box-shadow: inset 0 0 0 1px var(--line), 0 24px 50px #000000a6; }
+  .small nav a { padding: 11px 14px; color: var(--paper); font-size: 17px; font-weight: 500; }
+  @media (min-width: 900px) {
+    .top { height: 88px; }
+    .logo, .end { flex: 1; }
+    .end { justify-content: flex-end; }
+    .logo img { height: 24px; }
+    .wide { display: flex; gap: 36px; color: var(--text); font-size: 16px; line-height: 24px; font-weight: 500; }
+    .end .wide { font-size: 15px; }
+    .small { display: none; }
+    .download { height: 40px; align-items: center; padding: 0 18px; border-radius: 999px; background: var(--paper); color: var(--night); font-weight: 600; }
+    nav a, .end > a:first-child { transition: color 160ms ease; }
+    nav a:hover, .end > a:first-child:hover, [aria-current] { color: var(--paper); }
+  }
+</style>
+<script>
+  // The menu closes after a choice, a click next to it, or Esc.
+  document.querySelectorAll<HTMLDetailsElement>('details.small').forEach((menu) => {
+    document.addEventListener('click', ({ target }) => {
+      if (!menu.contains(target as Node) || (target as Element).closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', ({ key }) => { if (key === 'Escape') menu.open = false; });
+  });
+</script>

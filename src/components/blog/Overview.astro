@@ -1,0 +1,102 @@
+---
+import { blog, type Lang } from '../../copy/blog';
+import { de } from '../../copy/de';
+import { en } from '../../copy/en';
+import Base from '../../layouts/Base.astro';
+import { articles, dateOf, minutesOf, pathOf } from '../../lib/blog';
+import Footer from '../Footer.astro';
+import End from '../landing/End.astro';
+import TopBar from '../TopBar.astro';
+import Cover from './Cover.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const words = blog[lang];
+const copy = lang === 'de' ? de : en;
+const [newest, ...rest] = await articles(lang);
+const other = blog[lang === 'de' ? 'en' : 'de'].path;
+---
+<Base lang={lang} title={words.metaTitle} description={words.description} path={words.path} both={{ en: blog.en.path, de: blog.de.path }}>
+  <div class="night">
+    <TopBar copy={copy} other={other} blog />
+    <main id="content">
+      <header class="title">
+        <h1>{words.title[0]} <br />{words.title[1]}</h1>
+        <p>{words.lead}</p>
+      </header>
+      <article class="newest">
+        <div class="cover"><Cover lang={lang} article={newest} sizes="(min-width: 1100px) 55vw, 95vw" first /></div>
+        <div class="about">
+          <p class="kind">{words.newest} · {newest.data.category}</p>
+          <h2><a href={pathOf(lang, newest.id)}>{newest.data.title}</a></h2>
+          <p class="text">{newest.data.description}</p>
+          <p class="when"><time datetime={newest.data.date.toISOString().slice(0, 10)}>{dateOf(lang, newest.data.date)}</time> · {minutesOf(lang, newest)}</p>
+        </div>
+      </article>
+      {rest.length > 0 && <section class="all">
+        <h2>{words.all}</h2>
+        {rest.map((one) => (
+          <article>
+            <div class="cover"><Cover lang={lang} article={one} sizes="(min-width: 900px) 256px, 112px" /></div>
+            <div class="about">
+              <h3><a href={pathOf(lang, one.id)}>{one.data.title}</a></h3>
+              <p class="text">{one.data.description}</p>
+            </div>
+            <p class="when"><b>{one.data.category}</b> <time datetime={one.data.date.toISOString().slice(0, 10)}>{dateOf(lang, one.data.date)}</time> <span>{minutesOf(lang, one)}</span></p>
+          </article>
+        ))}
+      </section>}
+    </main>
+  </div>
+  <End copy={copy} />
+  <Footer copy={copy} other={other} />
+</Base>
+<style>
+  .night { background: radial-gradient(700px 420px at 75% 60px, #ead9c521, #ead9c500), var(--night); }
+  .title { display: flex; flex-direction: column; gap: 16px; padding: 22px var(--edge) 34px; }
+  h1 { color: var(--paper); font-size: clamp(42px, 12.8vw, 72px); line-height: .98; letter-spacing: -.045em; }
+  h1:lang(de) { font-size: clamp(38px, 11.4vw, 68px); }
+  .title p { max-width: 26em; line-height: 1.5; }
+  article { position: relative; }
+  /* The whole article is the link, not only its title. */
+  article a { text-decoration: none; }
+  article a::after { content: ''; position: absolute; inset: 0; }
+  article a:focus-visible { outline: none; }
+  article:focus-within:has(:focus-visible) { outline: 3px solid var(--cursor); outline-offset: 8px; border-radius: 12px; }
+  .cover { flex: none; overflow: hidden; border-radius: 14px; }
+  .cover :global(img) { transition: transform 500ms cubic-bezier(.23, 1, .32, 1); }
+  @media (hover: hover) { article:hover .cover :global(img) { transform: scale(1.025); } article:hover a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--cursor); } }
+  .newest { margin: 0 var(--edge) 64px; }
+  .newest .about { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
+  .kind { color: #ffb08a; font-size: 16px; font-weight: 500; line-height: 24px; }
+  .newest h2 { color: var(--paper); font-size: clamp(30px, 7.7vw, 44px); line-height: 1.1; letter-spacing: -.035em; }
+  .newest .when { color: var(--quiet); font-size: 16px; line-height: 24px; }
+  .all { padding: 60px var(--edge) 64px; background: var(--paper); color: var(--ink-quiet); }
+  .all h2 { color: var(--ink); font-size: clamp(40px, 5vw, 56px); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 24px; }
+  .all article { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; padding: 20px 0; border-top: 1px solid #12100f1f; }
+  .all .cover { border-radius: 8px; grid-row: span 2; align-self: start; }
+  .all h3 { color: var(--ink); font-size: 19px; line-height: 1.26; letter-spacing: -.02em; }
+  .all .text { display: none; }
+  .all .when { grid-column: 2; padding-top: 6px; font-size: 15px; line-height: 22px; }
+  .all .when b { font-weight: 400; } .all .when b::after { content: ' ·'; } .all time { display: none; }
+  @media (min-width: 900px) {
+    .all { padding-block: 110px 130px; }
+    .all h2 { margin-bottom: 40px; }
+    .all article { display: flex; align-items: center; gap: 40px; padding: 28px 0; }
+    .all .cover { width: 256px; border-radius: 12px; }
+    .all .about { flex: 1; max-width: 700px; }
+    .all h3 { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; letter-spacing: -.025em; margin-bottom: 10px; }
+    .all .text { display: block; font-size: 17px; line-height: 27px; }
+    .all .when { display: flex; flex-direction: column; gap: 4px; margin-left: auto; padding: 0; font-size: 16px; line-height: 24px; text-align: right; white-space: nowrap; }
+    .all .when b { color: var(--cursor-on-paper); font-weight: 500; } .all .when b::after { content: none; } .all time { display: inline; }
+  }
+  @media (min-width: 1100px) {
+    .title { flex-direction: row; align-items: flex-end; justify-content: space-between; padding-block: 56px 64px; }
+    h1, h1:lang(de) { font-size: calc(92 * var(--u)); line-height: calc(90 * var(--u)); white-space: nowrap; }
+    .title p { width: 400px; font-size: 20px; line-height: 31px; padding-bottom: 6px; }
+    .newest { display: flex; align-items: center; gap: 64px; margin-bottom: 120px; }
+    .newest .cover { width: 60.5%; border-radius: 20px; }
+    .newest .about { gap: 20px; padding: 0; }
+    .newest h2 { font-size: calc(44 * var(--u)); }
+    .newest .text { line-height: 29px; }
+  }
+</style>

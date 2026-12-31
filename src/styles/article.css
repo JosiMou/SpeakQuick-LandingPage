@@ -1,0 +1,53 @@
+/* The text of an article, and of the legal pages. It comes from Markdown, so it is styled by element. */
+.prose { color: #2b2521; font-size: 18px; line-height: 30px; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 24px; }
+.prose :is(h2, h3, h4) { color: var(--ink); scroll-margin-top: 28px; }
+.prose h2 { font-size: clamp(30px, 8.2vw, 42px); line-height: 1.13; letter-spacing: -.035em; }
+.prose > * + h2 { margin-top: 60px; }
+.prose h3 { font-size: clamp(23px, 6vw, 27px); line-height: 1.26; letter-spacing: -.02em; }
+.prose > * + h3 { margin-top: 42px; }
+.prose h4 { font-size: 20px; line-height: 28px; }
+.prose :is(h2, h3) + * { margin-top: 16px; }
+.prose a { color: var(--cursor-on-paper); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a:hover { text-decoration-thickness: 2px; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose :is(ul, ol) { list-style: none; counter-reset: step; }
+.prose li { position: relative; padding-left: 34px; }
+.prose li + li, .prose li > :is(ul, ol, p + p) { margin-top: 12px; }
+.prose li::before { position: absolute; left: 0; color: var(--cursor-on-paper); font-weight: 600; }
+.prose ol > li { counter-increment: step; }
+.prose ol > li::before { content: counter(step); }
+.prose ul > li::before { content: ''; top: 14px; left: 4px; width: 12px; height: 2.5px; border-radius: 2px; background: var(--cursor); }
+.prose blockquote { margin: 36px 0; color: var(--cursor-on-paper); font-size: clamp(24px, 6.6vw, 32px); font-weight: 500; line-height: 1.32; letter-spacing: -.025em; }
+.prose blockquote p { margin: 0; }
+.prose kbd { display: inline-block; padding: 0 10px; border-radius: 7px; background: #fff; box-shadow: 0 0 0 1px #12100f24, 0 3px 0 #d9ccbf; color: var(--ink); font: 500 .84em/1.8 'Host Grotesk Variable', sans-serif; white-space: nowrap; }
+.prose :not(pre) > code { padding: 2px 7px; border-radius: 6px; background: #f1e6da; font: .88em 'JetBrains Mono Variable', ui-monospace, monospace; }
+.prose pre { overflow-x: auto; padding: 22px 24px; border-radius: 14px; background: var(--night) !important; font: 15px/26px 'JetBrains Mono Variable', ui-monospace, monospace; }
+.prose img { width: 100%; height: auto; border-radius: 14px; }
+.prose hr { border: 0; border-top: 1px solid #12100f1f; margin-block: 48px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 25px; }
+.prose th { color: var(--ink); font-weight: 600; text-align: left; vertical-align: bottom; }
+.prose :is(th, td) { padding: 13px 20px 13px 0; vertical-align: top; }
+.prose tbody tr { border-top: 1px solid #12100f1f; }
+/* A wide table moves sideways by itself, not the page. */
+.prose .table { overflow-x: auto; }
+.prose .table table { min-width: 400px; }
+.prose .table:has(th:nth-child(4)) table { min-width: 720px; }
+.prose .callout { padding: 2px 0 2px 24px; border-left: 4px solid var(--cursor); }
+.prose .callout.warning { border-color: var(--ink); }
+.prose .callout > * + * { margin-top: 8px; }
+.prose .callout .name { color: var(--ink); font-weight: 600; }
+/* "In short" at the top: the heading and the one block after it become a box. */
+.prose h2:is(#tldr, #in-short, #kurz-gesagt, #kurz-gefasst) { padding: 22px 24px 0; border-radius: 16px 16px 0 0; background: #f1e6da; font-size: 21px; line-height: 30px; letter-spacing: -.015em; }
+.prose h2:is(#tldr, #in-short, #kurz-gesagt, #kurz-gefasst) + * { margin-top: 0; padding: 12px 24px 26px; border-radius: 0 0 16px 16px; background: #f1e6da; font-size: 17px; line-height: 28px; }
+@media (min-width: 900px) {
+  .prose { font-size: 19px; line-height: 32px; }
+  .prose > * + * { margin-top: 28px; }
+  .prose > * + h2 { margin-top: 72px; }
+  .prose table { font-size: 17px; line-height: 27px; }
+  .prose h2:is(#tldr, #in-short, #kurz-gesagt, #kurz-gefasst) { padding: 28px 32px 0; }
+  .prose h2:is(#tldr, #in-short, #kurz-gesagt, #kurz-gefasst) + * { padding: 14px 32px 30px; font-size: 18px; line-height: 30px; }
+}
+.prose .panel { padding: 24px 26px; border-radius: 16px; background: #f1e6da; }
+.prose .panel > * + * { margin-top: 10px; }
+.prose .panel .name { color: var(--ink); font-weight: 600; }

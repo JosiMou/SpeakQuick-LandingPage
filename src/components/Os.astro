@@ -1,0 +1,6 @@
+---
+import type { Both } from '../copy/types';
+interface Props { text: Both }
+const { text } = Astro.props;
+---
+<span class="on-win">{text.win}</span><span class="on-mac">{text.mac}</span>

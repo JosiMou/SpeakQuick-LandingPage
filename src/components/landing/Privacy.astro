@@ -1,0 +1,92 @@
+---
+import type { Copy } from '../../copy/types';
+import Cursor from '../Cursor.astro';
+import Window from '../Window.astro';
+interface Props { copy: Copy }
+const { privacy } = Astro.props.copy;
+const cable = 'M1460 520C1290 760 1090 480 880 590C760 652 650 668 548 636';
+---
+<section class="privacy" id="privacy">
+  <div class="stage">
+    <div class="words">
+      <h2>{privacy.title[0]} <br />{privacy.title[1]}</h2>
+      <p>{privacy.text}</p>
+    </div>
+    <div class="unplugged" aria-hidden="true">
+      <svg viewBox="0 0 1440 760">
+        <defs>
+          <linearGradient id="plug" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F3E6DA" stop-opacity=".62" /><stop offset=".45" stop-color="#CDB8A6" stop-opacity=".3" /><stop offset="1" stop-color="#8A7463" stop-opacity=".5" /></linearGradient>
+          <linearGradient id="boot" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF8A52" /><stop offset=".4" stop-color="#E8480C" /><stop offset="1" stop-color="#7A2A10" /></linearGradient>
+          <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3E9DF" /><stop offset=".6" stop-color="#CFC1B4" /><stop offset="1" stop-color="#8F8177" /></linearGradient>
+          <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6E6259" /><stop offset="1" stop-color="#3A322D" /></linearGradient>
+          <linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#050404" /><stop offset="1" stop-color="#2A2320" /></linearGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d={cable} transform="translate(0 20)" stroke="#000" stroke-opacity=".55" stroke-width="26" />
+          <path d={cable} stroke="#8F3210" stroke-width="22" />
+          <path d={cable} stroke="#E8480C" stroke-width="16" />
+          <path d={cable} transform="translate(0 -4)" stroke="#FFA077" stroke-opacity=".8" stroke-width="3.5" />
+        </g>
+        <g transform="translate(72 490)">
+          <ellipse cx="105" cy="176" rx="104" ry="12" fill-opacity=".55" />
+          <path d="M150 14L172 22V162L150 172Z" fill="url(#side)" />
+          <rect x="4" y="12" width="150" height="160" rx="10" fill="url(#plate)" />
+          <rect x="5" y="13" width="148" height="158" rx="9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" />
+          <rect x="26" y="38" width="106" height="96" rx="6" fill="#B8A99C" stroke="#7D7067" stroke-width="1.5" />
+          <path d="M36 48H122V108H100V118H90V126H68V118H58V108H36Z" fill="url(#hole)" stroke="#5A4E46" stroke-width="1.5" />
+          <path d="M48 50V64M57 50V64M66 50V64M75 50V64M84 50V64M93 50V64M102 50V64M111 50V64" stroke="#E9B872" stroke-width="4" />
+          <path d="M28 146h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H28a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2ZM116 146h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z" fill="#5A4E46" />
+        </g>
+        <g transform="translate(390 560) rotate(14)">
+          <path d="M6 76H150V92H6Z" fill-opacity=".4" />
+          <path d="M92 6L172 22V54L92 72Z" fill="url(#boot)" />
+          <path d="M112 12V67M128 15V63M144 18V60" stroke="#7A2A10" stroke-width="3.5" />
+          <path d="M4 2H92Q98 2 98 8V70Q98 76 92 76H4Q0 76 0 72V6Q0 2 4 2Z" fill="url(#plug)" stroke="#F3E6DA" stroke-opacity=".55" stroke-width="1.5" />
+          <path d="M2 11H34M2 19H34M2 27H34M2 35H34M2 43H34M2 51H34M2 59H34M2 67H34" stroke="#E9B872" stroke-width="4" />
+          <path d="M36 11H90M36 27H90M36 43H90M36 59H90" stroke="#FF8A52" stroke-opacity=".75" stroke-width="4" />
+          <path d="M36 19H90M36 35H90M36 51H90M36 67H90" stroke="#FAF6F1" stroke-opacity=".55" stroke-width="4" />
+          <path d="M22 28H104L118 32V46L104 50H22Q18 50 18 46V32Q18 28 22 28Z" fill="#F3E6DA" fill-opacity=".34" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" />
+          <path d="M6 4.5H90" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" />
+        </g>
+      </svg>
+    </div>
+    <Window class="report" title={privacy.report.title}>
+      <div class="text" aria-hidden="true"><p>{privacy.report.text}&nbsp;<Cursor size={1.4} paper /></p></div>
+      <p class="offline"><svg width="18" height="15" viewBox="0 0 18 15" aria-hidden="true"><path d="M1 5.2C5.6 1 12.4 1 17 5.2M4 8.6C6.9 6 11.1 6 14 8.6M7 12C8.2 11 9.8 11 11 12M2.5 14L15.5 1" /></svg> {privacy.report.offline}</p>
+    </Window>
+    <div class="facts">
+      {privacy.facts.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}
+    </div>
+  </div>
+</section>
+<style>
+  .privacy { position: relative; overflow: clip; background: radial-gradient(100% 45% at 60% 48%, #ead9c52b, #ead9c500), var(--night); }
+  .stage { display: flex; flex-direction: column; gap: 36px; padding: 40px var(--side) 84px; }
+  .words { display: flex; flex-direction: column; gap: 16px; max-width: 620px; }
+  h2 { color: var(--paper); font-size: clamp(36px, 10.9vw, 72px); line-height: 1.02; letter-spacing: -.045em; }
+  h2:lang(de) { font-size: clamp(32px, 9.3vw, 66px); }
+  /* On a phone only the plug and the socket, cut out of the whole drawing. */
+  .unplugged { position: relative; height: min(39vw, 280px); margin: 0 calc(-1 * var(--side)); overflow: clip; }
+  .unplugged svg { position: absolute; width: min(244vw, 1752px); left: max(-7.1vw, -50px); top: max(-81vw, -582px); }
+  .privacy :global(.report) { max-width: 560px; min-height: 286px; }
+  .text { display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 58px; font-size: 17px; line-height: 27px; }
+  .offline { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 9px; height: 40px; padding-left: 20px; background: #efe8e0; color: var(--ink-quiet); font-size: 14px; font-weight: 500; }
+  .offline svg { fill: none; stroke: var(--ink-quiet); stroke-width: 1.6; stroke-linecap: round; }
+  .facts { display: grid; gap: 24px; padding-top: 8px; }
+  h3 { color: var(--paper); font-size: 19px; line-height: 28px; margin-bottom: 4px; }
+  @media (min-width: 700px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) {
+    .privacy { background: radial-gradient(calc(750 * var(--u)) calc(430 * var(--u)) at calc(50vw + 150 * var(--u)) calc(470 * var(--u)), #ead9c526, #ead9c500), var(--night); }
+    .stage { position: relative; display: block; width: calc(1440 * var(--u)); margin: auto; padding: calc(130 * var(--u)) calc(72 * var(--u)) calc(110 * var(--u)); }
+    .words { gap: calc(24 * var(--u)); width: calc(700 * var(--u)); max-width: none; min-height: calc(660 * var(--u)); font-size: max(17px, calc(20 * var(--u))); }
+    .words p { width: calc(480 * var(--u)); }
+    h2, h2:lang(de) { font-size: calc(80 * var(--u)); line-height: calc(80 * var(--u)); white-space: nowrap; }
+    h2:lang(de) { font-size: calc(72 * var(--u)); line-height: calc(74 * var(--u)); }
+    .unplugged { position: absolute; inset: 0; height: auto; margin: 0; overflow: visible; pointer-events: none; }
+    .unplugged svg { width: 100%; left: 0; top: 0; overflow: visible; }
+    .privacy :global(.report) { position: absolute; left: calc(800 * var(--u)); top: calc(130 * var(--u)); width: calc(560 * var(--u)); max-width: none; min-height: calc(310 * var(--u)); }
+    .text { gap: calc(12 * var(--u)); padding: calc(28 * var(--u)) calc(36 * var(--u)) calc(60 * var(--u)) calc(32 * var(--u)); font-size: calc(19 * var(--u)); line-height: calc(31 * var(--u)); }
+    .offline { height: calc(42 * var(--u)); padding-left: calc(32 * var(--u)); font-size: max(13px, calc(14 * var(--u))); }
+    .facts { gap: calc(48 * var(--u)); padding: 0; }
+  }
+</style>

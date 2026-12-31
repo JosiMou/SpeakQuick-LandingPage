@@ -1,0 +1,16 @@
+---
+import Downloads from '../components/Downloads.astro';
+import PlainPage from '../components/PlainPage.astro';
+import { en } from '../copy/en';
+import { SUPPORT } from '../lib/site';
+// The old site had this page, and nothing in it says who is sent here. So it fits people who just
+// bought SpeakQuick as well as people who only want to download it.
+---
+<PlainPage lang="en" path="/thank-you" title="Get started | SpeakQuick" heading="Get started with SpeakQuick." description="Download SpeakQuick, and find your key." hidden>
+  <Fragment slot="top">
+    <p>Download it, open it, and it shows you how to talk to your computer.</p>
+    <Downloads copy={en} where="thank-you" />
+    <p>Bought it already? Your key is with your order at Polar, the shop you paid with. The email from Polar leads you there, or open <a href="https://polar.sh/synthropy/portal">your orders</a>. Paste the key into SpeakQuick and click Unlock.</p>
+    <p>Something not working? Write to <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>.</p>
+  </Fragment>
+</PlainPage>

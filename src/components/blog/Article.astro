@@ -1,0 +1,169 @@
+---
+import { getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import '../../styles/article.css';
+import { blog, type Lang } from '../../copy/blog';
+import { de } from '../../copy/de';
+import { en } from '../../copy/en';
+import Base from '../../layouts/Base.astro';
+import { articles, coverOf, dateOf, minutesOf, otherOf, pathOf, type Article } from '../../lib/blog';
+import { SITE, address } from '../../lib/site';
+import Cursor from '../Cursor.astro';
+import Footer from '../Footer.astro';
+import End from '../landing/End.astro';
+import TopBar from '../TopBar.astro';
+import Callout from './Callout.astro';
+import Cover from './Cover.astro';
+import Panel from './Panel.astro';
+import Table from './Table.astro';
+interface Props { lang: Lang; article: Article }
+const { lang, article } = Astro.props;
+const { data } = article;
+const words = blog[lang];
+const copy = lang === 'de' ? de : en;
+const path = pathOf(lang, article.id);
+const other = await otherOf(lang, article);
+const both = other ? { en: lang === 'en' ? path : other, de: lang === 'de' ? path : other } : undefined;
+const { Content, headings } = await render(article);
+const contents = headings.filter(({ depth }) => depth === 2);
+// Same category first, then the newest.
+const next = (await articles(lang)).filter(({ id }) => id !== article.id)
+  .sort((a, b) => Number(b.data.category === data.category) - Number(a.data.category === data.category)).slice(0, 3);
+const picture = await getImage({ src: coverOf(lang, article), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const day = (date: Date) => date.toISOString().slice(0, 10);
+const us = { '@type': 'Organization', name: 'SpeakQuick', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/speakquick-icon-1024.png` } };
+const facts = [{
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: data.title, description: data.description, inLanguage: lang,
+  datePublished: day(data.date), dateModified: day(data.updated ?? data.date), url: address(path), mainEntityOfPage: address(path),
+  image: SITE + picture.src, author: { '@type': 'Organization', name: data.author, url: SITE }, publisher: us, articleSection: data.category, keywords: data.tags.join(', '),
+}, {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[words.home, copy.home], ['Blog', words.path], [data.title, path]]
+    .map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, item: address(at) })),
+}];
+---
+<Base lang={lang} title={/SpeakQuick/.test(data.title) ? data.title : `${data.title} | SpeakQuick`} description={data.description} path={path} both={both} type="article" published={day(data.date)} image={picture.src} data={facts}>
+  <div class="bar"><TopBar copy={copy} other={other ?? blog[lang === 'de' ? 'en' : 'de'].path} blog /></div>
+  <main id="content">
+    <article>
+      <div class="night">
+        <header class="title">
+          <div class="about">
+            <p class="crumb"><a href={words.path}>Blog</a> <span aria-hidden="true">/</span> {data.category}</p>
+            <h1>{data.title}</h1>
+            <p class="lead">{data.description}</p>
+            <p class="when"><time datetime={day(data.date)}>{dateOf(lang, data.date)}</time> · {minutesOf(lang, article)} · {data.author}{data.updated && <> · {words.updated} <time datetime={day(data.updated)}>{dateOf(lang, data.updated)}</time></>}</p>
+          </div>
+          <div class="cover"><Cover lang={lang} article={article} sizes="(min-width: 1100px) 40vw, 95vw" first /></div>
+        </header>
+      </div>
+      <div class="reading">
+        <nav class="contents" aria-label={words.contents}>
+          <details open>
+            <summary>{words.contents}</summary>
+            <ol>{contents.map(({ slug, text }) => <li><a href={`#${slug}`}><Cursor still paper size={1.1} /><span>{text}</span></a></li>)}</ol>
+          </details>
+        </nav>
+        <div class="prose"><Content components={{ Callout, Panel, table: Table }} /></div>
+        <aside class="card">
+          <p class="name">{words.card.title[0]} <br />{words.card.title[1]}</p>
+          <p>{words.card.text}</p>
+          <a href={`${copy.home}#price`}>{words.card.button}</a>
+        </aside>
+      </div>
+    </article>
+    {next.length > 0 && <section class="next">
+      <h2>{words.next}</h2>
+      <div class="three">
+        {next.map((one) => (
+          <a href={pathOf(lang, one.id)}>
+            <span class="cover"><Cover lang={lang} article={one} sizes="(min-width: 900px) 30vw, 95vw" /></span>
+            <span class="kind">{one.data.category} · {minutesOf(lang, one)}</span>
+            <b>{one.data.title}</b>
+          </a>
+        ))}
+      </div>
+    </section>}
+  </main>
+  <End copy={copy} />
+  <Footer copy={copy} other={other ?? blog[lang === 'de' ? 'en' : 'de'].path} />
+</Base>
+<style>
+  .night { background: radial-gradient(700px 420px at 75% 60px, #ead9c521, #ead9c500), var(--night); }
+  .bar { position: absolute; z-index: 5; inset: 0 0 auto; }
+  .title { display: flex; flex-direction: column; gap: 32px; padding: 86px var(--edge) 48px; }
+  .about { display: flex; flex-direction: column; gap: 18px; }
+  .crumb { color: #ffb08a; font-size: 16px; font-weight: 500; line-height: 24px; }
+  .crumb a { text-decoration: none; } .crumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .crumb span { opacity: .6; padding: 0 4px; }
+  h1 { color: var(--paper); font-size: clamp(34px, 10.8vw, 60px); line-height: 1.03; letter-spacing: -.04em; hyphens: manual; overflow-wrap: break-word; }
+  .when { color: var(--quiet); font-size: 16px; line-height: 24px; }
+  .cover { overflow: hidden; border-radius: 14px; }
+  .reading { padding: 0 var(--edge) 72px; background: var(--paper); color: var(--ink-quiet); }
+  .contents { margin: 0 calc(-1 * var(--edge)) 40px; padding: 0 var(--edge); border-bottom: 1px solid #12100f1f; }
+  summary { display: flex; align-items: center; justify-content: space-between; height: 64px; color: var(--ink); font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--cursor-on-paper); font-size: 26px; font-weight: 400; }
+  details[open] summary::after { content: '–'; }
+  ol { list-style: none; padding-bottom: 20px; }
+  .contents a { display: block; padding: 8px 0; font-size: 17px; line-height: 24px; text-decoration: none; }
+  .contents a:hover { color: var(--ink); }
+  .contents .cursor, .contents :global(.cursor) { display: none; }
+  .card { display: none; }
+  .next { padding: 60px var(--edge) 72px; background: #f1e6da; color: var(--ink-quiet); }
+  .next h2 { margin-bottom: 28px; color: var(--ink); font-size: clamp(36px, 4vw, 48px); line-height: 1.1; letter-spacing: -.04em; }
+  .three { display: grid; gap: 40px; }
+  .three a { display: flex; flex-direction: column; text-decoration: none; }
+  .kind { margin-top: 18px; font-size: 16px; line-height: 24px; }
+  .three b { margin-top: 6px; color: var(--ink); font-size: 23px; font-weight: 600; line-height: 29px; letter-spacing: -.02em; text-wrap: balance; }
+  .three .cover :global(img) { transition: transform 500ms cubic-bezier(.23, 1, .32, 1); }
+  @media (hover: hover) { .three a:hover .cover :global(img) { transform: scale(1.025); } .three a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--cursor); } }
+  @media (min-width: 700px) { .prose { max-width: 720px; margin-inline: auto; } }
+  @media (min-width: 900px) { .title { padding-top: 102px; } .three { grid-template-columns: repeat(3, 1fr); gap: 32px; } .next { padding-block: 100px 120px; } .next h2 { margin-bottom: 44px; } }
+  @media (min-width: 1100px) {
+    .title { flex-direction: row; align-items: center; justify-content: space-between; gap: calc(64 * var(--u)); padding-block: 128px 88px; }
+    .about { flex: 1; gap: 24px; }
+    h1 { font-size: calc(62 * var(--u)); line-height: 1.02; }
+    .lead { max-width: 600px; font-size: 20px; line-height: 31px; }
+    .title .cover { flex: none; width: calc(552 * var(--u)); border-radius: 20px; }
+    .reading { display: grid; grid-template-columns: 232px minmax(0, 720px); justify-content: space-between; gap: 64px; padding-block: 96px 120px; }
+    .contents { position: sticky; top: 40px; align-self: start; max-height: calc(100vh - 80px); overflow-y: auto; margin: 0; padding: 0; border: 0; }
+    .contents::-webkit-scrollbar { width: 0; }
+    summary { height: auto; padding-bottom: 12px; font-size: 15px; pointer-events: none; }
+    summary::after { content: none !important; }
+    ol { padding: 0; }
+    .contents a { display: flex; gap: 10px; padding: 7px 0; font-size: 16px; line-height: 23px; transition: color 160ms ease; }
+    .contents a[aria-current] { color: var(--ink); font-weight: 600; }
+    .contents a[aria-current] :global(.cursor) { display: block; margin: 3px 0 0; }
+    .prose { margin: 0; }
+  }
+  @media (min-width: 1280px) {
+    .reading { grid-template-columns: 232px minmax(0, 720px) 216px; }
+    .card { position: sticky; top: 40px; align-self: start; display: flex; flex-direction: column; gap: 14px; padding: 26px 22px 22px; border-radius: 18px; background: radial-gradient(180px 130px at 100% 0, #ff5b1a59, #ff5b1a00), var(--night); color: var(--text); font-size: 16px; line-height: 24px; }
+    .card .name { color: var(--paper); font-size: 24px; font-weight: 600; line-height: 27px; letter-spacing: -.03em; }
+    .card a { display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 4px; border-radius: 999px; background: var(--paper); color: var(--night); font-weight: 600; text-decoration: none; transition: background-color 160ms ease; }
+    .card a:hover { background: #fff; }
+  }
+</style>
+<script>
+  // On a phone the contents start closed. On a computer they show which part is being read.
+  const box = document.querySelector<HTMLDetailsElement>('.contents details')!;
+  const wide = matchMedia('(min-width: 1100px)');
+  const fit = () => { box.open = wide.matches; };
+  fit();
+  wide.addEventListener('change', fit);
+  box.addEventListener('click', ({ target }) => { if (!wide.matches && (target as Element).closest('a')) box.open = false; });
+
+  const links = [...box.querySelectorAll('a')];
+  const parts = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+  let now = -1, waiting = false;
+  const mark = () => {
+    waiting = false;
+    const last = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const at = last ? parts.length - 1 : Math.max(0, parts.findLastIndex((part) => part.getBoundingClientRect().top < innerHeight * .3));
+    if (at === now) return;
+    links[now]?.removeAttribute('aria-current');
+    links[now = at]?.setAttribute('aria-current', 'true');
+  };
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+</script>

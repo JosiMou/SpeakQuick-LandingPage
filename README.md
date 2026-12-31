@@ -1,103 +1,61 @@
-# SpeakQuick Landing Page
+# speakquick.app
 
-A modern, responsive landing page for SpeakQuick - an AI-powered transcription app for macOS.
+The website of SpeakQuick: landing page, blog and legal pages, in English and German. Built with [Astro](https://astro.build), made for Cloudflare. The result is plain files, no server code.
 
-## Features
+The design is in [Paper](https://app.paper.design/file/01MB4AST5QJ4BYHQPD351QJG67): page 5 is the landing page, page 6 the blog.
 
-- **Hero Section**: Animated mesh gradient background with live transcription demo
-- **Features Explorer**: Interactive tabbed interface showcasing transcription capabilities
-- **Why Different**: Animated cards highlighting key differentiators
-- **Pricing**: Simple one-time purchase pricing table
-- **FAQ**: Expandable accordion with common questions
-- **Animations**: Scroll-triggered animations using Framer Motion
-- **Responsive**: Fully responsive design for all screen sizes
+| Command | What it does |
+|---|---|
+| `npm run dev` | The site while you work on it |
+| `npm run build` | Builds it into `dist/` |
+| `npm run preview` | Shows `dist/` the way Cloudflare serves it |
+| `npm run check` | Looks for mistakes in the code |
+| `npm test` | Builds, then tests every page in Chrome |
+| `npm run ready` | Says whether the built site can go live |
+| `npm run pictures` | Draws the article covers and link pictures again |
+| `npm run keyboards` | Draws the keyboards again |
 
-## Tech Stack
+## Where things are
 
-- **Framework**: Next.js 15 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **UI Components**: Radix UI (shadcn/ui)
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
+- `src/copy/` all words of the landing page (`en.ts`, `de.ts`) and around the blog (`blog.ts`)
+- `src/components/landing/` one file for each section of the landing page
+- `content/blog/` the English articles, `content/blog/de/` the German ones
+- `public/updates/` where the app people have today looks for new versions. Do not move or rename these.
 
-## Getting Started
+## A new article
 
-### Prerequisites
+Add `content/blog/my-article.mdx`. The file name is the address: `/blog/my-article`.
 
-- Node.js 18+ 
-- npm or yarn
+```mdx
+---
+title: "What Google and the page show as the title"
+description: "One or two sentences."
+date: "2027-01-15"
+category: "Guides"
+tags: ["dictation", "windows"]
+cover: keys-windows
+---
 
-### Installation
+## In short
 
-```bash
-# Install dependencies
-npm install
+- This part becomes the box at the top. In German: "Kurz gesagt".
 
-# Run development server
-npm run dev
+Press <kbd>Ctrl</kbd> <kbd>Win</kbd> and talk.
 
-# Build for production
-npm run build
+<Callout type="tip" title="Small tip">Text</Callout>
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+- `cover` is optional: `keys-windows`, `keys-mac`, `receipt`, `unplugged` or `words`.
+- `updated` is optional: the day of the last real change.
+- If the same article exists in the other language under another file name, write that name in `other`.
 
-## Project Structure
+The overview, the contents list, "Read next" and the sitemap follow by themselves.
 
-```
-├── app/                  # Next.js app router
-│   ├── globals.css      # Global styles
-│   ├── layout.tsx       # Root layout
-│   └── page.tsx         # Home page
-├── components/          # React components
-│   ├── ui/             # UI components (Button, Accordion)
-│   ├── hero.tsx        # Hero section
-│   ├── features-section.tsx
-│   ├── why-different-section.tsx
-│   ├── pricing-section.tsx
-│   ├── faq-section.tsx
-│   └── footer.tsx
-├── hooks/              # Custom React hooks
-│   └── use-scroll-animation.ts
-├── lib/                # Utilities
-│   └── utils.ts
-├── public/             # Static assets
-├── tailwind.config.ts  # Tailwind configuration
-└── next.config.js      # Next.js configuration
-```
+## Going live
 
-## Design Inspiration
+The site has never been on Cloudflare. It runs on Vercel until these are done:
 
-This landing page is inspired by [NameQuick](https://namequick.app) and follows similar design patterns:
-- Mesh gradient backgrounds
-- macOS-style UI elements
-- Glassmorphism effects
-- Smooth animations and transitions
-- Clean typography and spacing
-
-## Customization
-
-### Colors
-
-Edit the CSS variables in `app/globals.css`:
-
-```css
-:root {
-  --primary: 216 100% 50%;    /* Adjust primary color */
-  --background: 215 22% 96%;  /* Adjust background */
-  /* ... */
-}
-```
-
-### Content
-
-Update the content in each section component:
-- `components/hero.tsx` - Hero headline and CTA
-- `components/features-section.tsx` - Feature categories and descriptions
-- `components/pricing-section.tsx` - Pricing tiers
-- `components/faq-section.tsx` - FAQ items
-
-## License
-
-MIT
+1. Put both installers online. They are about 75 MB and Cloudflare takes 25 MB for a file of the site, so they need R2 or GitHub.
+2. Set `PUBLIC_DOWNLOAD_WINDOWS` and `PUBLIC_DOWNLOAD_MAC` (in `.env`), then `npm run build`, `npm run ready` and `npm test`. Without the links the download buttons do nothing.
+3. `npx wrangler deploy` and look at the test address it gives.
+4. Move the domain. Before the name servers change: set up mail forwarding for support@speakquick.app (Namecheap does it today), copy the Google TXT record, and send `www` to `speakquick.app`.

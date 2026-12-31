@@ -1,0 +1,29 @@
+---
+import type { Copy } from '../copy/types';
+import logo from '../assets/logo-with-name-on-dark.svg?url';
+import { SUPPORT } from '../lib/site';
+interface Props { copy: Copy; other: string }
+const { copy, other } = Astro.props;
+const otherLang = copy.lang === 'de' ? 'en' : 'de';
+---
+<footer>
+  <a href={copy.home}><img src={logo} width="150" height="22" alt="SpeakQuick" loading="lazy" /></a>
+  <nav aria-label="SpeakQuick">
+    <a href={copy.lang === 'de' ? '/de/blog' : '/blog'}>Blog</a>
+    <a href={copy.footer.privacyHref}>{copy.footer.privacy}</a>
+    <a href={copy.footer.legalHref}>{copy.footer.legal}</a>
+    <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>
+    <a href={other} lang={otherLang} hreflang={otherLang}>{copy.nav.other}</a>
+  </nav>
+</footer>
+<style>
+  footer { position: relative; display: flex; flex-direction: column; gap: 28px; padding: 40px var(--side) 56px; background: var(--night); font-size: 17px; }
+  img { height: 21px; width: auto; }
+  nav { display: flex; flex-direction: column; gap: 14px; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 900px) {
+    footer { flex-direction: row; align-items: center; justify-content: space-between; min-height: 120px; padding-block: 24px; font-size: 16px; }
+    nav { flex-direction: row; gap: 34px; }
+  }
+</style>

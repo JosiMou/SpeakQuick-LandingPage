@@ -1,0 +1,37 @@
+---
+import '../styles/article.css';
+import { de } from '../copy/de';
+import { en } from '../copy/en';
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import TopBar from './TopBar.astro';
+/** A page with a title and little else: privacy, legal notice, thank you, "not found".
+ * What is written in it stands on paper; what is in the slot "top" stands under the title. */
+interface Props { lang: 'en' | 'de'; path: string; title: string; heading: string; description: string; both?: { en: string; de: string }; hidden?: boolean }
+const { lang, path, title, heading, description, both, hidden } = Astro.props;
+const copy = lang === 'de' ? de : en;
+const other = both?.[lang === 'de' ? 'en' : 'de'] ?? (lang === 'de' ? '/' : '/de');
+const paper = Astro.slots.has('default');
+---
+<Base lang={lang} title={title} description={description} path={path} both={both} hidden={hidden}>
+  <div class:list={['night', { alone: !paper }]}>
+    <TopBar copy={copy} other={other} />
+    <main id="content">
+      <header><h1>{heading}</h1><slot name="top" /></header>
+      {paper && <div class="paper"><div class="prose"><slot /></div></div>}
+    </main>
+  </div>
+  <Footer copy={copy} other={other} />
+</Base>
+<style>
+  .night { background: radial-gradient(700px 420px at 75% 60px, #ead9c521, #ead9c500), var(--night); }
+  header { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 24px var(--edge) 48px; }
+  h1 { color: var(--paper); font-size: clamp(42px, 12.4vw, 84px); line-height: 1; letter-spacing: -.045em; }
+  header :global(p) { max-width: 34em; font-size: clamp(18px, 1.5vw, 20px); }
+  header :global(p a) { text-underline-offset: 4px; } header :global(p a:hover) { color: var(--paper); }
+  .alone { display: flex; flex-direction: column; min-height: calc(100vh - 260px); }
+  .alone main { flex: 1; display: flex; align-items: center; }
+  .paper { padding: 56px var(--edge) 80px; background: var(--paper); }
+  .prose { max-width: 720px; }
+  @media (min-width: 900px) { .alone { min-height: calc(100vh - 120px); } header { padding-block: 56px 72px; } .paper { padding-block: 88px 120px; } }
+</style>

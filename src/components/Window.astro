@@ -1,0 +1,27 @@
+---
+/** A window as on the visitor's computer. Its size comes from the page around it. */
+interface Props { title: string; night?: boolean; day?: boolean; class?: string; lang?: string; style?: string }
+const { title, night = false, day = false, class: name, lang, style } = Astro.props;
+---
+<div class:list={['window', name, { night, day }]} lang={lang} style={style}>
+  <div class="head">
+    <svg class="on-mac" width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path class="dots" d="M0 6a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M18 6a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M36 6a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0" /></svg>
+    <span>{title}</span>
+    <svg class="on-win right" width="62" height="12" viewBox="0 0 62 12" aria-hidden="true"><path class="signs" d="M1 6.5H10M27 2H35.5V10.5H27ZM52 2L60.5 10.5M60.5 2L52 10.5" /></svg>
+  </div>
+  <div class="body"><slot /></div>
+</div>
+<style>
+  .window { display: flex; flex-direction: column; border-radius: 12px; overflow: clip; background: var(--paper); color: var(--ink); --window-line: #6b625b; box-shadow: 0 30px 70px -12px #00000099, 0 8px 20px #00000059, inset 0 1px 0 #ffffff99; }
+  .night { background: #1e1a18; color: var(--paper); --window-line: #a39b93; box-shadow: 0 30px 70px -12px #00000099, 0 8px 20px #00000059, inset 0 0 0 1px #ffece026; }
+  .day { box-shadow: 0 36px 64px -22px #5a22105c, 0 6px 18px #5a221026, inset 0 1px 0 #ffffff99; }
+  .night.day { box-shadow: 0 36px 64px -22px #5a22105c, 0 6px 18px #5a221026, inset 0 0 0 1px #ffece026; }
+  .head { display: flex; align-items: center; gap: 14px; height: 40px; flex: none; padding: 0 16px 0 18px; background: #efe8e0; color: #4a423c; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+  .night .head { background: #26211e; color: #cfc7bf; }
+  .right { margin-left: auto; }
+  svg { flex: none; }
+  .dots { fill: #cdc2b7; }
+  .night .dots { fill: #4a423c; }
+  .signs { fill: none; stroke: var(--window-line); stroke-width: 1.2; }
+  .body { position: relative; flex: 1; }
+</style>

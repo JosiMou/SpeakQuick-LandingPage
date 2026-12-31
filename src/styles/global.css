@@ -1,0 +1,46 @@
+@import '@fontsource-variable/host-grotesk/wght.css';
+
+:root {
+  --night: #12100f;
+  --panel: #1b1816;
+  --paper: #faf6f1;
+  --text: #cfc7bf;
+  --quiet: #a39b93;
+  --ink: #12100f;
+  --ink-text: #4a423c;
+  --ink-quiet: #5a5049;
+  --cursor: #ff5b1a;
+  --cursor-on-paper: #c2410c;
+  --line: #ffece026;
+  --side: 24px;
+  /* Where text starts. On a computer that is 16 px further in than the logo. */
+  --edge: var(--side);
+  /* The design is 1440 wide. On a computer everything that is placed by hand is measured in these. */
+  --u: calc(min(100vw, 1680px) / 1440);
+}
+@media (min-width: 700px) { :root { --side: 48px; } }
+@media (min-width: 1100px) { :root { --side: max(56px, calc((100vw - 1536px) / 2)); --edge: calc(50vw - 648 * var(--u)); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); color: var(--text); font-family: 'Host Grotesk Variable', system-ui, sans-serif; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--cursor); outline-offset: 3px; border-radius: 6px; }
+[id] { scroll-margin-top: 24px; }
+
+/* Windows is what the page shows unless it sees a Mac. The script in the head of Base.astro decides. */
+html[data-os='mac'] .on-win, html:not([data-os='mac']) .on-mac { display: none !important; }
+
+.skip { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 10px 18px; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; }
+.skip:focus { top: 16px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes blink { 0%, 55% { opacity: 1; } 60%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

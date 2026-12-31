@@ -1,0 +1,47 @@
+---
+import type { Copy } from '../copy/types';
+import { DOWNLOADS, SITE } from '../lib/site';
+/** The buttons for the installers. The visitor's own computer comes first; a phone gets a way to send
+ * the link to a computer, without giving us an address. */
+interface Props { copy: Copy; paper?: boolean; where: string }
+const { copy, paper = false, where } = Astro.props;
+const { buttons } = copy;
+const link = SITE + (copy.home === '/' ? '' : copy.home);
+const mail = `mailto:?subject=${encodeURIComponent(buttons.mailSubject)}&body=${encodeURIComponent(link)}`;
+const missing = { role: 'link', 'aria-disabled': 'true', title: buttons.missing, 'data-missing': '' } as const;
+---
+<div class:list={['downloads', { paper }]}>
+  {([['windows', DOWNLOADS.windows], ['mac', DOWNLOADS.mac]] as const).map(([os, href]) => (
+    <a class={`button ${os}`} {...(href ? { href, 'data-track': 'download', 'data-os': os, 'data-where': where } : missing)}>{buttons[os]}</a>
+  ))}
+  <a class="button phone" href={mail} data-share={link} data-track="send_link" data-where={where}>{buttons.phone}</a>
+</div>
+<style>
+  .downloads { display: flex; flex-wrap: wrap; gap: 12px; --first: var(--paper); --first-text: var(--night); --second: #1e1b19; --second-text: var(--paper); --ring: inset 0 0 0 1px #ffece024; --over: #fff; }
+  .paper { --first: var(--night); --first-text: var(--paper); --second: #ede4db; --second-text: var(--night); --ring: none; --over: #2c2623; }
+  .button { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 26px; border-radius: 999px; font-size: 17px; font-weight: 600; line-height: 24px; white-space: nowrap; text-decoration: none; background: var(--second); color: var(--second-text); box-shadow: var(--ring); transition: transform 160ms cubic-bezier(.23, 1, .32, 1), background-color 160ms ease; }
+  .button:active { transform: scale(.97); }
+  .windows, .phone { background: var(--first); color: var(--first-text); box-shadow: none; }
+  :global([data-os='mac']) .windows { background: var(--second); color: var(--second-text); box-shadow: var(--ring); }
+  :global([data-os='mac']) .mac { order: -1; background: var(--first); color: var(--first-text); box-shadow: none; }
+  .phone, :global([data-os='phone']) .windows, :global([data-os='phone']) .mac { display: none; }
+  :global([data-os='phone']) .phone { display: inline-flex; }
+  .button[data-missing] { cursor: not-allowed; }
+  @media (min-width: 1100px) {
+    .downloads { gap: calc(12 * var(--u)); }
+    .button { height: max(46px, calc(54 * var(--u))); padding: 0 calc(26 * var(--u)); font-size: max(14.5px, calc(17 * var(--u))); }
+  }
+  @media (hover: hover) {
+    .windows:hover, .phone:hover, :global([data-os='mac']) .mac:hover { background: var(--over); }
+    :global([data-os='mac']) .windows:hover, :global(html:not([data-os='mac'])) .mac:hover { background: color-mix(in srgb, var(--second), var(--second-text) 9%); }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-share]').forEach((button) => {
+    if (!navigator.share) return;
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      navigator.share({ title: 'SpeakQuick', url: button.dataset.share }).catch(() => {});
+    });
+  });
+</script>

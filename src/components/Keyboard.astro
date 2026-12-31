@@ -1,0 +1,17 @@
+---
+import mac from '../assets/keyboards/mac.svg?url';
+import windows from '../assets/keyboards/windows.svg?url';
+import windowsDe from '../assets/keyboards/windows-de.svg?url';
+/** A picture, drawn by scripts/keyboards.mjs. Not loaded ahead, or everybody would get both. */
+interface Props { class?: string; lang: 'en' | 'de'; first?: boolean }
+const { class: name, lang, first = false } = Astro.props;
+const loading = 'lazy';
+---
+<div class={name}>
+  {[['on-win', lang === 'de' ? windowsDe : windows], ['on-mac', mac]].map(([os, src]) => (
+    <img class={os} src={src} width="1500" height="460" alt="" loading={loading} fetchpriority={first ? 'high' : undefined} />
+  ))}
+</div>
+<style>
+  img { width: 100%; height: auto; max-width: none; }
+</style>

@@ -1,0 +1,6 @@
+---
+import Article from '../../components/blog/Article.astro';
+import { articles } from '../../lib/blog';
+export const getStaticPaths = async () => (await articles('en')).map((article) => ({ params: { slug: article.id }, props: { article } }));
+---
+<Article lang="en" article={Astro.props.article} />

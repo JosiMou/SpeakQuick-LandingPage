@@ -1,0 +1,71 @@
+---
+import type { Copy } from '../../copy/types';
+import Cursor from '../Cursor.astro';
+import Window from '../Window.astro';
+interface Props { copy: Copy }
+const { speed } = Astro.props.copy;
+---
+<section class="speed">
+  <div class="stage">
+    <div class="words">
+      <h2>{speed.title[0]} <br />{speed.title[1]}</h2>
+      <p>{speed.text}</p>
+    </div>
+    <div class="spoken">
+      <h3>{speed.spoken}</h3>
+      <Window title={speed.window} day><p class="text"><span data-spoken>{speed.message}</span> <Cursor size={1} paper /></p></Window>
+    </div>
+    <div class="typed">
+      <h3>{speed.typed}</h3>
+      <Window title={speed.window} night day><p class="text"><span data-typed>{speed.typedText}</span><i></i></p></Window>
+    </div>
+  </div>
+</section>
+<style>
+  .speed { position: relative; color: #3a2418; background: linear-gradient(180deg, #faf6f1, #f2d3b6 34%, #f0a070 68%, #d04a18); background: linear-gradient(180deg in oklab, #faf6f1, #f2d3b6 34%, #f0a070 68%, #d04a18); }
+  .stage { display: flex; flex-direction: column; gap: 36px; padding: 56px var(--side) 92px; }
+  .words { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
+  h2 { color: var(--ink); font-size: clamp(42px, 13.2vw, 76px); line-height: 1; letter-spacing: -.045em; }
+  h3 { color: var(--ink); font-size: 17px; line-height: 24px; margin-bottom: 10px; }
+  .spoken, .typed { max-width: 640px; }
+  .text { padding: 20px 20px 26px; font-size: 27px; font-weight: 500; line-height: 35px; letter-spacing: -.025em; min-height: 132px; }
+  .typed .text { min-height: 96px; }
+  .text :global(.cursor) { display: inline-block; vertical-align: .35em; }
+  i { display: inline-block; width: 2px; height: 1.15em; margin-left: 3px; vertical-align: -.2em; background: var(--quiet); }
+  @media (min-width: 1100px) {
+    .stage { position: relative; display: block; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); margin: auto; padding: calc(150 * var(--u)) calc(72 * var(--u)) 0; }
+    .words { gap: calc(22 * var(--u)); width: calc(500 * var(--u)); max-width: none; font-size: max(17px, calc(20 * var(--u))); }
+    .words p { width: calc(430 * var(--u)); }
+    h2 { font-size: calc(80 * var(--u)); line-height: calc(80 * var(--u)); white-space: nowrap; }
+    h3 { font-size: calc(18 * var(--u)); line-height: calc(26 * var(--u)); margin-bottom: calc(14 * var(--u)); }
+    .spoken, .typed { position: absolute; max-width: none; }
+    .spoken { left: calc(640 * var(--u)); top: calc(130 * var(--u)); width: calc(720 * var(--u)); }
+    .typed { left: calc(420 * var(--u)); top: calc(500 * var(--u)); width: calc(620 * var(--u)); }
+    .text, .typed .text { padding: calc(34 * var(--u)) calc(36 * var(--u)); font-size: calc(42 * var(--u)); line-height: calc(54 * var(--u)); min-height: calc(230 * var(--u)); }
+    .typed .text { min-height: calc(160 * var(--u)); }
+  }
+</style>
+<script>
+  // Once, when it comes into view: four seconds in real time. The typed words come letter by letter,
+  // the spoken ones all together when the person lets go. Without this the end of it is shown.
+  const spoken = document.querySelector<HTMLElement>('[data-spoken]')!;
+  const typed = document.querySelector<HTMLElement>('[data-typed]')!;
+  const start = spoken.getBoundingClientRect().top;
+  if (start > innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const text = typed.textContent!, seconds = 4;
+    spoken.style.visibility = 'hidden';
+    typed.textContent = '';
+    new IntersectionObserver(([entry], watch) => {
+      if (!entry.isIntersecting) return;
+      watch.disconnect();
+      const began = performance.now();
+      const step = (now: number) => {
+        const part = Math.min(1, (now - began) / 1000 / seconds);
+        typed.textContent = text.slice(0, Math.round(text.length * part));
+        if (part < 1) return void requestAnimationFrame(step);
+        spoken.style.visibility = '';
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 }).observe(spoken.closest('.window')!);
+  }
+</script>

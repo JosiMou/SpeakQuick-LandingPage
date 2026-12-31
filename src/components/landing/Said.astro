@@ -1,0 +1,79 @@
+---
+import type { Copy } from '../../copy/types';
+import Cursor from '../Cursor.astro';
+import Window from '../Window.astro';
+interface Props { copy: Copy }
+const { said } = Astro.props.copy;
+---
+<section class="said" id="how">
+  <div class="stage">
+    <div class="words">
+      <h2>{said.title[0]} <br />{said.title[1]}</h2>
+      <div class="one">
+        <p class="quote">{said.um.quote.map(([text, out]) => out ? <s>{text}</s> : text)}</p>
+        <p>{said.um.note}</p>
+      </div>
+      <Window class="chat" title={said.chat.title} night day>
+        <div class="talk" aria-hidden="true"><p>{said.chat.them}</p><p class="you">{said.chat.you}</p></div>
+      </Window>
+      <div class="one">
+        <p class="quote">{said.address.quote}</p>
+        <p>{said.address.note}</p>
+      </div>
+      <Window class="form" title={said.form.title} day>
+        <div class="fields" aria-hidden="true">
+          <p class="more"><span>{said.form.name}</span><b>Jonas Weber</b></p>
+          <p class="now"><span>{said.form.address}</span><b>Lindenweg 12, 50667 Köln <Cursor size={1.4} paper /></b></p>
+          <p class="more"><span>{said.form.note}</span><b>{said.form.noteText}</b></p>
+        </div>
+      </Window>
+      <div class="one">
+        <p class="quote" lang={said.language.quoteLang}>{said.language.quote}</p>
+        <p>{said.language.note}</p>
+      </div>
+      <Window class="note" title={said.note.title} day lang={said.language.quoteLang}>
+        <div class="lines" aria-hidden="true">{said.note.text.map((text, i) => <p>{text}{i === said.note.text.length - 1 && <> <Cursor size={1.4} paper /></>}</p>)}</div>
+      </Window>
+    </div>
+  </div>
+</section>
+<style>
+  .said { position: relative; overflow: clip; background: radial-gradient(90% 40% at 90% 45%, #eac9a8b3, #ead9c500), var(--paper); color: var(--ink-quiet); }
+  .stage { padding: 80px var(--side) 84px; }
+  h2 { color: var(--ink); font-size: clamp(38px, 11.4vw, 64px); line-height: 1.04; letter-spacing: -.04em; margin-bottom: 52px; }
+  .one { display: flex; flex-direction: column; gap: 10px; max-width: 620px; font-size: 17px; line-height: 26px; }
+  .quote { color: var(--ink); font-size: 28px; font-weight: 500; line-height: 36px; letter-spacing: -.02em; }
+  s { color: var(--cursor-on-paper); text-decoration-thickness: 1px; }
+  .said :global(.window) { width: 100%; max-width: 480px; margin: 22px 0 56px; }
+  .said :global(.window.note) { margin-bottom: 0; }
+  .talk { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 22px; font-size: 16px; line-height: 24px; color: var(--paper); }
+  .talk p { align-self: flex-start; padding: 9px 14px; border-radius: 18px; background: #3a332e; }
+  .talk .you { align-self: flex-end; max-width: 78%; background: #ede4db; color: var(--ink); }
+  .fields { padding: 16px 16px 20px; font-size: 14px; line-height: 20px; font-weight: 500; }
+  .fields p { display: flex; flex-direction: column; gap: 6px; }
+  .fields .more { display: none; }
+  .fields b { display: flex; align-items: center; gap: 6px; height: 46px; padding-left: 13px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px #12100f26; color: var(--ink); font-size: 16px; font-weight: 400; }
+  .now b { box-shadow: inset 0 0 0 2px var(--cursor-on-paper); }
+  .lines { padding: 18px 18px 24px; font-size: 16px; line-height: 27px; color: var(--ink); }
+  .lines :global(.cursor) { display: inline-block; vertical-align: .16em; }
+
+  @media (min-width: 1100px) {
+    .said { background: radial-gradient(calc(600 * var(--u)) calc(650 * var(--u)) at 80% calc(360 * var(--u)), #eac9a8b3, #ead9c566 50%, #ead9c500), var(--paper); }
+    .stage { position: relative; width: calc(1440 * var(--u)); min-height: calc(1010 * var(--u)); margin: auto; padding: calc(112 * var(--u)) calc(72 * var(--u)) calc(80 * var(--u)); }
+    .words { display: flex; flex-direction: column; gap: calc(44 * var(--u)); width: calc(610 * var(--u)); }
+    h2 { font-size: calc(72 * var(--u)); line-height: calc(74 * var(--u)); margin: 0 0 calc(40 * var(--u)); white-space: nowrap; }
+    .quote { font-size: calc(40 * var(--u)); line-height: calc(50 * var(--u)); }
+    .one { gap: calc(12 * var(--u)); }
+    .said :global(.window) { position: absolute; max-width: none; margin: 0; }
+    .said :global(.chat) { left: calc(748 * var(--u)); top: calc(300 * var(--u)); width: calc(440 * var(--u)); height: calc(232 * var(--u)); z-index: 1; }
+    .said :global(.form) { left: calc(960 * var(--u)); top: calc(478 * var(--u)); width: calc(420 * var(--u)); height: calc(330 * var(--u)); }
+    .said :global(.window.note) { left: calc(716 * var(--u)); top: calc(768 * var(--u)); width: calc(480 * var(--u)); height: calc(176 * var(--u)); z-index: 1; }
+    .talk { gap: calc(12 * var(--u)); padding: calc(22 * var(--u)); font-size: calc(17 * var(--u)); line-height: calc(25 * var(--u)); }
+    .talk .you { max-width: calc(300 * var(--u)); }
+    .fields { display: flex; flex-direction: column; gap: calc(18 * var(--u)); padding: calc(24 * var(--u)) calc(26 * var(--u)); font-size: calc(14 * var(--u)); }
+    .fields p { gap: calc(6 * var(--u)); }
+    .fields .more { display: flex; }
+    .fields b { height: calc(46 * var(--u)); font-size: calc(17 * var(--u)); }
+    .lines { padding: calc(24 * var(--u)) calc(26 * var(--u)); font-size: calc(18 * var(--u)); line-height: calc(33 * var(--u)); }
+  }
+</style>
