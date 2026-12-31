@@ -17,9 +17,9 @@ const missing = { role: 'link', 'aria-disabled': 'true', title: buttons.missing,
   <a class="button phone" href={mail} data-share={link} data-track="send_link" data-where={where}>{buttons.phone}</a>
 </div>
 <style>
-  .downloads { display: flex; flex-wrap: wrap; gap: 12px; --first: var(--paper); --first-text: var(--night); --second: #1e1b19; --second-text: var(--paper); --ring: inset 0 0 0 1px #ffece024; --over: #fff; }
-  .paper { --first: var(--night); --first-text: var(--paper); --second: #ede4db; --second-text: var(--night); --ring: none; --over: #2c2623; }
-  .button { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 26px; border-radius: 999px; font-size: 17px; font-weight: 600; line-height: 24px; white-space: nowrap; text-decoration: none; background: var(--second); color: var(--second-text); box-shadow: var(--ring); transition: transform 160ms cubic-bezier(.23, 1, .32, 1), background-color 160ms ease; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 12px; --first: var(--paper); --first-text: var(--night); --second: #0000; --second-text: var(--paper); --ring: inset 0 0 0 1px #ffece03d; --over: #fff; }
+  .paper { --first: var(--night); --first-text: var(--paper); --second: #0000; --second-text: var(--night); --ring: inset 0 0 0 1px #12100f3d; --over: #2c2623; }
+  .button { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 26px; border-radius: 999px; font-size: 17px; font-weight: 500; line-height: 24px; white-space: nowrap; text-decoration: none; background: var(--second); color: var(--second-text); box-shadow: var(--ring); transition: transform 160ms cubic-bezier(.23, 1, .32, 1), background-color 160ms ease; }
   .button:active { transform: scale(.97); }
   .windows, .phone { background: var(--first); color: var(--first-text); box-shadow: none; }
   :global([data-os='mac']) .windows { background: var(--second); color: var(--second-text); box-shadow: var(--ring); }

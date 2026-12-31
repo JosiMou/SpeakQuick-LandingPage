@@ -55,9 +55,9 @@ const app = ['Words', 'AI', 'Settings', 'Licence', 'About'];
   .texts { position: relative; overflow: clip; background: var(--night); }
   .stage { padding: 60px var(--side) 80px; }
   .words { display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
-  h2 { color: var(--paper); font-size: clamp(40px, 11.8vw, 64px); line-height: 1.04; letter-spacing: -.04em; }
+  h2 { color: var(--paper); font-size: var(--head); line-height: 1.12; letter-spacing: -.03em; }
   .scene { position: relative; margin-top: 40px; max-width: 620px; }
-  .scene::before { content: ''; position: absolute; inset: -120px -140px; background: radial-gradient(50% 50%, #ff5b1a4d, #c2410c24 45%, #c2410c00); }
+  .scene::before { content: ''; position: absolute; inset: -120px -140px; background: radial-gradient(50% 50%, #ff5b1a2e, #c2410c1a 45%, #c2410c00); }
   .app { position: relative; height: 520px; overflow: clip; border-radius: 14px; background: #100e0d; box-shadow: inset 0 0 0 1px #ffece02e, 0 40px 80px -20px #000000b3; color: var(--quiet); font-size: 15px; line-height: 22px; }
   .menu { padding: 18px; }
   .menu span { display: none; }
@@ -82,8 +82,7 @@ const app = ['Words', 'AI', 'Settings', 'Licence', 'About'];
     .stage { position: relative; width: calc(1440 * var(--u)); height: calc(880 * var(--u)); margin: auto; padding: calc(150 * var(--u)) calc(72 * var(--u)) 0; }
     .words { position: relative; z-index: 1; gap: calc(22 * var(--u)); width: calc(420 * var(--u)); font-size: max(17px, calc(19 * var(--u))); }
     .words p { width: calc(380 * var(--u)); }
-    h2 { font-size: calc(60 * var(--u)); line-height: calc(62 * var(--u)); white-space: nowrap; }
-    h2:lang(de) { font-size: calc(54 * var(--u)); }
+    h2 { white-space: nowrap; }
     .scene { position: static; margin: 0; }
     .scene::before { inset: 0 calc(-220 * var(--u)) 0 calc(260 * var(--u)); }
     .app { position: absolute; left: calc(520 * var(--u)); top: calc(110 * var(--u)); width: calc(980 * var(--u)); height: calc(660 * var(--u)); display: flex; font-size: calc(15 * var(--u)); line-height: calc(22 * var(--u)); }

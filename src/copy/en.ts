@@ -14,19 +14,11 @@ export const en: Copy = {
     kind: 'Dictation software for Windows and Mac',
     title: ['Type with', 'your voice.'],
     lead: {
-      win: 'Hold two keys, talk, and your words appear at the cursor. In emails, chats and documents.',
-      mac: 'Hold one key, talk, and your words appear at the cursor. In emails, chats and documents.',
+      win: 'Hold two keys, talk, and your words appear at the cursor.',
+      mac: 'Hold one key, talk, and your words appear at the cursor.',
     },
     terms: 'Free for 14 days. Then €38 once, no subscription.',
-    said: ['“Does ten', 'on Thursday', 'still work?”'],
-    inbox: {
-      title: 'Inbox',
-      mails: [['Lena Hoffmann', '21:04', 'Kitchen on Thursday'], ['Print shop', '19:40', 'Your proofs are ready'], ['Jonas', '18:12', 'Keys for the flat'], ['City library', '16:55', 'Two books due on Monday'], ['Mira Vogt', '14:20', 'Photos from Sunday']],
-    },
-    mail: {
-      title: 'Re: Kitchen on Thursday', to: 'To',
-      text: ['Hi Lena, thanks for the photos. The shelves look great, but the drawer next to the oven still sticks a little.', 'I’ll bring the new handles, so please leave the old ones where they are.'],
-    },
+    mail: { title: 'Re: Kitchen on Thursday', text: 'Hi Lena, the shelves look great. I’ll bring the new handles on Thursday.' },
   },
   said: {
     title: ['You can say “um”.', 'It won’t write it.'],
@@ -34,7 +26,7 @@ export const en: Copy = {
     address: { quote: '“My address.”', note: 'Save what you type all the time. Say “my address” and the whole address is there.' },
     language: { quote: '“Kannst du morgen die Schlüssel mitbringen?”', quoteLang: 'de', note: 'It writes 78 languages and hears which of yours you’re speaking, so there’s nothing to switch.' },
     chat: { title: 'Mira', them: 'Table is booked for half past twelve!', you: 'Can we move lunch to one? I’m still at the workshop.' },
-    form: { title: 'Delivery details', name: 'Name', address: 'Address', note: 'Note for the driver', noteText: 'Ring twice, please.' },
+    form: { title: 'Delivery details', address: 'Address' },
     note: { title: 'Notiz an Paul', text: ['Der Keller ist wieder trocken, danke dir.', 'Kannst du morgen die Schlüssel mitbringen?'] },
   },
   speed: {

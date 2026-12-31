@@ -13,9 +13,8 @@ export interface Copy {
   buttons: Record<'windows' | 'mac' | 'phone' | 'missing' | 'mailSubject', string>;
   bar: { listening: string; long: Both };
   hero: {
-    kind: string; title: Lines; lead: Both; terms: string; said: string[];
-    inbox: { title: string; mails: [from: string, time: string, about: string][] };
-    mail: { title: string; to: string; text: string[] };
+    kind: string; title: Lines; lead: Both; terms: string;
+    mail: Record<'title' | 'text', string>;
   };
   said: {
     title: Lines;
@@ -24,7 +23,7 @@ export interface Copy {
     address: { quote: string; note: string };
     language: { quote: string; quoteLang: string; note: string };
     chat: Record<'title' | 'them' | 'you', string>;
-    form: Record<'title' | 'name' | 'address' | 'note' | 'noteText', string>;
+    form: Record<'title' | 'address', string>;
     note: { title: string; text: string[] };
   };
   speed: { title: Lines } & Record<'text' | 'spoken' | 'typed' | 'window' | 'message' | 'typedText', string>;

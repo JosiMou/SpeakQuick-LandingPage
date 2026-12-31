@@ -14,19 +14,11 @@ export const de: Copy = {
     kind: 'Diktiersoftware für Windows und Mac',
     title: ['Sprich, statt', 'zu tippen.'],
     lead: {
-      win: 'Halte zwei Tasten, sprich, und deine Worte stehen da, wo dein Cursor ist. In E-Mails, Chats und Dokumenten.',
-      mac: 'Halte eine Taste, sprich, und deine Worte stehen da, wo dein Cursor ist. In E-Mails, Chats und Dokumenten.',
+      win: 'Halte zwei Tasten, sprich, und deine Worte stehen da, wo dein Cursor ist.',
+      mac: 'Halte eine Taste, sprich, und deine Worte stehen da, wo dein Cursor ist.',
     },
     terms: '14 Tage kostenlos. Danach einmalig 38 €, kein Abo.',
-    said: ['„Passt', 'Donnerstag', 'um zehn', 'noch?“'],
-    inbox: {
-      title: 'Posteingang',
-      mails: [['Lena Hoffmann', '21:04', 'Küche am Donnerstag'], ['Druckerei', '19:40', 'Deine Abzüge sind fertig'], ['Jonas', '18:12', 'Schlüssel für die Wohnung'], ['Stadtbücherei', '16:55', 'Zwei Bücher bis Montag'], ['Mira Vogt', '14:20', 'Fotos vom Sonntag']],
-    },
-    mail: {
-      title: 'AW: Küche am Donnerstag', to: 'An',
-      text: ['Hallo Lena, danke für die Fotos. Die Regale sehen super aus, nur die Schublade neben dem Ofen klemmt noch ein bisschen.', 'Ich bringe die neuen Griffe mit, lass die alten bitte einfach dran.'],
-    },
+    mail: { title: 'AW: Küche am Donnerstag', text: 'Hallo Lena, die Regale sehen super aus. Die neuen Griffe bringe ich am Donnerstag mit.' },
   },
   said: {
     title: ['Sag ruhig „ähm“.', 'Es steht nicht im Text.'],
@@ -34,7 +26,7 @@ export const de: Copy = {
     address: { quote: '„Meine Adresse.“', note: 'Speichere, was du ständig tippst. Sag „meine Adresse“, und die ganze Adresse steht da.' },
     language: { quote: '“Could you bring the keys tomorrow?”', quoteLang: 'en', note: 'Es schreibt 78 Sprachen und hört, welche von deinen du gerade sprichst. Du musst nichts umstellen.' },
     chat: { title: 'Mira', them: 'Tisch ist für halb eins reserviert!', you: 'Können wir erst um eins essen? Ich bin noch in der Werkstatt.' },
-    form: { title: 'Lieferadresse', name: 'Name', address: 'Adresse', note: 'Hinweis zur Lieferung', noteText: 'Bitte zweimal klingeln.' },
+    form: { title: 'Lieferadresse', address: 'Adresse' },
     note: { title: 'Note to Paul', text: ['The cellar is dry again, thank you.', 'Could you bring the keys tomorrow?'] },
   },
   speed: {

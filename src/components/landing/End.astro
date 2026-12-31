@@ -20,19 +20,16 @@ const { copy } = Astro.props;
 <style>
   .end { position: relative; overflow: clip; background: var(--night); }
   .stage { position: relative; padding: 470px var(--side) 40px; }
-  .end :global(.keys) { position: absolute; left: -67px; top: -90px; width: 1875px; }
+  .end :global(.keys) { position: absolute; left: -67px; top: -90px; width: 1500px; opacity: .8; }
   .shade { position: absolute; inset: 0 -100vw 0 0; background: linear-gradient(180deg, #12100f, #12100f00 140px, #12100f00 340px, #12100f 480px); }
   .words { position: relative; display: flex; flex-direction: column; gap: 18px; max-width: 580px; }
-  h2 { color: var(--paper); font-size: clamp(40px, 12.4vw, 76px); line-height: 1; letter-spacing: -.045em; }
-  h2:lang(de) { font-size: clamp(36px, 10.4vw, 68px); }
+  h2 { color: var(--paper); font-size: var(--head); line-height: 1.12; letter-spacing: -.03em; }
   @media (min-width: 1100px) {
-    .stage { width: calc(1440 * var(--u)); height: calc(860 * var(--u)); margin: auto; padding: calc(236 * var(--u)) 0 0 calc(800 * var(--u)); }
-    .end :global(.keys) { left: calc(-185 * var(--u)); top: calc(-230 * var(--u)); width: calc(3750 * var(--u)); }
-    .shade { background: linear-gradient(180deg, #12100f, #12100f00 calc(260 * var(--u))), linear-gradient(90deg, #12100f00 calc(600 * var(--u)), #12100fd9 calc(850 * var(--u)), #12100f calc(1100 * var(--u))); }
-    :global([data-os='mac']) .shade { background: linear-gradient(180deg, #12100f, #12100f00 calc(260 * var(--u))), linear-gradient(90deg, #12100f00 calc(432 * var(--u)), #12100fe6 calc(648 * var(--u)), #12100f calc(763 * var(--u))); }
+    .stage { width: calc(1440 * var(--u)); height: calc(700 * var(--u)); margin: auto; padding: calc(210 * var(--u)) 0 0 calc(800 * var(--u)); }
+    .end :global(.keys) { left: 0; top: calc(-10 * var(--u)); width: calc(2100 * var(--u)); }
+    .shade { background: linear-gradient(180deg, #12100f, #12100f00 calc(260 * var(--u))), linear-gradient(90deg, #12100f00 calc(460 * var(--u)), #12100fe6 calc(670 * var(--u)), #12100f calc(770 * var(--u))); }
     .words { gap: calc(28 * var(--u)); width: calc(590 * var(--u)); max-width: none; font-size: max(17px, calc(20 * var(--u))); }
     .words p { width: calc(480 * var(--u)); }
-    h2, h2:lang(de) { font-size: calc(84 * var(--u)); line-height: calc(82 * var(--u)); white-space: nowrap; }
-    h2:lang(de) { font-size: calc(72 * var(--u)); line-height: calc(74 * var(--u)); }
+    h2 { white-space: nowrap; }
   }
 </style>

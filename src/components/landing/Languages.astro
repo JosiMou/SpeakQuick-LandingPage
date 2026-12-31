@@ -18,20 +18,20 @@ const all = languages.map((one) => ({ name: one[lang], kind: one.kind })).sort((
 <style>
   .languages { padding: 72px var(--side); background: var(--paper); color: var(--ink-text); }
   .words { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
-  h2 { color: var(--ink); font-size: clamp(38px, 11.3vw, 64px); line-height: 1.04; letter-spacing: -.04em; }
-  ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 32px 0; list-style: none; color: var(--ink); font-size: 21px; font-weight: 500; line-height: 34px; letter-spacing: -.01em; }
+  h2 { color: var(--ink); font-size: var(--head); line-height: 1.12; letter-spacing: -.03em; }
+  ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 32px 0; list-style: none; color: var(--ink); font-size: 18px; line-height: 31px; letter-spacing: -.01em; }
   li { position: relative; white-space: nowrap; }
   .start { color: var(--cursor-on-paper); }
   .untested { color: #786d64; }
   .mistakes { color: var(--ink); text-decoration: underline dotted 2px var(--cursor-on-paper); text-underline-offset: .22em; }
   .legend { display: flex; flex-direction: column; gap: 4px; font-size: 17px; line-height: 27px; }
   b { font-weight: 600; }
-  @media (min-width: 700px) { .legend { flex-direction: row; gap: 40px; } ul { font-size: 26px; line-height: 42px; gap: 4px 22px; } }
+  @media (min-width: 700px) { .legend { flex-direction: row; gap: 40px; } ul { font-size: 20px; line-height: 35px; gap: 4px 20px; } }
   @media (min-width: 1100px) {
     .languages { padding: calc(112 * var(--u)) var(--edge); }
     .words { flex-direction: row; justify-content: space-between; gap: 0; max-width: none; font-size: max(17px, calc(20 * var(--u))); line-height: 1.6; }
     .words p { width: calc(440 * var(--u)); padding-top: calc(10 * var(--u)); }
-    h2 { font-size: calc(72 * var(--u)); line-height: calc(74 * var(--u)); white-space: nowrap; }
-    ul { gap: calc(6 * var(--u)) calc(26 * var(--u)); margin: calc(56 * var(--u)) 0; font-size: calc(32 * var(--u)); line-height: calc(48 * var(--u)); letter-spacing: -.02em; }
+    h2 { white-space: nowrap; }
+    ul { gap: calc(6 * var(--u)) calc(26 * var(--u)); margin: calc(56 * var(--u)) 0; font-size: calc(23 * var(--u)); line-height: calc(38 * var(--u)); }
   }
 </style>

@@ -53,8 +53,8 @@ const other = blog[lang === 'de' ? 'en' : 'de'].path;
 <style>
   .night { background: radial-gradient(700px 420px at 75% 60px, #ead9c521, #ead9c500), var(--night); }
   .title { display: flex; flex-direction: column; gap: 16px; padding: 22px var(--edge) 34px; }
-  h1 { color: var(--paper); font-size: clamp(42px, 12.8vw, 72px); line-height: .98; letter-spacing: -.045em; }
-  h1:lang(de) { font-size: clamp(38px, 11.4vw, 68px); }
+  h1 { color: var(--paper); font-size: clamp(38px, 10.8vw, 60px); line-height: 1.06; letter-spacing: -.035em; }
+  h1:lang(de) { font-size: clamp(36px, 10vw, 58px); }
   .title p { max-width: 26em; line-height: 1.5; }
   article { position: relative; }
   /* The whole article is the link, not only its title. */
@@ -68,10 +68,10 @@ const other = blog[lang === 'de' ? 'en' : 'de'].path;
   .newest { margin: 0 var(--edge) 64px; }
   .newest .about { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; }
   .kind { color: #ffb08a; font-size: 16px; font-weight: 500; line-height: 24px; }
-  .newest h2 { color: var(--paper); font-size: clamp(30px, 7.7vw, 44px); line-height: 1.1; letter-spacing: -.035em; }
+  .newest h2 { color: var(--paper); font-size: clamp(27px, 7vw, 38px); line-height: 1.16; letter-spacing: -.028em; }
   .newest .when { color: var(--quiet); font-size: 16px; line-height: 24px; }
   .all { padding: 60px var(--edge) 64px; background: var(--paper); color: var(--ink-quiet); }
-  .all h2 { color: var(--ink); font-size: clamp(40px, 5vw, 56px); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 24px; }
+  .all h2 { color: var(--ink); font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -.03em; margin-bottom: 24px; }
   .all article { display: grid; grid-template-columns: 112px 1fr; column-gap: 16px; padding: 20px 0; border-top: 1px solid #12100f1f; }
   .all .cover { border-radius: 8px; grid-row: span 2; align-self: start; }
   .all h3 { color: var(--ink); font-size: 19px; line-height: 1.26; letter-spacing: -.02em; }
@@ -91,12 +91,12 @@ const other = blog[lang === 'de' ? 'en' : 'de'].path;
   }
   @media (min-width: 1100px) {
     .title { flex-direction: row; align-items: flex-end; justify-content: space-between; padding-block: 56px 64px; }
-    h1, h1:lang(de) { font-size: calc(92 * var(--u)); line-height: calc(90 * var(--u)); white-space: nowrap; }
+    h1, h1:lang(de) { font-size: calc(68 * var(--u)); line-height: calc(72 * var(--u)); white-space: nowrap; }
     .title p { width: 400px; font-size: 20px; line-height: 31px; padding-bottom: 6px; }
     .newest { display: flex; align-items: center; gap: 64px; margin-bottom: 120px; }
     .newest .cover { width: 60.5%; border-radius: 20px; }
     .newest .about { gap: 20px; padding: 0; }
-    .newest h2 { font-size: calc(44 * var(--u)); }
+    .newest h2 { font-size: calc(38 * var(--u)); }
     .newest .text { line-height: 29px; }
   }
 </style>

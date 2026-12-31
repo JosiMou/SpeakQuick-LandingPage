@@ -20,11 +20,11 @@ const { long, bar } = Astro.props.copy;
   </div>
 </section>
 <style>
-  .long { position: relative; margin-top: -1px; overflow: clip; color: var(--paper); font-weight: 500;
-    background: radial-gradient(110% 38% at 20% 62%, #ff8a5280, #ff5b1a00), linear-gradient(180deg, #d04a18, #6e240d 46%, #2a1710 82%, #12100f); }
-  .stage { display: flex; flex-direction: column; gap: 40px; padding: 40px var(--side) 90px; }
+  .long { position: relative; margin-top: -1px; overflow: clip; color: var(--paper);
+    background: linear-gradient(180deg in oklab, #c4845f, #915539 6%, #6b3d2b 13%, #4b2b21 30%, #2a1b17 60%, #12100f); }
+  .stage { display: flex; flex-direction: column; gap: 40px; padding: 120px var(--side) 90px; }
   .words { display: flex; flex-direction: column; gap: 16px; max-width: 560px; }
-  h2 { font-size: clamp(40px, 12.6vw, 76px); line-height: 1; letter-spacing: -.045em; }
+  h2 { font-size: var(--head); line-height: 1.12; letter-spacing: -.03em; }
   .bar-place { padding-top: 8px; }
   .bar-place :global(.bar) { max-width: 100%; }
   .long :global(.speech) { max-width: 700px; height: 440px; }
@@ -34,12 +34,12 @@ const { long, bar } = Astro.props.copy;
     .text { height: 400px; mask-image: linear-gradient(#000 70%, #0000 97%); }
   }
   @media (min-width: 1100px) {
-    .long { background: radial-gradient(calc(750 * var(--u)) calc(430 * var(--u)) at calc(50vw - 230 * var(--u)) calc(370 * var(--u)), #ffc09a, #ff8a5299 26%, #ff5b1a40 58%, #ff5b1a00), linear-gradient(180deg, #d04a18, #6e240d 42%, #2a1710 76%, #12100f); }
-    .stage { position: relative; display: block; width: calc(1440 * var(--u)); min-height: calc(860 * var(--u)); margin: auto; padding: calc(200 * var(--u)) 0 0 calc(844 * var(--u)); }
+    .long { background: radial-gradient(calc(750 * var(--u)) calc(430 * var(--u)) at calc(50vw - 230 * var(--u)) calc(370 * var(--u)), #ffb08a4d, #ff8a5226 45%, #ff5b1a00), linear-gradient(180deg in oklab, #c4845f, #9b5e42 8%, #744330 17%, #4b2b21 34%, #2a1b17 60%, #12100f); }
+    .stage { position: relative; display: block; width: calc(1440 * var(--u)); min-height: calc(820 * var(--u)); margin: auto; padding: calc(230 * var(--u)) 0 0 calc(844 * var(--u)); }
     .words { gap: calc(24 * var(--u)); width: calc(530 * var(--u)); max-width: none; font-size: max(17px, calc(21 * var(--u))); }
     .words p { width: calc(470 * var(--u)); }
-    h2 { font-size: calc(80 * var(--u)); line-height: calc(80 * var(--u)); white-space: nowrap; }
-    .long :global(.speech) { position: absolute; left: calc(72 * var(--u)); top: calc(60 * var(--u)); width: calc(700 * var(--u)); max-width: none; height: auto; }
+    h2 { white-space: nowrap; }
+    .long :global(.speech) { position: absolute; left: calc(72 * var(--u)); top: calc(120 * var(--u)); width: calc(700 * var(--u)); max-width: none; height: auto; }
     .text { gap: calc(18 * var(--u)); padding: calc(40 * var(--u)) calc(60 * var(--u)) calc(44 * var(--u)) calc(56 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(35 * var(--u)); }
   }
 </style>

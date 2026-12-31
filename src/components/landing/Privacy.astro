@@ -63,8 +63,7 @@ const cable = 'M1460 520C1290 760 1090 480 880 590C760 652 650 668 548 636';
   .privacy { position: relative; overflow: clip; background: radial-gradient(100% 45% at 60% 48%, #ead9c52b, #ead9c500), var(--night); }
   .stage { display: flex; flex-direction: column; gap: 36px; padding: 40px var(--side) 84px; }
   .words { display: flex; flex-direction: column; gap: 16px; max-width: 620px; }
-  h2 { color: var(--paper); font-size: clamp(36px, 10.9vw, 72px); line-height: 1.02; letter-spacing: -.045em; }
-  h2:lang(de) { font-size: clamp(32px, 9.3vw, 66px); }
+  h2 { color: var(--paper); font-size: var(--head); line-height: 1.12; letter-spacing: -.03em; }
   /* On a phone only the plug and the socket, cut out of the whole drawing. */
   .unplugged { position: relative; height: min(39vw, 280px); margin: 0 calc(-1 * var(--side)); overflow: clip; }
   .unplugged svg { position: absolute; width: min(244vw, 1752px); left: max(-7.1vw, -50px); top: max(-81vw, -582px); }
@@ -80,11 +79,10 @@ const cable = 'M1460 520C1290 760 1090 480 880 590C760 652 650 668 548 636';
     .stage { position: relative; display: block; width: calc(1440 * var(--u)); margin: auto; padding: calc(130 * var(--u)) calc(72 * var(--u)) calc(110 * var(--u)); }
     .words { gap: calc(24 * var(--u)); width: calc(700 * var(--u)); max-width: none; min-height: calc(660 * var(--u)); font-size: max(17px, calc(20 * var(--u))); }
     .words p { width: calc(480 * var(--u)); }
-    h2, h2:lang(de) { font-size: calc(80 * var(--u)); line-height: calc(80 * var(--u)); white-space: nowrap; }
-    h2:lang(de) { font-size: calc(72 * var(--u)); line-height: calc(74 * var(--u)); }
+    h2 { white-space: nowrap; }
     .unplugged { position: absolute; inset: 0; height: auto; margin: 0; overflow: visible; pointer-events: none; }
     .unplugged svg { width: 100%; left: 0; top: 0; overflow: visible; }
-    .privacy :global(.report) { position: absolute; left: calc(800 * var(--u)); top: calc(130 * var(--u)); width: calc(560 * var(--u)); max-width: none; min-height: calc(310 * var(--u)); }
+    .privacy :global(.report) { position: absolute; left: calc(800 * var(--u)); top: calc(130 * var(--u)); width: calc(560 * var(--u)); max-width: none; min-height: calc(250 * var(--u)); }
     .text { gap: calc(12 * var(--u)); padding: calc(28 * var(--u)) calc(36 * var(--u)) calc(60 * var(--u)) calc(32 * var(--u)); font-size: calc(19 * var(--u)); line-height: calc(31 * var(--u)); }
     .offline { height: calc(42 * var(--u)); padding-left: calc(32 * var(--u)); font-size: max(13px, calc(14 * var(--u))); }
     .facts { gap: calc(48 * var(--u)); padding: 0; }

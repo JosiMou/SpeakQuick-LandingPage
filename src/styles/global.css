@@ -15,17 +15,20 @@
   --side: 24px;
   /* Where text starts. On a computer that is 16 px further in than the logo. */
   --edge: var(--side);
+  /* The headings of the sections. */
+  --head: clamp(32px, 8.8vw, 48px);
   /* The design is 1440 wide. On a computer everything that is placed by hand is measured in these. */
   --u: calc(min(100vw, 1680px) / 1440);
 }
 @media (min-width: 700px) { :root { --side: 48px; } }
-@media (min-width: 1100px) { :root { --side: max(56px, calc((100vw - 1536px) / 2)); --edge: calc(50vw - 648 * var(--u)); } }
+@media (min-width: 1100px) { :root { --side: max(56px, calc((100vw - 1536px) / 2)); --edge: calc(50vw - 648 * var(--u)); --head: calc(52 * var(--u)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--night); color: var(--text); font-family: 'Host Grotesk Variable', system-ui, sans-serif; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
-h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+h3 { font-weight: 600; }
 p { text-wrap: pretty; }
 a { color: inherit; }
 img, svg { display: block; }
