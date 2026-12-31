@@ -5,7 +5,6 @@ import Cursor from '../Cursor.astro';
 import Downloads from '../Downloads.astro';
 import Keyboard from '../Keyboard.astro';
 import Os from '../Os.astro';
-import Price from '../Price.astro';
 import TopBar from '../TopBar.astro';
 import Window from '../Window.astro';
 /** One picture: the key that is held, and the email it writes. Everything else stays in the dark. */
@@ -21,7 +20,7 @@ const { hero } = copy;
       <h1>{hero.title[0]} <br />{hero.title[1]}</h1>
       <p class="lead"><Os text={hero.lead} /></p>
       <Downloads copy={copy} where="top" />
-      <p class="terms"><Price text={hero.terms} /></p>
+      <p class="terms">{hero.terms}</p>
     </div>
     <div class="scene" aria-hidden="true">
       <div class="warm"></div>

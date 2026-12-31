@@ -10,7 +10,6 @@ import { articles, coverOf, dateOf, minutesOf, otherOf, pathOf, type Article } f
 import { SITE, address } from '../../lib/site';
 import Cursor from '../Cursor.astro';
 import Footer from '../Footer.astro';
-import Price from '../Price.astro';
 import End from '../landing/End.astro';
 import TopBar from '../TopBar.astro';
 import Callout from './Callout.astro';
@@ -64,7 +63,7 @@ const facts = [{
             <ol>{contents.map(({ slug, text }) => <li><a href={`#${slug}`}><Cursor still paper size={1.1} /><span>{text}</span></a></li>)}</ol>
           </details>
         </nav>
-        <div class="prose"><Content components={{ Callout, Panel, Price, table: Table }} /></div>
+        <div class="prose"><Content components={{ Callout, Panel, table: Table }} /></div>
         <aside class="card">
           <p class="name">{words.card.title[0]} <br />{words.card.title[1]}</p>
           <p>{words.card.text}</p>

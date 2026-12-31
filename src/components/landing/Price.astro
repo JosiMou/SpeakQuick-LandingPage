@@ -2,20 +2,19 @@
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import type { Copy } from '../../copy/types';
 import Downloads from '../Downloads.astro';
-import Amount from '../Price.astro';
 interface Props { copy: Copy }
 const { copy } = Astro.props;
 const { price } = copy;
 const { receipt } = price;
-const lines = [[receipt.trial, price.nothing], [receipt.app], ...receipt.rest.map((when) => [when, price.nothing])];
+const lines = [[receipt.trial, price.nothing], [receipt.app, price.price], ...receipt.rest.map((when) => [when, price.nothing])];
 // The torn edge of the receipt.
 const teeth = 'M0 0H420V3' + Array.from({ length: 21 }, (_, i) => `L${410 - i * 20} 14L${400 - i * 20} 3`).join('') + 'Z';
 ---
 <section class="price" id="price">
   <div class="stage">
     <div class="words">
-      <h2><span class="big"><Amount part="number" /></span> <span class="tax"><Amount part="tax" /></span> <span class="once">{price.title}</span></h2>
-      <p><Amount text={price.text} /></p>
+      <h2><span class="big">{price.price}</span> <span class="tax">{price.tax}</span> <span class="once">{price.title}</span></h2>
+      <p>{price.text}</p>
       <Downloads copy={copy} paper where="price" />
     </div>
     <div class="receipt">
@@ -23,10 +22,10 @@ const teeth = 'M0 0H420V3' + Array.from({ length: 21 }, (_, i) => `L${410 - i * 
         <h3>SpeakQuick</h3>
         <p class="small">{receipt.for}</p>
         <hr />
-        <dl>{lines.map(([what, costs]) => <div><dt>{what}</dt><dd>{costs ?? <Amount part="number" />}</dd></div>)}</dl>
+        <dl>{lines.map(([what, costs]) => <div><dt>{what}</dt><dd>{costs}</dd></div>)}</dl>
         <hr />
-        <p class="total"><span>{receipt.total}</span> <b><Amount part="number" /></b></p>
-        <p class="small"><Amount part="tax" /></p>
+        <p class="total"><span>{receipt.total}</span> <b>{price.price}</b></p>
+        <p class="small">{price.tax}</p>
         <p class="small">{receipt.end}</p>
       </div>
       <svg viewBox="0 0 420 14" aria-hidden="true"><defs><linearGradient id="edge"><stop stop-color="#FCF9F6" /><stop offset=".45" stop-color="#F8F2EC" /><stop offset="1" stop-color="#EADCCF" /></linearGradient></defs><path d={teeth} fill="url(#edge)" /></svg>

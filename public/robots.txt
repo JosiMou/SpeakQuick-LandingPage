@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-# So that Google does not take the price for the country its computers are in.
-Disallow: /cdn-cgi/
 
 Sitemap: https://speakquick.app/sitemap.xml
