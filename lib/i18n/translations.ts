@@ -184,7 +184,7 @@ export const translations: Record<Language, Translations> = {
       subtitle: "One-time purchase. No subscriptions, no recurring fees. Own SpeakQuick forever.",
       price: "$38",
       period: "one-time",
-      description: "Lifetime license. All future updates included.",
+      description: "Plus VAT or sales tax. In euros with VAT: €45.98 in the Netherlands, €45.22 in Germany. Lifetime license. All future updates included.",
       trialNote: "Starts with a free 7-day trial. No credit card required.",
       cta: "Download Free Trial",
       features: [
@@ -340,9 +340,9 @@ export const translations: Record<Language, Translations> = {
     pricing: {
       title: "Einfache Preisgestaltung",
       subtitle: "Einmaliger Kauf. Keine Abonnements, keine wiederkehrenden Gebühren. SpeakQuick gehört für immer dir.",
-      price: "38 €",
+      price: "45,22 €",
       period: "einmalig",
-      description: "Lebenslange Lizenz. Alle zukünftigen Updates inklusive.",
+      description: "Inklusive 19 % MwSt. in Deutschland, in Österreich 45,60 €. Lebenslange Lizenz. Alle zukünftigen Updates inklusive.",
       trialNote: "Beginnt mit einer kostenlosen 7-Tage-Testversion. Keine Kreditkarte erforderlich.",
       cta: "Kostenlose Testversion laden",
       features: [

@@ -132,7 +132,7 @@ export function buildSoftwareApplicationJsonLd(): Record<string, unknown> {
       'AI-powered transcription for podcasts, meetings, and interviews. Local processing, speaker detection, and export to any format.',
     offers: {
       '@type': 'Offer',
-      price: '49',
+      price: '38',
       priceCurrency: 'USD',
     },
     publisher: {
