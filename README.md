@@ -53,11 +53,13 @@ The overview, the contents list, "Read next" and the sitemap follow by themselve
 
 ## Going live
 
-speakquick.app runs on Vercel. The new site is on Cloudflare at a test address, https://speakquick-site.josef-256.workers.dev, which Google is told to leave out. `npx wrangler deploy` puts a new version there. Until the domain moves, these are open:
+speakquick.app runs on Vercel: **a push to `main` is live at once.** Run `npm test` and `npm run ready` first. The same site is on Cloudflare at a test address, https://speakquick-site.josef-256.workers.dev, which Google is told to leave out. `npx wrangler deploy` puts a new version there.
 
-1. Put both installers online. They are about 75 MB and Cloudflare takes 25 MB for a file of the site, so they need R2 or GitHub.
-2. Set `PUBLIC_DOWNLOAD_WINDOWS` and `PUBLIC_DOWNLOAD_MAC` (in `.env`), then `npm run build`, `npm run ready` and `npm test`. Without the link for Windows the page says "coming soon" there. Without the one for the Mac its button does nothing, and `npm run ready` says no.
-3. Add speakquick.app to the Cloudflare account in `wrangler.jsonc`. Copy the records that point to Vercel and the Google TXT record, so that nothing changes for visitors yet.
-4. Set up mail forwarding for support@speakquick.app in Cloudflare. Namecheap does it today, and stops when the name servers change.
-5. Change the name servers at Namecheap.
-6. To go live: add `"routes": [{ "pattern": "speakquick.app", "custom_domain": true }]` to `wrangler.jsonc`, delete the records that point to Vercel, deploy, and send `www` to `speakquick.app` with a redirect rule.
+The installers are releases of this repo on GitHub, because Cloudflare takes 25 MB for a file and they have about 75. Their addresses are in `.env.production`. Without the one for Windows the page says "coming soon" there. If they move, change the privacy pages too, which name who delivers them.
+
+To move the domain to Cloudflare:
+
+1. Add speakquick.app to the Cloudflare account in `wrangler.jsonc`. Copy the records that point to Vercel and the Google TXT record, so that nothing changes for visitors yet.
+2. Set up mail forwarding for support@speakquick.app in Cloudflare. Namecheap does it today, and stops when the name servers change.
+3. Change the name servers at Namecheap.
+4. To switch: add `"routes": [{ "pattern": "speakquick.app", "custom_domain": true }]` to `wrangler.jsonc`, delete the records that point to Vercel, deploy, and send `www` to `speakquick.app` with a redirect rule.

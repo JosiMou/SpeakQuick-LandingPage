@@ -1,7 +1,7 @@
 // Is the built site ready to go live? Run `npm run build` first, with the download links set.
 import { existsSync, readFileSync } from 'node:fs';
 
-if (existsSync('.env')) process.loadEnvFile('.env');
+for (const file of ['.env', '.env.production']) if (existsSync(file)) process.loadEnvFile(file);
 const problems = [];
 if (!existsSync('dist/index.html')) problems.push('There is no built site. Run: npm run build');
 for (const name of ['PUBLIC_DOWNLOAD_WINDOWS', 'PUBLIC_DOWNLOAD_MAC']) {
