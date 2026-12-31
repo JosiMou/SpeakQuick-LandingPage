@@ -8,7 +8,7 @@ export const blog = {
     lead: 'How to set it up on Windows and Mac, which apps are worth their price, and what to do when it mishears you.',
     newest: 'Newest', all: 'All articles', contents: 'In this article', next: 'Read next', where: 'You are here', home: 'Home',
     minutes: 'min', updated: 'Updated', dates: 'en-GB',
-    card: { title: ['Type with', 'your voice.'], text: 'SpeakQuick writes what you say, right at your cursor. Free for 14 days, then €38 once.', button: 'Try it free' },
+    card: { title: ['Type with', 'your voice.'], text: 'SpeakQuick writes what you say, right at your cursor. Free for 14 days, then you pay once.', button: 'Try it free' },
   },
   de: {
     path: '/de/blog',
@@ -18,7 +18,7 @@ export const blog = {
     lead: 'Wie du es unter Windows und am Mac einrichtest, welche Apps ihren Preis wert sind und was hilft, wenn dich eine falsch versteht.',
     newest: 'Neu', all: 'Alle Artikel', contents: 'In diesem Artikel', next: 'Weiterlesen', where: 'Du bist hier', home: 'Startseite',
     minutes: 'Min.', updated: 'Aktualisiert am', dates: 'de-DE',
-    card: { title: ['Sprich, statt', 'zu tippen.'], text: 'SpeakQuick schreibt, was du sagst, direkt an deinem Cursor. 14 Tage kostenlos, danach einmalig 38 €.', button: 'Kostenlos testen' },
+    card: { title: ['Sprich, statt', 'zu tippen.'], text: 'SpeakQuick schreibt, was du sagst, direkt an deinem Cursor. 14 Tage kostenlos, danach zahlst du einmal.', button: 'Kostenlos testen' },
   },
 };
 export type Lang = keyof typeof blog;

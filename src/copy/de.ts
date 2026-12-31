@@ -6,7 +6,7 @@ export const de: Copy = {
   lang: 'de',
   home: '/de',
   title: 'SpeakQuick: Diktiersoftware für Windows und Mac',
-  description: 'Halte zwei Tasten, sprich, und deine Worte stehen am Cursor. Deine Stimme bleibt auf deinem Computer. 14 Tage kostenlos, danach einmalig 38 €.',
+  description: 'Halte zwei Tasten, sprich, und deine Worte stehen am Cursor. Deine Stimme bleibt auf deinem Computer. 14 Tage kostenlos, danach zahlst du einmal.',
   nav: { how: 'So geht’s', privacy: 'Datenschutz', price: 'Preis', questions: 'Fragen', blog: 'Blog', download: 'Herunterladen', menu: 'Menü', other: 'English' },
   buttons: { windows: 'Für Windows laden', mac: 'Für Mac laden', phone: 'Schick dir den Link', missing: 'Der Download ist noch nicht fertig', mailSubject: 'SpeakQuick für meinen Computer' },
   bar: { listening: 'Listening', long: { win: '2:14, tap Ctrl + Win to finish', mac: '2:14, tap Fn to finish' } },
@@ -17,7 +17,7 @@ export const de: Copy = {
       win: 'Halte zwei Tasten, sprich, und deine Worte stehen da, wo dein Cursor ist.',
       mac: 'Halte eine Taste, sprich, und deine Worte stehen da, wo dein Cursor ist.',
     },
-    terms: '14 Tage kostenlos. Danach einmalig 38 €, kein Abo.',
+    terms: '14 Tage kostenlos. Danach einmalig {price}, kein Abo.',
     mail: { title: 'AW: Küche am Donnerstag', text: 'Hallo Lena, die Regale sehen super aus. Die neuen Griffe bringe ich am Donnerstag mit.' },
   },
   said: {
@@ -99,9 +99,9 @@ export const de: Copy = {
     ],
   },
   price: {
-    price: '38 €', nothing: '0 €',
+    nothing: '0 €',
     title: 'Einmal. Nicht jeden Monat.',
-    text: 'Viele Diktier-Apps kosten um die 15 $ im Monat. SpeakQuick kostet einmal 38 €. Teste es 14 Tage lang ohne Karte. Und wenn du es kaufst und es dir anders überlegst, bekommst du 30 Tage lang dein Geld zurück.',
+    text: 'Viele Diktier-Apps kosten um die 15 $ im Monat. SpeakQuick kostet {price}, und das nur einmal. Teste es 14 Tage lang ohne Karte. Und wenn du es kaufst und es dir anders überlegst, bekommst du 30 Tage lang dein Geld zurück.',
     receipt: { for: 'Für einen Computer, Windows oder Mac', trial: 'Tag 1 bis 14', app: 'Die App', rest: ['Nächster Monat', 'Der Monat danach', 'Nächstes Jahr', 'Das Jahr danach'], total: 'Zusammen', end: 'Kein Abo.' },
   },
   questions: {

@@ -12,7 +12,10 @@ export const address = (path: string) => SITE + (path === '/' ? '' : path);
 
 /** What search engines read about the app. */
 export function appData(description: string, path: string) {
-  const offer = (priceCurrency: string) => ({ '@type': 'Offer', price: '38', priceCurrency, availability: 'https://schema.org/InStock' });
+  const offer = (priceCurrency: string) => ({
+    '@type': 'Offer', price: '38', priceCurrency, availability: 'https://schema.org/InStock',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: '38', priceCurrency, valueAddedTaxIncluded: false },
+  });
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',

@@ -1,0 +1,9 @@
+---
+import { priceIn, type Lang, type Part } from '../lib/price';
+/** What SpeakQuick costs. The script in Base.astro puts in the price of the visitor's country.
+ * With `text`: that text, with the price where it says {price}. */
+interface Props { part?: Part; text?: string; lang?: Lang }
+const { part = 'full', text = '{price}', lang = /^\/de(\/|\.|$)/.test(Astro.url.pathname) ? 'de' : 'en' } = Astro.props;
+const [before, after] = text.split('{price}');
+---
+{before}{after !== undefined && <span data-price={part}>{priceIn(lang)[part]}</span>}{after}

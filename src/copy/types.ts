@@ -13,7 +13,9 @@ export interface Copy {
   buttons: Record<'windows' | 'mac' | 'phone' | 'missing' | 'mailSubject', string>;
   bar: { listening: string; long: Both };
   hero: {
-    kind: string; title: Lines; lead: Both; terms: string;
+    kind: string; title: Lines; lead: Both;
+    /** `{price}`: what it costs in the visitor's country, see lib/price.ts. Also in `price.text`. */
+    terms: string;
     mail: Record<'title' | 'text', string>;
   };
   said: {
@@ -52,7 +54,7 @@ export interface Copy {
   };
   privacy: { title: Lines; text: string; report: Record<'title' | 'text' | 'offline', string>; facts: [string, string][] };
   price: {
-    price: string; nothing: string; title: string; text: string;
+    nothing: string; title: string; text: string;
     receipt: { rest: string[] } & Record<'for' | 'trial' | 'app' | 'total' | 'end', string>;
   };
   questions: { title: string; list: [string, string][] };

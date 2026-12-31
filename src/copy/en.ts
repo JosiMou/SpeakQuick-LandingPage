@@ -6,7 +6,7 @@ export const en: Copy = {
   lang: 'en',
   home: '/',
   title: 'SpeakQuick: Dictation Software for Windows and Mac',
-  description: 'Hold two keys, talk, and your words appear at the cursor. Your voice stays on your computer. Free for 14 days, then €38 once.',
+  description: 'Hold two keys, talk, and your words appear at the cursor. Your voice stays on your computer. Free for 14 days, then you pay once.',
   nav: { how: 'How it works', privacy: 'Privacy', price: 'Price', questions: 'Questions', blog: 'Blog', download: 'Download', menu: 'Menu', other: 'Deutsch' },
   buttons: { windows: 'Download for Windows', mac: 'Download for Mac', phone: 'Send yourself the link', missing: 'The download is not ready yet', mailSubject: 'SpeakQuick for my computer' },
   bar: { listening: 'Listening', long: { win: '2:14, tap Ctrl + Win to finish', mac: '2:14, tap Fn to finish' } },
@@ -17,7 +17,7 @@ export const en: Copy = {
       win: 'Hold two keys, talk, and your words appear at the cursor.',
       mac: 'Hold one key, talk, and your words appear at the cursor.',
     },
-    terms: 'Free for 14 days. Then €38 once, no subscription.',
+    terms: 'Free for 14 days. Then {price}, once. No subscription.',
     mail: { title: 'Re: Kitchen on Thursday', text: 'Hi Lena, the shelves look great. I’ll bring the new handles on Thursday.' },
   },
   said: {
@@ -99,9 +99,9 @@ export const en: Copy = {
     ],
   },
   price: {
-    price: '€38', nothing: '€0',
+    nothing: '€0',
     title: 'Once. Not every month.',
-    text: 'Many dictation apps charge around $15 a month. SpeakQuick costs €38, once. Try it for 14 days without a card, and if you buy it and change your mind, you have 30 days to get your money back.',
+    text: 'Many dictation apps charge around $15 a month. SpeakQuick costs {price}, once. Try it for 14 days without a card, and if you buy it and change your mind, you have 30 days to get your money back.',
     receipt: { for: 'For one computer, Windows or Mac', trial: 'Day 1 to 14', app: 'The app', rest: ['Next month', 'The month after', 'Next year', 'The year after that'], total: 'Altogether', end: 'No subscription.' },
   },
   questions: {

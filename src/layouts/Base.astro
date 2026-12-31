@@ -72,5 +72,17 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
   <body>
     <a class="skip" href="#content">{lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}</a>
     <slot />
+    <script>
+      import { priceIn, type Lang, type Part } from '../lib/price';
+      // Cloudflare says which country the visitor is in. Without an answer the page stays as it is.
+      const prices = document.querySelectorAll<HTMLElement>('[data-price]');
+      if (prices.length) fetch('/cdn-cgi/trace').then((answer) => (answer.ok ? answer.text() : '')).then((text) => {
+        const country = text.match(/^loc=([A-Z]{2})$/m)?.[1];
+        // XX: not known.
+        if (!country || country === 'XX') return;
+        const words = priceIn(document.documentElement.lang as Lang, country);
+        prices.forEach((one) => { one.textContent = words[one.dataset.price as Part]; });
+      }).catch(() => {});
+    </script>
   </body>
 </html>
