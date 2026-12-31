@@ -103,7 +103,7 @@ export const en: Copy = {
     facts: [
       ['Your voice is never saved', 'It’s used to write the text, and then it’s gone.'],
       ['No account', 'Download it and start talking. You don’t even give us your email.'],
-      ['Online about once a month', 'To check your licence, and once when you add a language. Your texts are never part of it.'],
+      ['Online about once a month', 'To check your licence, and once when you add a language. Your texts only go online if you connect an online AI.'],
     ],
   },
   price: {

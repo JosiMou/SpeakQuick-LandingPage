@@ -103,7 +103,7 @@ export const de: Copy = {
     facts: [
       ['Deine Stimme wird nie gespeichert', 'Aus ihr wird der Text, und dann ist sie weg.'],
       ['Kein Konto', 'Herunterladen und lossprechen. Nicht mal deine E-Mail-Adresse brauchen wir.'],
-      ['Etwa einmal im Monat online', 'Um deine Lizenz zu prüfen, und einmal, wenn du eine Sprache hinzufügst. Deine Texte sind nie dabei.'],
+      ['Etwa einmal im Monat online', 'Um deine Lizenz zu prüfen, und einmal, wenn du eine Sprache hinzufügst. Deine Texte gehen nur ins Netz, wenn du eine Online-KI verbindest.'],
     ],
   },
   price: {
