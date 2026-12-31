@@ -1,4 +1,4 @@
-// Draws the three keyboards of the landing page into src/assets/keyboards. Run it again after a change:
+// Draws the three keyboards of the landing page into src/assets/keyboards, each with its keys held and at rest. Run it again after a change:
 // npm run keyboards. They are pictures and not part of the page, so a visitor loads only the one they need.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -55,7 +55,9 @@ const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const stops = (list) => list.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${a}"`}/>`).join('');
 const down = (id, y1, y2, list) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}">${stops(list)}</linearGradient>`;
 
-function draw(rows, heatX) {
+/** `held`: whether the keys are down. If not, only a little light is left around them. */
+function draw(rows, heatX, held) {
+  const glow = (value) => Math.round(value * (held ? 1 : 0.34) * 100) / 100;
   let defs = `<radialGradient id="heat" gradientUnits="userSpaceOnUse" cx="${heatX}" cy="356" r="700">${stops([[0, '#FF7A42', 1], [0.17, '#FF5B1A', 0.78], [0.38, '#E8480C', 0.34], [0.68, '#C2410C', 0.09], [1, '#C2410C', 0]])}</radialGradient>`
     + `<radialGradient id="screen" gradientUnits="userSpaceOnUse" cx="1040" cy="-60" r="600">${stops([[0, '#FAF6F1', 0.72], [0.35, '#FAF6F1', 0.3], [0.7, '#FAF6F1', 0.07], [1, '#FAF6F1', 0]])}</radialGradient>`
     + down('slab', 428, 475, [[0, '#3A332E'], [0.3, '#1F1B19'], [1, '#0C0A0A']])
@@ -68,10 +70,10 @@ function draw(rows, heatX) {
     const d = { body: '', top: '', dish: '', rim: '', litBody: '', litTop: '', litDish: '', litRim: '' };
     const id = 'front' + Math.floor(row.z);
     defs += down(id, f(P(0, row.z + 0.15, 0.46)[1]), f(P(0, row.z + 0.04, 0)[1]), [[0, '#38312C'], [0.35, '#1C1816'], [1, '#0B0A09']]);
-    for (const [name, w, held] of row.k) {
+    for (const [name, w, dictates] of row.k) {
       if (w < 0) { x -= w; continue; }
-      const h = held ? 0.3 : 0.46;
-      const add = (part, value) => { d[held ? 'lit' + part[0].toUpperCase() + part.slice(1) : part] += value; };
+      const down = dictates && held, h = down ? 0.3 : 0.46;
+      const add = (part, value) => { d[down ? 'lit' + part[0].toUpperCase() + part.slice(1) : part] += value; };
       const top = round(x + 0.12, x + w - 0.12, row.z + 0.15, row.z + 0.92, h, 0.13);
       add('body', poly(hull(round(x + 0.04, x + w - 0.04, row.z + 0.04, row.z + 0.96, 0, 0.1).concat(top))));
       add('top', poly(top));
@@ -81,14 +83,14 @@ function draw(rows, heatX) {
       if (name) {
         const o = P(x + 0.3, row.z + 0.5, h), up = P(x + 0.3, row.z + 0.6, h), s = (S0 * D) / (D + row.z + 0.5);
         const m = [s / 90, 0, (o[0] - up[0]) / 9, (o[1] - up[1]) / 9, o[0], o[1]].map((n) => Math.round(n * 1000) / 1000).join(' ');
-        marks += `<text transform="matrix(${m})" font-size="${name.length > 5 ? 18 : name.length > 1 ? 20 : 27}"${held ? ' fill="#12100F" fill-opacity="1"' : ''}>${xml(name)}</text>`;
+        marks += `<text transform="matrix(${m})" font-size="${name.length > 5 ? 18 : name.length > 1 ? 20 : 27}"${down ? ' style="fill:#12100F;fill-opacity:1"' : dictates ? ' style="fill:#FF9A6B;fill-opacity:1"' : ''}>${xml(name)}</text>`;
       }
       x += w;
     }
-    keys += `<path d="${d.body}" fill="url(#${id})"/><path d="${d.body}" fill="url(#heat)" fill-opacity=".72"/>`
-      + `<path d="${d.top}" fill="#37302B"/><path d="${d.top}" fill="url(#screen)"/><path d="${d.top}" fill="url(#heat)" fill-opacity=".62"/>`
+    keys += `<path d="${d.body}" fill="url(#${id})"/><path d="${d.body}" fill="url(#heat)" fill-opacity="${glow(0.72)}"/>`
+      + `<path d="${d.top}" fill="#37302B"/><path d="${d.top}" fill="url(#screen)"/><path d="${d.top}" fill="url(#heat)" fill-opacity="${glow(0.62)}"/>`
       + `<path d="${d.dish}" fill="#1A1614" fill-opacity=".5"/>`
-      + `<path d="${d.rim}" fill="none" stroke="#FFECE0" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/><path d="${d.rim}" fill="none" stroke="url(#heat)" stroke-width="2.2" stroke-linecap="round"/>`
+      + `<path d="${d.rim}" fill="none" stroke="#FFECE0" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"/><path d="${d.rim}" fill="none" stroke="url(#heat)" stroke-opacity="${glow(1)}" stroke-width="2.2" stroke-linecap="round"/>`
       + (d.litBody && `<path d="${d.litBody}" fill="url(#litBody)"/><path d="${d.litTop}" fill="url(#lit)"/><path d="${d.litDish}" fill="url(#litDish)"/><path d="${d.litRim}" fill="none" stroke="#FFE1D2" stroke-width="2" stroke-linecap="round"/>`)
       + marks;
   }
@@ -96,13 +98,15 @@ function draw(rows, heatX) {
   const slab = poly(hull(round(-0.35, 15.35, -0.35, 6.65, 0, 0.4).concat(round(-0.4, 15.4, -0.42, 6.65, -0.42, 0.4))));
   const e0 = P(0.1, -0.35, 0), e1 = P(14.9, -0.35, 0), lip = `M${f(e0[0])} ${f(e0[1])}H${f(e1[0])}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 40 1500 460" width="1500" height="460"><style>@font-face{font-family:K;src:url(data:font/woff2;base64,${font})}text{font-family:K;font-weight:500;fill:#E6DED6;fill-opacity:.86}</style><defs>${defs}</defs>`
-    + `<path d="${slab}" fill="url(#slab)"/><path d="${slab}" fill="url(#heat)" fill-opacity=".5"/><path d="${deck}" fill="#080706"/><path d="${deck}" fill="url(#heat)"/>`
-    + `<path d="${lip}" fill="none" stroke="#FFECE0" stroke-opacity=".22" stroke-width="1.5"/><path d="${lip}" fill="none" stroke="url(#heat)" stroke-width="2.5"/>${keys}</svg>\n`;
+    + `<path d="${slab}" fill="url(#slab)"/><path d="${slab}" fill="url(#heat)" fill-opacity="${glow(0.5)}"/><path d="${deck}" fill="#080706"/><path d="${deck}" fill="url(#heat)" fill-opacity="${glow(1)}"/>`
+    + `<path d="${lip}" fill="none" stroke="#FFECE0" stroke-opacity=".22" stroke-width="1.5"/><path d="${lip}" fill="none" stroke="url(#heat)" stroke-opacity="${glow(1)}" stroke-width="2.5"/>${keys}</svg>\n`;
 }
 
 mkdirSync('src/assets/keyboards', { recursive: true });
 for (const [name, rows, heat] of [['windows', windows(false), 176], ['windows-de', windows(true), 176], ['mac', mac, 126]]) {
-  const svg = draw(rows, heat);
-  writeFileSync(`src/assets/keyboards/${name}.svg`, svg);
-  console.log(name, Math.round(svg.length / 1024) + ' KB');
+  for (const held of [true, false]) {
+    const svg = draw(rows, heat, held), file = held ? name : `${name}-rest`;
+    writeFileSync(`src/assets/keyboards/${file}.svg`, svg);
+    console.log(file, Math.round(svg.length / 1024) + ' KB');
+  }
 }

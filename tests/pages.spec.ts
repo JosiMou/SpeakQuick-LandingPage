@@ -7,7 +7,7 @@ const ARTICLE = '/blog/best-dictation-software-for-mac';
 
 test.beforeEach(({ page }) => page.route(/openpanel/, (route) => route.abort()));
 
-for (const [name, userAgent, first, keys] of [['Windows', WINDOWS, 'Download for Windows', 'Hold two keys'], ['Mac', MAC, 'Download for Mac', 'Hold one key']] as const) {
+for (const [name, userAgent, first, keys] of [['Windows', WINDOWS, process.env.PUBLIC_DOWNLOAD_WINDOWS ? 'Download for Windows' : 'Windows: coming soon', 'Hold two keys'], ['Mac', MAC, 'Download for Mac', 'Hold one key']] as const) {
   test.describe(name, () => {
     test.use({ userAgent });
     test('gets its own button first and its own keys', async ({ page }) => {
@@ -44,6 +44,30 @@ test.describe('phone', () => {
   });
 });
 
+test('the picture at the top tells its story, and can be stopped', async ({ page }) => {
+  await page.goto('/');
+  const text = page.locator('.hero .text.now'), bar = page.locator('.hero .listening');
+  await expect(text.locator('.word').last()).toBeHidden();
+  await expect(bar).toHaveClass(/\bin\b/);
+  await expect(page.locator('.hero .keys')).toHaveClass(/\bdown\b/);
+  await expect(text.locator('.word').last()).toBeVisible({ timeout: 10_000 });
+  expect((await text.innerText()).trim()).toBe('Hi Lena, the shelves look great. I’ll bring the new handles on Thursday.');
+  await expect(page.locator('.hero .keys')).not.toHaveClass(/\bdown\b/);
+  await expect(page.locator('.hero .then')).toHaveCSS('opacity', '1');
+  await page.getByRole('button', { name: 'Pause the animation' }).click();
+  await page.waitForTimeout(4000);
+  await expect(text.locator('.word').last()).toBeVisible();
+  await page.getByRole('button', { name: 'Play the animation' }).click();
+  await expect(page.locator('.hero .head span')).toHaveText('Saturday');
+});
+
+test('without movement the text is simply there', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.hero .text:visible')).toHaveText(/^Hi Lena,.* on Thursday\.\s*$/);
+  await expect(page.locator('.hero .pause')).toBeHidden();
+});
+
 test('the contents show what is being read', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(ARTICLE);
@@ -59,7 +83,7 @@ for (const width of [360, 768, 1024, 1100, 1440, 1920]) {
     page.on('pageerror', (error) => errors.push(String(error)));
     page.on('response', (answer) => { if (answer.status() >= 400) errors.push(`${answer.status()} ${answer.url()}`); });
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/de', '/blog', '/de/blog', ARTICLE, '/blog/transcription-software-mac', '/de/blog/wispr-flow-alternativen', '/de/blog/word-diktierfunktion', '/de/blog/getting-started-with-speakquick', '/privacy', '/de/impressum', '/thank-you']) {
+    for (const path of ['/', '/de', '/blog', '/de/blog', ARTICLE, '/blog/transcription-software-mac', '/de/blog/wispr-flow-alternativen', '/de/blog/word-diktierfunktion', '/de/blog/getting-started-with-speakquick', '/privacy', '/de/datenschutz', '/de/impressum', '/thank-you']) {
       await page.goto(path);
       expect(await page.evaluate(() => [document.documentElement, document.body].map((e) => e.scrollWidth - innerWidth).filter((more) => more > 0)), path).toEqual([]);
     }

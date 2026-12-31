@@ -8,7 +8,7 @@ export const de: Copy = {
   title: 'SpeakQuick: Diktiersoftware für Windows und Mac',
   description: 'Halte zwei Tasten, sprich, und deine Worte stehen am Cursor. Deine Stimme bleibt auf deinem Computer. 14 Tage kostenlos, danach einmalig 38 € zzgl. MwSt.',
   nav: { how: 'So geht’s', privacy: 'Datenschutz', price: 'Preis', questions: 'Fragen', blog: 'Blog', download: 'Herunterladen', menu: 'Menü', other: 'English' },
-  buttons: { windows: 'Für Windows laden', mac: 'Für Mac laden', phone: 'Schick dir den Link', missing: 'Der Download ist noch nicht fertig', mailSubject: 'SpeakQuick für meinen Computer' },
+  buttons: { windows: 'Für Windows laden', windowsSoon: 'Windows: kommt bald', mac: 'Für Mac laden', phone: 'Schick dir den Link', missing: 'Der Download ist noch nicht fertig', mailSubject: 'SpeakQuick für meinen Computer' },
   bar: { listening: 'Listening', long: { win: '2:14, tap Ctrl + Win to finish', mac: '2:14, tap Fn to finish' } },
   hero: {
     kind: 'Diktiersoftware für Windows und Mac',
@@ -18,7 +18,12 @@ export const de: Copy = {
       mac: 'Halte eine Taste, sprich, und deine Worte stehen da, wo dein Cursor ist.',
     },
     terms: '14 Tage kostenlos. Danach einmalig 38 € zzgl. MwSt., kein Abo.',
-    mail: { title: 'AW: Küche am Donnerstag', text: 'Hallo Lena, die Regale sehen super aus. Die neuen Griffe bringe ich am Donnerstag mit.' },
+    scenes: [
+      { title: 'AW: Küche am Donnerstag', said: 'hallo Lena ähm die Regale sehen super aus die neuen Griffe äh bringe ich am Donnerstag mit', text: 'Hallo Lena, die Regale sehen super aus. Die neuen Griffe bringe ich am Donnerstag mit.' },
+      { title: 'Samstag', said: 'die Farbe abholen ähm den Installateur zurückrufen und die Pflanzen gießen', text: 'Die Farbe abholen, den Installateur zurückrufen und die Pflanzen gießen.' },
+      { title: 'AW: Rechnung für Dezember', said: 'hallo Tom äh anbei die Rechnung danke dass du letztes Mal ähm so schnell bezahlt hast', text: 'Hallo Tom, anbei die Rechnung. Danke, dass du letztes Mal so schnell bezahlt hast.' },
+    ],
+    pause: 'Animation anhalten', play: 'Animation abspielen',
   },
   said: {
     title: ['Sag ruhig „ähm“.', 'Es steht nicht im Text.'],
@@ -119,5 +124,5 @@ export const de: Copy = {
     title: ['Probier es bei der', 'nächsten E-Mail.'],
     text: { win: 'Zwei Tasten halten, sprechen, loslassen. 14 Tage kostenlos, ohne Karte und ohne Konto.', mac: 'Taste halten, sprechen, loslassen. 14 Tage kostenlos, ohne Karte und ohne Konto.' },
   },
-  footer: { privacy: 'Datenschutz', legal: 'Impressum', privacyHref: '/privacy', legalHref: '/de/impressum' },
+  footer: { privacy: 'Datenschutz', legal: 'Impressum', privacyHref: '/de/datenschutz', legalHref: '/de/impressum' },
 };

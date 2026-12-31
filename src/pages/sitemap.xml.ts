@@ -6,7 +6,7 @@ const pair = (en: string, de: string) => [{ path: en, en, de }, { path: de, en, 
 
 export const GET: APIRoute = async () => {
   const pages: { path: string; en?: string; de?: string; day?: string }[] = [
-    ...pair('/', '/de'), ...pair('/blog', '/de/blog'), { path: '/privacy' }, ...pair('/legal-notice', '/de/impressum'),
+    ...pair('/', '/de'), ...pair('/blog', '/de/blog'), ...pair('/privacy', '/de/datenschutz'), ...pair('/legal-notice', '/de/impressum'),
   ];
   for (const lang of ['en', 'de'] as const) {
     for (const article of await articles(lang)) {

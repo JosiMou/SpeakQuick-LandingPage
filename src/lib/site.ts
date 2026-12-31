@@ -1,7 +1,8 @@
 export const SITE = 'https://speakquick.app';
 export const SUPPORT = 'support@speakquick.app';
 
-/** Where the installers are. Until both are set, the buttons lead nowhere and `npm run ready` says no.
+/** Where the installers are. Without the one for Windows the page says "coming soon". Without the one for
+ * the Mac its button leads nowhere and `npm run ready` says no.
  * They are too big (73 MB) to lie next to the pages: Cloudflare takes 25 MB for each file. */
 export const DOWNLOADS = {
   windows: import.meta.env.PUBLIC_DOWNLOAD_WINDOWS as string | undefined,

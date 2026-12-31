@@ -6,6 +6,7 @@ const problems = [];
 if (!existsSync('dist/index.html')) problems.push('There is no built site. Run: npm run build');
 for (const name of ['PUBLIC_DOWNLOAD_WINDOWS', 'PUBLIC_DOWNLOAD_MAC']) {
   const link = process.env[name];
+  if (!link && name.endsWith('WINDOWS')) { console.log('Windows: the page says "coming soon".'); continue; }
   if (!link) { problems.push(`${name} is not set`); continue; }
   if (existsSync('dist/index.html') && !readFileSync('dist/index.html', 'utf8').includes(link)) problems.push(`The built page does not have the link in ${name}. Build it again.`);
   try {

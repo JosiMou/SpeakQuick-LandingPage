@@ -57,6 +57,8 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
       (function (n) {
         var phone = /Android|iPhone|iPad|iPod|Mobile/.test(n.userAgent) || (/Mac/.test(n.userAgent) && n.maxTouchPoints > 1);
         document.documentElement.dataset.os = phone ? 'phone' : /Mac/.test(n.userAgent) ? 'mac' : 'win';
+        // The picture at the top tells its story from an empty page on, unless the visitor wants no movement.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.moves = '';
       })(navigator);
     </script>
     {data.map((entry) => <script is:inline type="application/ld+json" set:html={json(entry)} />)}

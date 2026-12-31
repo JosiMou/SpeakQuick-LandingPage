@@ -8,7 +8,7 @@ export const en: Copy = {
   title: 'SpeakQuick: Dictation Software for Windows and Mac',
   description: 'Hold two keys, talk, and your words appear at the cursor. Your voice stays on your computer. Free for 14 days, then €38 plus VAT, once.',
   nav: { how: 'How it works', privacy: 'Privacy', price: 'Price', questions: 'Questions', blog: 'Blog', download: 'Download', menu: 'Menu', other: 'Deutsch' },
-  buttons: { windows: 'Download for Windows', mac: 'Download for Mac', phone: 'Send yourself the link', missing: 'The download is not ready yet', mailSubject: 'SpeakQuick for my computer' },
+  buttons: { windows: 'Download for Windows', windowsSoon: 'Windows: coming soon', mac: 'Download for Mac', phone: 'Send yourself the link', missing: 'The download is not ready yet', mailSubject: 'SpeakQuick for my computer' },
   bar: { listening: 'Listening', long: { win: '2:14, tap Ctrl + Win to finish', mac: '2:14, tap Fn to finish' } },
   hero: {
     kind: 'Dictation software for Windows and Mac',
@@ -18,7 +18,12 @@ export const en: Copy = {
       mac: 'Hold one key, talk, and your words appear at the cursor.',
     },
     terms: 'Free for 14 days. Then €38 plus VAT, once. No subscription.',
-    mail: { title: 'Re: Kitchen on Thursday', text: 'Hi Lena, the shelves look great. I’ll bring the new handles on Thursday.' },
+    scenes: [
+      { title: 'Re: Kitchen on Thursday', said: 'hi Lena um the shelves look great I’ll bring the uh new handles on Thursday', text: 'Hi Lena, the shelves look great. I’ll bring the new handles on Thursday.' },
+      { title: 'Saturday', said: 'pick up the paint um call the plumber back and water the plants', text: 'Pick up the paint, call the plumber back and water the plants.' },
+      { title: 'Re: Invoice for December', said: 'hello Tom uh the invoice is attached thanks for um paying so quickly last time', text: 'Hello Tom, the invoice is attached. Thanks for paying so quickly last time.' },
+    ],
+    pause: 'Pause the animation', play: 'Play the animation',
   },
   said: {
     title: ['You can say “um”.', 'It won’t write it.'],

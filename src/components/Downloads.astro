@@ -11,9 +11,10 @@ const mail = `mailto:?subject=${encodeURIComponent(buttons.mailSubject)}&body=${
 const missing = { role: 'link', 'aria-disabled': 'true', title: buttons.missing, 'data-missing': '' } as const;
 ---
 <div class:list={['downloads', { paper }]}>
-  {([['windows', DOWNLOADS.windows], ['mac', DOWNLOADS.mac]] as const).map(([os, href]) => (
-    <a class={`button ${os}`} {...(href ? { href, 'data-track': 'download', 'data-os': os, 'data-where': where } : missing)}>{buttons[os]}</a>
-  ))}
+  {([['windows', DOWNLOADS.windows], ['mac', DOWNLOADS.mac]] as const).map(([os, href]) => os === 'windows' && !href
+    ? <span class="button windows soon">{buttons.windowsSoon}</span>
+    : <a class={`button ${os}`} {...(href ? { href, 'data-track': 'download', 'data-os': os, 'data-where': where } : missing)}>{buttons[os]}</a>
+  )}
   <a class="button phone" href={mail} data-share={link} data-track="send_link" data-where={where}>{buttons.phone}</a>
 </div>
 <style>
@@ -26,6 +27,8 @@ const missing = { role: 'link', 'aria-disabled': 'true', title: buttons.missing,
   :global([data-os='mac']) .mac { order: -1; background: var(--first); color: var(--first-text); box-shadow: none; }
   .phone, :global([data-os='phone']) .windows, :global([data-os='phone']) .mac { display: none; }
   :global([data-os='phone']) .phone { display: inline-flex; }
+  /* Until Windows can be had: not a button, only a word about it. */
+  .downloads .windows.soon { background: none; color: var(--second-text); box-shadow: var(--ring); opacity: .8; transform: none; }
   .button[data-missing] { cursor: not-allowed; }
   @media (min-width: 1100px) {
     .downloads { gap: calc(12 * var(--u)); }

@@ -57,7 +57,7 @@ test('every page is complete, and every link leads somewhere', async ({ page }) 
 
 test('old addresses still work', async ({ request }) => {
   const go = (path: string) => request.get(path, { maxRedirects: 0 });
-  for (const path of ['/', '/de', '/blog', '/de/blog', '/privacy', '/legal-notice', '/de/impressum', '/thank-you', '/blog/how-to-dictate-on-mac', '/sitemap.xml', '/robots.txt']) {
+  for (const path of ['/', '/de', '/blog', '/de/blog', '/privacy', '/de/datenschutz', '/legal-notice', '/de/impressum', '/thank-you', '/blog/how-to-dictate-on-mac', '/sitemap.xml', '/robots.txt']) {
     expect((await go(path)).status(), path).toBe(200);
   }
   expect((await go('/blog/')).headers().location).toBe('/blog');

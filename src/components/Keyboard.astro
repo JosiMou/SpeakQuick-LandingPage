@@ -1,17 +1,30 @@
 ---
 import mac from '../assets/keyboards/mac.svg?url';
+import macRest from '../assets/keyboards/mac-rest.svg?url';
 import windows from '../assets/keyboards/windows.svg?url';
+import windowsRest from '../assets/keyboards/windows-rest.svg?url';
+import windowsDeRest from '../assets/keyboards/windows-de-rest.svg?url';
 import windowsDe from '../assets/keyboards/windows-de.svg?url';
 /** A picture, drawn by scripts/keyboards.mjs. Not loaded ahead, or everybody would get both. */
-interface Props { class?: string; lang: 'en' | 'de'; first?: boolean }
-const { class: name, lang, first = false } = Astro.props;
+/** `presses`: with a second picture below, in which the keys are up. The class "down" presses them. */
+interface Props { class?: string; lang: 'en' | 'de'; first?: boolean; presses?: boolean }
+const { class: name, lang, first = false, presses = false } = Astro.props;
 const loading = 'lazy';
 ---
 <div class={name}>
-  {[['on-win', lang === 'de' ? windowsDe : windows], ['on-mac', mac]].map(([os, src]) => (
-    <img class={os} src={src} width="1500" height="460" alt="" loading={loading} fetchpriority={first ? 'high' : undefined} />
+  {[['on-win', lang === 'de' ? windowsDe : windows, lang === 'de' ? windowsDeRest : windowsRest], ['on-mac', mac, macRest]].map(([os, src, rest]) => (
+    <Fragment>
+      {presses && <img class={`${os} rest`} src={rest} width="1500" height="460" alt="" loading={loading} fetchpriority="high" />}
+      <img class:list={[os, { held: presses }]} src={src} width="1500" height="460" alt="" loading={loading} fetchpriority={first ? 'high' : undefined} />
+    </Fragment>
   ))}
 </div>
 <style>
+  .rest { position: absolute; inset: 0 auto auto 0; }
+  html:not([data-moves]) .rest { display: none; }
+  .held { position: relative; }
+  /* A key goes down faster than it comes up. */
+  html[data-moves] .held { opacity: 0; transition: opacity 240ms ease; }
+  html[data-moves] .down .held { opacity: 1; transition: opacity 90ms ease-out; }
   img { width: 100%; height: auto; max-width: none; }
 </style>

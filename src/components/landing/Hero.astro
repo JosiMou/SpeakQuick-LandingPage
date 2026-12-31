@@ -7,10 +7,15 @@ import Keyboard from '../Keyboard.astro';
 import Os from '../Os.astro';
 import TopBar from '../TopBar.astro';
 import Window from '../Window.astro';
-/** One picture: the key that is held, and the email it writes. Everything else stays in the dark. */
+/** One picture: the key that is held, and what it writes. Everything else stays in the dark.
+ * It moves like the app: the key goes down, somebody speaks, the key comes up, the text is there. Without
+ * movement it shows the first text, with the key held. */
 interface Props { copy: Copy; other: string }
 const { copy, other } = Astro.props;
 const { hero } = copy;
+const words = (text: string) => text.split(' ');
+const [open, close] = copy.lang === 'de' ? ['„', '“'] : ['“', '”'];
+const filler = /^(um|uh|ähm|äh)$/;
 ---
 <section class="hero">
   <TopBar copy={copy} other={other} />
@@ -24,12 +29,20 @@ const { hero } = copy;
     </div>
     <div class="scene" aria-hidden="true">
       <div class="warm"></div>
-      <Keyboard class="keys" lang={copy.lang} first />
-      <Window class="mail" title={hero.mail.title}>
-        <p class="text">{hero.mail.text}&nbsp;<Cursor size={1.4} paper /></p>
+      <Keyboard class="keys" lang={copy.lang} first presses />
+      <Window class="mail" title={hero.scenes[0].title}>
+        {hero.scenes.map(({ title, text }, i) => (
+          <p class:list={['text', { first: !i }]} data-title={title}>{words(text).map((word) => <span class="word">{word} </span>)}<Cursor size={1.4} paper /></p>
+        ))}
       </Window>
-      <div class="listening"><Bar>{copy.bar.listening}</Bar></div>
+      <div class="listening"><Bar done="Text inserted">{copy.bar.listening}</Bar></div>
+      <div class="voice">
+        {hero.scenes.map(({ said }) => <p class="said">{words(said).map((word, i, all) => <span class:list={['word', { filler: filler.test(word) }]}>{!i && open}{word}{i < all.length - 1 ? ' ' : close}</span>)}</p>)}
+      </div>
     </div>
+    <button class="pause" type="button" aria-label={hero.pause} data-play={hero.play} data-pause={hero.pause}>
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path class="bars" d="M3.5 2V10M8.5 2V10" /><path class="arrow" d="M3.5 1.8L10 6L3.5 10.2Z" /></svg>
+    </button>
   </div>
 </section>
 <style>
@@ -41,16 +54,50 @@ const { hero } = copy;
   h1:lang(de) { font-size: clamp(40px, 12vw, 76px); }
   .lead { max-width: 24em; line-height: 27px; }
   .terms { font-size: 15px; line-height: 22px; }
-  .scene { position: relative; height: 600px; margin-top: 64px; }
+  .stage { --scene: 600px; --down: 0px; }
+  /* Room for what is said, above the keyboard. */
+  :global(html[data-moves]) .stage { --scene: 676px; --down: 76px; }
+  .scene { position: relative; height: var(--scene); margin-top: 64px; }
   .scene :global(.mail) { position: absolute; top: 0; left: var(--side); right: var(--side); max-width: 480px; height: 212px; }
   .text { padding: 22px 24px 0; font-size: 20px; line-height: 31px; letter-spacing: -.01em; }
   .listening { position: absolute; top: 188px; left: calc(var(--side) + 20px); }
-  .warm { position: absolute; left: -260px; top: 250px; width: 800px; height: 460px; background: radial-gradient(50% 50%, #ff5b1a40, #ff5b1a1a 40%, #ff5b1a00); }
+  .warm { position: absolute; left: -260px; top: calc(250px + var(--down)); width: 800px; height: 460px; background: radial-gradient(50% 50%, #ff5b1a40, #ff5b1a1a 40%, #ff5b1a00); }
+  .text:not(.first) { display: none; }
+  .voice { display: none; }
+  .pause { display: none; }
+  :global(html[data-moves]) {
+    .text, .said { display: none; }
+    .text.now, .said.now { display: block; }
+    .text { transition: opacity 200ms ease; }
+    .text.gone { opacity: 0; }
+    .text .word { display: none; }
+    .text .word.in { display: inline; animation: word 180ms ease-out; }
+    .warm { opacity: .35; transition: opacity 240ms ease; }
+    .warm.down { opacity: 1; transition-duration: 90ms; }
+    .listening { opacity: 0; transform: translateY(8px) scale(.94); transition: opacity 130ms ease, transform 160ms ease; }
+    .listening.in { opacity: 1; transform: none; transition: opacity 160ms ease, transform 340ms cubic-bezier(.19, 1, .22, 1); }
+    .voice { display: block; position: absolute; top: 252px; left: calc(var(--side) + 4px); right: var(--side); max-width: 460px; }
+    .said { color: var(--quiet); font-size: 17px; line-height: 26px; opacity: 0; transition: opacity 220ms ease; }
+    .said.in { opacity: 1; }
+    .said .word { opacity: 0; transition: opacity 140ms ease-out; }
+    .said .word.in { opacity: 1; }
+    .said .filler { color: #ffb08a; }
+    .pause { display: grid; place-items: center; position: absolute; z-index: 2; right: calc(var(--side) - 14px); bottom: calc(var(--scene) - 212px - 48px); width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--quiet); cursor: pointer; transition: color 160ms ease; }
+    .pause:active svg { transform: scale(.94); }
+  }
+  .pause svg { fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pause .arrow { stroke-width: 1; }
+  .pause .arrow, .pause.off .bars { display: none; }
+  .pause.off .arrow { display: block; }
+  @media (hover: hover) { .pause:hover { color: var(--paper) !important; } }
+  @keyframes word { from { opacity: 0; } }
   /* Only the held key and the ones around it are lit. */
-  .scene :global(.keys) { position: absolute; left: -27px; top: 236px; width: 1042px; -webkit-mask-image: radial-gradient(58% 88% at 7% 66%, #000 26%, #0000); mask-image: radial-gradient(58% 88% at 7% 66%, #000 26%, #0000); }
+  .scene :global(.keys) { position: absolute; left: -27px; top: calc(236px + var(--down)); width: 1042px; -webkit-mask-image: radial-gradient(58% 88% at 7% 66%, #000 26%, #0000); mask-image: radial-gradient(58% 88% at 7% 66%, #000 26%, #0000); }
 
   @media (min-width: 700px) and (max-width: 1099px) {
-    .scene { height: 680px; }
+    .stage { --scene: 680px; }
+    :global(html[data-moves]) .pause { right: auto; left: calc(var(--side) + 450px); }
+    :global(html[data-moves]) .stage { --scene: 740px; --down: 60px; }
     .scene :global(.keys) { width: 1300px; }
   }
   @media (min-width: 1100px) {
@@ -60,11 +107,86 @@ const { hero } = copy;
     h1, h1:lang(de) { font-size: calc(80 * var(--u)); line-height: calc(84 * var(--u)); white-space: nowrap; }
     h1:lang(de) { font-size: calc(72 * var(--u)); line-height: calc(78 * var(--u)); }
     .lead { width: calc(400 * var(--u)); font-size: max(17px, calc(20 * var(--u))); line-height: 1.5; }
-    .scene { position: static; margin: 0; }
+    .scene { position: static; height: auto; margin: 0; }
     .scene :global(.mail) { left: calc(800 * var(--u)); right: auto; top: calc(216 * var(--u)); width: calc(500 * var(--u)); max-width: none; height: calc(280 * var(--u)); }
     .text { padding: calc(30 * var(--u)) calc(34 * var(--u)) 0; font-size: calc(26 * var(--u)); line-height: calc(40 * var(--u)); }
     .listening { left: calc(950 * var(--u)); top: calc(472 * var(--u)); }
+    :global(html[data-moves]) .voice { left: calc(834 * var(--u)); right: auto; top: calc(548 * var(--u)); width: calc(440 * var(--u)); max-width: none; }
+    :global(html[data-moves]) .said { font-size: calc(20 * var(--u)); line-height: calc(31 * var(--u)); }
+    :global(html[data-moves]) .pause { right: auto; bottom: auto; left: calc(1262 * var(--u)); top: calc(502 * var(--u)); }
     .warm { left: calc(-380 * var(--u)); top: calc(600 * var(--u)); width: calc(960 * var(--u)); height: calc(440 * var(--u)); }
     .scene :global(.keys) { left: calc(-30 * var(--u)); top: calc(572 * var(--u)); width: calc(1200 * var(--u)); -webkit-mask-image: radial-gradient(62% 66% at 7% 74%, #000 22%, #0000); mask-image: radial-gradient(62% 66% at 7% 74%, #000 22%, #0000); }
   }
 </style>
+<script>
+  import { sign } from '../../lib/wave';
+  const root = document.documentElement, scene = document.querySelector<HTMLElement>('.hero .scene');
+  if (scene && 'moves' in root.dataset) {
+    const find = <T extends Element = HTMLElement>(what: string) => scene.querySelector<T>(what)!;
+    const all = (what: string, inside: ParentNode = scene) => [...inside.querySelectorAll<HTMLElement>(what)];
+    const keys = find('.keys'), warm = find('.warm'), holder = find('.listening'), bar = find('.bar'), title = find('.head span');
+    const line = find<SVGPathElement>('[data-line]'), cursor = find<SVGPathElement>('[data-cursor]');
+    const button = document.querySelector<HTMLButtonElement>('.hero .pause')!;
+
+    /** When everything happens, in ms from the start of a scene. Letting go to text: 300 ms, as measured in the app. */
+    const PRESS = 700, FOLD = 420;
+    const said = all('.said');
+    const scenes = all('.text').map((text, i) => {
+      const spoken = all('.word', said[i]), written = all('.word', text);
+      let at = PRESS + 420;
+      const speech = spoken.map((word) => { const start = at; at += 120 + word.textContent!.trim().length * 30; return start; });
+      const release = at + 260, inserted = release + 300;
+      const lands = written.map((_, n) => inserted + n * 22);
+      const away = inserted + 1700, gone = lands.at(-1)! + 2900;
+      return { text, said: said[i], spoken, written, speech, release, inserted, lands, away, gone, end: gone + 260 };
+    });
+
+    let now = 0, t = 0, ran = 0, last = 0, seen = false, playing = true, frame = 0;
+    const set = (el: Element, name: string, on: boolean) => { if (el.classList.contains(name) !== on) el.classList.toggle(name, on); };
+    function show() {
+      const s = scenes[now], held = t >= PRESS && t < s.release;
+      scenes.forEach((one, i) => { set(one.text, 'now', i === now); set(one.said, 'now', i === now); });
+      if (title.textContent !== s.text.dataset.title) title.textContent = s.text.dataset.title!;
+      set(keys, 'down', held);
+      set(warm, 'down', held);
+      set(holder, 'in', t >= PRESS + 90 && t < s.away);
+      set(bar, 'done', t >= s.inserted);
+      set(s.said, 'in', t >= PRESS && t < s.release + 120);
+      s.spoken.forEach((word, i) => set(word, 'in', t >= s.speech[i]));
+      s.written.forEach((word, i) => set(word, 'in', t >= s.lands[i]));
+      set(s.text, 'gone', t >= s.gone);
+      if (t < PRESS || t > s.away + 200) return;
+      const fold = Math.min(1, Math.max(0, (t - s.inserted) / FOLD));
+      // Loud while a word is spoken, calm while it writes.
+      const speaks = held && t >= s.speech[0] ? 1 : 0.45;
+      const loud = (part: number) => speaks * (0.62 + 0.24 * Math.sin(t / 196 - part * 3) + 0.14 * Math.sin(t / 115 - part * 5));
+      const drawn = sign(-ran, loud, fold);
+      line.setAttribute('d', drawn.line);
+      cursor.setAttribute('d', drawn.cursor);
+      bar.style.setProperty('--fold', String(drawn.thick));
+      line.style.strokeWidth = String(4.5 + 0.5 * drawn.thick);
+      cursor.style.strokeWidth = String(3.5 + 1.5 * drawn.thick);
+    }
+    function step(time: number) {
+      const ms = Math.min(50, time - last);
+      last = time;
+      t += ms;
+      ran += ms * 0.046;
+      if (t >= scenes[now].end) { t = 0; now = (now + 1) % scenes.length; }
+      show();
+      frame = requestAnimationFrame(step);
+    }
+    const run = () => {
+      cancelAnimationFrame(frame);
+      if (seen && playing) { last = performance.now(); frame = requestAnimationFrame(step); }
+    };
+    show();
+    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; run(); }).observe(scene.querySelector('.mail')!);
+    button.addEventListener('click', () => {
+      playing = !playing;
+      button.classList.toggle('off', !playing);
+      button.ariaLabel = playing ? button.dataset.pause! : button.dataset.play!;
+      run();
+    });
+  }
+</script>

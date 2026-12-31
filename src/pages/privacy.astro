@@ -1,48 +1,39 @@
 ---
 import PlainPage from '../components/PlainPage.astro';
 ---
-<PlainPage lang="en" path="/privacy" title="Privacy Policy | SpeakQuick" heading="Privacy Policy" description="Learn how SpeakQuick protects your privacy. All audio processing happens locally on your Mac.">
-  <p slot="top">Last updated: February 21, 2026</p>
-  <h2>Your Privacy Matters</h2>
-  <p>SpeakQuick processes all audio entirely on your Mac. Your files never leave your device. This policy explains how we handle your data with complete transparency.</p>
-  <h2>Local-Only Processing</h2>
-  <p>SpeakQuick uses OpenAI Whisper models that run locally on your hardware. This means:</p>
+<PlainPage lang="en" path="/privacy" title="Privacy Policy | SpeakQuick" heading="Privacy Policy" description="What SpeakQuick does with your voice, your texts and your data: what stays on your computer, and what goes online." both={{ en: '/privacy', de: '/de/datenschutz' }}>
+  <p slot="top">Your voice never leaves your computer, and we never see your texts. Last updated: December 31, 2026.</p>
+  <h2>Your voice and your texts</h2>
+  <p>SpeakQuick turns speech into text on your own computer. Your voice is never saved and never sent anywhere. If you open a recording, only its name is kept with the text.</p>
+  <p>Your texts are kept on your computer, so you can find them again. In the settings you choose how long: always, a year, a month, a week, or not at all. You can also delete them all there. We never receive them.</p>
+  <h2>When the app goes online</h2>
+  <p>The app sends no usage statistics and no error reports. By itself it goes online for two things:</p>
   <ul>
-    <li>No audio data is uploaded to any server</li>
-    <li>No internet connection is required for transcription</li>
-    <li>Your files remain exclusively on your device</li>
-    <li>No third-party AI service ever receives your content</li>
+    <li><strong>Your licence.</strong> When you enter your key, and then about once a month, the app asks our shop Polar whether the key is valid. It sends the key, and the first time also whether you have a Mac or a Windows PC, with the date. Nothing is sent during the 14 days you try it.</li>
+    <li><strong>Languages you add.</strong> These are downloaded from Hugging Face.</li>
   </ul>
-  <h2>What We Collect</h2>
-  <p>We collect minimal data necessary for the app to function:</p>
+  <p>As with every connection to the internet, these companies see your IP address.</p>
+  <h2>If you connect an AI</h2>
+  <p>SpeakQuick can correct, rewrite or translate your texts with an AI. This is off until you turn it on.</p>
   <ul>
-    <li>License activation status (for purchased licenses)</li>
-    <li>Anonymous usage statistics (number of transcriptions, not the content)</li>
-    <li>Error logs (without file contents or transcription text)</li>
-    <li>App preferences stored locally on your Mac</li>
+    <li>An AI that runs on your own computer, such as Apple’s, sends nothing out.</li>
+    <li>If you connect your own account, for example with OpenAI or Anthropic, or pick a model that Ollama runs on its servers, the texts to be changed go straight to that company, together with words from your own word list that appear in them. Your voice never does. That company’s privacy policy applies there. We don’t receive any of it.</li>
   </ul>
-  <h2>What We Do Not Collect</h2>
-  <ul>
-    <li>Audio or video file contents</li>
-    <li>Transcription output text</li>
-    <li>File names or file paths</li>
-    <li>Speaker identification data</li>
-  </ul>
-  <h2>Data Security</h2>
-  <ul>
-    <li>All processing happens on-device using Apple Silicon optimizations</li>
-    <li>License keys are stored securely in macOS Keychain</li>
-    <li>No cloud storage or remote databases are involved</li>
-  </ul>
-  <h2>Your Rights</h2>
-  <p>You have the right to:</p>
-  <ul>
-    <li>Delete all app data at any time by removing SpeakQuick</li>
-    <li>Request information about data processing</li>
-    <li>Opt out of anonymous usage statistics in the app settings</li>
-  </ul>
-  <h2>Contact</h2>
-  <p>If you have questions about this Privacy Policy, contact us at: <a href="mailto:support@speakquick.app">support@speakquick.app</a></p>
-  <h2>Changes to This Policy</h2>
-  <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the “Last updated” date.</p>
+  <p>The key of your AI account is kept in the Keychain of your Mac or the Credential Manager of Windows.</p>
+  <h2>When you buy SpeakQuick</h2>
+  <p>You buy SpeakQuick from Polar (Polar Software, Inc., USA), which sells it for us, takes the payment and sends the invoice. We see your name, your email address, your billing address and what you bought, but not your card number. We use this to give you your licence, to help you and to pay you back if you ask (Art. 6(1)(b) GDPR). We keep it for as long as your licence is valid and the law asks us to keep business records. How Polar uses your data is in <a href="https://polar.sh/legal/privacy">its privacy policy</a>.</p>
+  <h2>When you visit this website</h2>
+  <p>We count visits with OpenPanel (OpenPanel AB, Sweden), to see which pages are useful. It records the page, the page you came from, your browser, operating system and kind of device, your country, region and city, and which buttons are clicked. It sets no cookies. It uses your IP address for a moment to work out the city and a code that changes every day, and doesn’t store it. The data is stored in Germany. We rely on our interest in improving the website (Art. 6(1)(f) GDPR).</p>
+  <p>The website and the installers are delivered by Vercel and Cloudflare, both from the USA. They have to process your IP address to send you a page and to fend off attacks (Art. 6(1)(f) GDPR).</p>
+  <h2>When you write to us</h2>
+  <p>We use your email and your address to answer you, and keep them for as long as that takes (Art. 6(1)(b) and (f) GDPR).</p>
+  <h2>Companies outside the EU</h2>
+  <p>Polar, Vercel, Cloudflare and Hugging Face can process data in the USA, where data protection differs from the EU.</p>
+  <h2>If you have the older Mac app</h2>
+  <p>The Mac app we offered until the end of 2026 also works on your Mac only, and never sends recordings or texts. Unlike the new app, it sends anonymous usage statistics, such as the number of transcriptions, and error reports without any texts. You can turn the statistics off in its settings.</p>
+  <h2>Your rights</h2>
+  <p>You can ask us what we know about you, and have it corrected, deleted, limited or handed over to you. You can object to us using it. You can also complain to a data protection authority, in the Netherlands the Autoriteit Persoonsgegevens, or the one where you live.</p>
+  <h2>Who is responsible</h2>
+  <p>Josef Moucachen<br />Overhoeksplein 3<br />1031KS Amsterdam<br />Netherlands<br /><a href="mailto:support@speakquick.app">support@speakquick.app</a></p>
+  <p>If something changes, we update this page and the date at the top.</p>
 </PlainPage>

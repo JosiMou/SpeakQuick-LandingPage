@@ -10,11 +10,13 @@ export interface Copy {
   title: string;
   description: string;
   nav: Record<'how' | 'privacy' | 'price' | 'questions' | 'blog' | 'download' | 'menu' | 'other', string>;
-  buttons: Record<'windows' | 'mac' | 'phone' | 'missing' | 'mailSubject', string>;
+  buttons: Record<'windows' | 'windowsSoon' | 'mac' | 'phone' | 'missing' | 'mailSubject', string>;
   bar: { listening: string; long: Both };
   hero: {
     kind: string; title: Lines; lead: Both; terms: string;
-    mail: Record<'title' | 'text', string>;
+    /** What is said, and what SpeakQuick writes. They take turns. */
+    scenes: { title: string; said: string; text: string }[];
+    pause: string; play: string;
   };
   said: {
     title: Lines;
