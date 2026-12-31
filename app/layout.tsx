@@ -19,7 +19,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.speakquick.app";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://speakquick.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

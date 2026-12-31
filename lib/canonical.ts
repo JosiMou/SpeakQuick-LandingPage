@@ -3,7 +3,7 @@
  * across metadata, JSON-LD schemas, and sitemap.
  */
 
-const DEFAULT_SITE_URL = 'https://www.speakquick.app'
+const DEFAULT_SITE_URL = 'https://speakquick.app'
 
 /**
  * Get the site URL from environment or fallback to default.

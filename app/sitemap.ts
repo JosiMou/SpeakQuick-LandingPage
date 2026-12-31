@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 export const dynamic = 'force-static'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.speakquick.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://speakquick.app'
 
 function getBaseUrl(): string {
   return SITE_URL.endsWith('/') ? SITE_URL.slice(0, -1) : SITE_URL
