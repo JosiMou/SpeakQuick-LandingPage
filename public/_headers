@@ -5,3 +5,7 @@
   Strict-Transport-Security: max-age=63072000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# The test address is not for Google
+https://:name.:account.workers.dev/*
+  X-Robots-Tag: noindex

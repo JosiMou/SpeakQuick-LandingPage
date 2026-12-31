@@ -2,7 +2,10 @@
   // The site is only files: no server code runs. Nothing here goes live by itself, see README.md.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "speakquick-site",
+  "account_id": "25666d8899c57bc170ab25d435445058",
   "compatibility_date": "2026-12-01",
+  // The test address. Google is told to leave it out, see public/_headers.
+  "workers_dev": true,
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
