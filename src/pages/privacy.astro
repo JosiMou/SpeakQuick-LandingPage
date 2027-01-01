@@ -2,22 +2,25 @@
 import PlainPage from '../components/PlainPage.astro';
 ---
 <PlainPage lang="en" path="/privacy" title="Privacy Policy | SpeakQuick" heading="Privacy Policy" description="What SpeakQuick does with your voice, your texts and your data: what stays on your computer, and what goes online." both={{ en: '/privacy', de: '/de/datenschutz' }}>
-  <p slot="top">Your voice never leaves your computer, and we never see your texts. Last updated: December 31, 2026.</p>
+  <p slot="top">Your voice never leaves your computer, and we never see your texts. Last updated: January 1, 2027.</p>
   <h2>Your voice and your texts</h2>
-  <p>SpeakQuick turns speech into text on your own computer. Your voice is never saved and never sent anywhere. If you open a recording, only its name is kept with the text.</p>
+  <p>SpeakQuick turns speech into text on your own computer. Your voice is never saved and never sent anywhere. Of a recording, only its name and length are kept with the text, and a title or a summary if you add one.</p>
   <p>Your texts are kept on your computer, so you can find them again. In the settings you choose how long: always, a year, a month, a week, or not at all. You can also delete them all there. We never receive them.</p>
   <h2>When the app goes online</h2>
-  <p>The app sends no usage statistics and no error reports. By itself it goes online for two things:</p>
+  <p>The app sends no usage statistics and no error reports. By itself it goes online for three things:</p>
   <ul>
     <li><strong>Your licence.</strong> When you enter your key, and then about once a month, the app asks our shop Polar whether the key is valid. It sends the key, and the first time also whether you have a Mac or a Windows PC, with the date. Nothing is sent during the 14 days you try it.</li>
     <li><strong>Languages you add.</strong> These are downloaded from Hugging Face.</li>
+    <li><strong>The built-in AI, if you want it.</strong> It is downloaded from Hugging Face too, once.</li>
   </ul>
   <p>As with every connection to the internet, these companies see your IP address.</p>
-  <h2>If you connect an AI</h2>
-  <p>SpeakQuick can correct, rewrite or translate your texts with an AI. This is off until you turn it on.</p>
+  <h2>The built-in AI</h2>
+  <p>SpeakQuick has an AI of its own that tidies up what you said. It is off until you say yes, in the introduction or on the AI page of the app. Then it is downloaded: 484 MB for English (S1-mini by Superwhisper), and 639 MB for German, Spanish and French (Spokenly Cleanup 1 by Spokenly). It runs on your computer and sends nothing out. You can remove it again on the AI page.</p>
+  <h2>If you connect another AI</h2>
+  <p>With an AI that you connect, SpeakQuick can also rewrite or translate your texts and summarise recordings. This is off until you turn it on.</p>
   <ul>
     <li>An AI that runs on your own computer, such as Apple’s, sends nothing out.</li>
-    <li>If you connect your own account, for example with OpenAI or Anthropic, or pick a model that Ollama runs on its servers, the texts to be changed go straight to that company, together with words from your own word list that appear in them. Your voice never does. That company’s privacy policy applies there. We don’t receive any of it.</li>
+    <li>If you connect your own account, for example with OpenAI or Anthropic, or pick a model that Ollama runs on its servers, the texts to be changed go straight to that company, together with words from your own word list that appear in them. If you ask for a summary of a recording, its whole text goes there too. Your voice never does. That company’s privacy policy applies there. We don’t receive any of it.</li>
   </ul>
   <p>The key of your AI account is kept in the Keychain of your Mac or the Credential Manager of Windows.</p>
   <h2>When you buy SpeakQuick</h2>

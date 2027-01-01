@@ -54,22 +54,22 @@ export const en: Copy = {
   recordings: {
     title: ['Turn recordings', 'into text.'],
     text: 'Drop in a voice memo, an interview or a video. An hour of speech takes about 75 seconds on an M5 Mac, and the file stays on your computer.',
-    formats: 'Opens m4a, mp3, wav, flac, ogg, mp4, mov and more. A longer pause starts a new paragraph. It doesn’t mark who is speaking.',
+    formats: 'Opens m4a, mp3, wav, flac, ogg, mp4, mov and more. A longer pause starts a new paragraph. You can save the text as a Word file or PDF. It doesn’t mark who is speaking.',
     files: [['Interview with Jonas.m4a', 'Sound, 42:10'], ['Lecture 4.mp3', 'Sound, 1:28:05'], ['Mum’s birthday.mov', 'Video, 6:20']],
     window: 'Interview with Jonas',
     speech: ['How did you end up building boats? Your family had a bakery.', 'By accident, really. A customer needed a hand with an old dinghy, and I said I’d come by for one afternoon. I stayed the whole summer.', 'And the bakery?', 'My sister runs it now. She’s better at getting up at three in the morning than I ever was. I still bring the bread to the yard on Fridays, so nobody there complains.'],
   },
   ai: {
     title: ['Casual in chats.', 'Formal in emails.'],
-    text: 'Connect an AI and it tidies up what you said. Pick a tone for each app, or have it written in another language.',
+    text: 'The built-in AI tidies up what you said, for free. Connect another one to pick a tone for each app, or have it written in another language.',
     quote: [['“'], ['Um, so', true], [' I think '], ['we should,', true], [' we should meet on '], ['Tuesday, no, wait,', true], [' Wednesday at three.”']],
     mail: { title: 'Re: Plans for the kitchen', text: 'I suggest that we meet on Wednesday at three o’clock.' },
     chat: { title: 'Mira', them: 'When do we look at the tiles?', you: 'How about we meet on Wednesday at three?' },
     other: { title: 'Obra de la cocina', text: 'Creo que deberíamos vernos el miércoles a las tres.', lang: 'es' },
     tones: [['Emails', 'Formal'], ['Chats', 'Friendly'], ['Browser', 'Spanish']],
     note: {
-      win: 'It’s off until you choose an AI. Free ones run on your computer: Ollama or LM Studio. Or use your own account at OpenAI or Anthropic. Then your texts go there, your voice never does.',
-      mac: 'It’s off until you choose an AI. Free ones run on your computer: Apple’s (macOS 26), Ollama or LM Studio. Or use your own account at OpenAI or Anthropic. Then your texts go there, your voice never does.',
+      win: 'It’s off until you choose an AI. The built-in one is downloaded once (484 MB for English) and runs on your computer, in English, German, Spanish and French. A few low-cost PCs can’t run it. For tones and translation, free ones run there too: Ollama or LM Studio. Or use your own account at OpenAI or Anthropic. Then your texts go there, your voice never does.',
+      mac: 'It’s off until you choose an AI. The built-in one is downloaded once (484 MB for English) and runs on your computer, in English, German, Spanish and French. For tones and translation, free ones run there too: Apple’s (macOS 26), Ollama or LM Studio. Or use your own account at OpenAI or Anthropic. Then your texts go there, your voice never does.',
     },
   },
   small: {
@@ -95,12 +95,12 @@ export const en: Copy = {
   },
   privacy: {
     title: ['Your voice stays', 'on your computer.'],
-    text: 'SpeakQuick turns speech into text right on your computer, even without internet. Your texts stay there too, unless you connect an AI of your own to tidy them up.',
+    text: 'SpeakQuick turns speech into text right on your computer, even without internet. Your texts stay there too, unless you connect an online AI of your own.',
     report: { title: 'Report, week 52', text: 'The internet’s been down since nine, so you’ll get this a bit later. The heating on the second floor is done, the third floor follows on Monday.', offline: 'No internet' },
     facts: [
       ['Your voice is never saved', 'It’s used to write the text, and then it’s gone.'],
       ['No account', 'Download it and start talking. You don’t even give us your email.'],
-      ['Online about once a month', 'To check your licence, and once when you add a language. Your texts only go online if you connect an online AI.'],
+      ['Online about once a month', 'To check your licence, and once when you add a language or the built-in AI. Your texts only go online if you connect an online AI.'],
     ],
   },
   price: {

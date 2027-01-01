@@ -54,22 +54,22 @@ export const de: Copy = {
   recordings: {
     title: ['Aus Aufnahmen', 'wird Text.'],
     text: 'Zieh eine Sprachmemo, ein Interview oder ein Video hinein. Für eine Stunde Sprache braucht ein M5-Mac etwa 75 Sekunden, und die Datei bleibt auf deinem Computer.',
-    formats: 'Öffnet m4a, mp3, wav, flac, ogg, mp4, mov und mehr. Nach einer längeren Pause beginnt ein neuer Absatz. Wer gerade spricht, steht nicht dabei.',
+    formats: 'Öffnet m4a, mp3, wav, flac, ogg, mp4, mov und mehr. Nach einer längeren Pause beginnt ein neuer Absatz. Den Text kannst du als Word-Datei oder PDF speichern. Wer gerade spricht, steht nicht dabei.',
     files: [['Interview mit Jonas.m4a', 'Ton, 42:10'], ['Vorlesung 4.mp3', 'Ton, 1:28:05'], ['Mamas Geburtstag.mov', 'Video, 6:20']],
     window: 'Interview mit Jonas',
     speech: ['Wie bist du zum Bootsbau gekommen? Deine Familie hatte doch eine Bäckerei.', 'Durch Zufall. Ein Kunde brauchte Hilfe mit einem alten Ruderboot, und ich habe gesagt, ich komme mal einen Nachmittag vorbei. Geblieben bin ich den ganzen Sommer.', 'Und die Bäckerei?', 'Die macht jetzt meine Schwester. Um drei Uhr aufstehen konnte sie schon immer besser als ich. Freitags bringe ich noch Brot mit in die Werft, da beschwert sich keiner.'],
   },
   ai: {
     title: ['Locker im Chat.', 'Förmlich per E-Mail.'],
-    text: 'Verbinde eine KI, und sie räumt auf, was du gesagt hast. Wähle für jede App einen Ton, oder lass sie in einer anderen Sprache schreiben.',
+    text: 'Die eingebaute KI räumt kostenlos auf, was du gesagt hast. Verbinde eine andere, und du wählst für jede App einen Ton oder lässt sie in einer anderen Sprache schreiben.',
     quote: [['„'], ['Ähm, also', true], [' ich glaube, '], ['wir sollten,', true], [' wir sollten uns am '], ['Dienstag, nein, warte,', true], [' Mittwoch um drei treffen.“']],
     mail: { title: 'AW: Pläne für die Küche', text: 'Ich schlage vor, dass wir uns am Mittwoch um drei Uhr treffen.' },
     chat: { title: 'Mira', them: 'Wann schauen wir uns die Fliesen an?', you: 'Wollen wir uns am Mittwoch um drei treffen?' },
     other: { title: 'Obra de la cocina', text: 'Creo que deberíamos vernos el miércoles a las tres.', lang: 'es' },
     tones: [['E-Mails', 'förmlich'], ['Chats', 'freundlich'], ['Browser', 'Spanisch']],
     note: {
-      win: 'Das ist aus, bis du eine KI auswählst. Kostenlos und auf deinem Computer laufen Ollama und LM Studio. Oder du nimmst dein eigenes Konto bei OpenAI oder Anthropic. Dann gehen deine Texte dorthin, deine Stimme nie.',
-      mac: 'Das ist aus, bis du eine KI auswählst. Kostenlos und auf deinem Computer laufen die von Apple (macOS 26), Ollama und LM Studio. Oder du nimmst dein eigenes Konto bei OpenAI oder Anthropic. Dann gehen deine Texte dorthin, deine Stimme nie.',
+      win: 'Das ist aus, bis du eine KI auswählst. Die eingebaute lädst du einmal herunter (639 MB für Deutsch), dann läuft sie auf deinem Computer. Sie kann Deutsch, Englisch, Spanisch und Französisch, am besten Englisch. Auf ein paar günstigen PCs läuft sie nicht. Auch für Ton und Übersetzung gibt es kostenlose auf deinem Computer: Ollama und LM Studio. Oder du nimmst dein eigenes Konto bei OpenAI oder Anthropic. Dann gehen deine Texte dorthin, deine Stimme nie.',
+      mac: 'Das ist aus, bis du eine KI auswählst. Die eingebaute lädst du einmal herunter (639 MB für Deutsch), dann läuft sie auf deinem Computer. Sie kann Deutsch, Englisch, Spanisch und Französisch, am besten Englisch. Auch für Ton und Übersetzung gibt es kostenlose auf deinem Computer: die von Apple (macOS 26), Ollama und LM Studio. Oder du nimmst dein eigenes Konto bei OpenAI oder Anthropic. Dann gehen deine Texte dorthin, deine Stimme nie.',
     },
   },
   small: {
@@ -95,12 +95,12 @@ export const de: Copy = {
   },
   privacy: {
     title: ['Deine Stimme bleibt', 'auf deinem Computer.'],
-    text: 'SpeakQuick macht direkt auf deinem Computer aus Sprache Text, auch ohne Internet. Deine Texte bleiben ebenfalls dort, außer du verbindest eine eigene KI, die sie überarbeitet.',
+    text: 'SpeakQuick macht direkt auf deinem Computer aus Sprache Text, auch ohne Internet. Deine Texte bleiben ebenfalls dort, außer du verbindest eine eigene Online-KI.',
     report: { title: 'Bericht, Woche 52', text: 'Seit neun ist das Internet weg, deshalb kommt das hier etwas später. Die Heizung im zweiten Stock ist fertig, der dritte Stock folgt am Montag.', offline: 'Kein Internet' },
     facts: [
       ['Deine Stimme wird nie gespeichert', 'Aus ihr wird der Text, und dann ist sie weg.'],
       ['Kein Konto', 'Herunterladen und lossprechen. Nicht mal deine E-Mail-Adresse brauchen wir.'],
-      ['Etwa einmal im Monat online', 'Um deine Lizenz zu prüfen, und einmal, wenn du eine Sprache hinzufügst. Deine Texte gehen nur ins Netz, wenn du eine Online-KI verbindest.'],
+      ['Etwa einmal im Monat online', 'Um deine Lizenz zu prüfen, und einmal, wenn du eine Sprache oder die eingebaute KI hinzufügst. Deine Texte gehen nur ins Netz, wenn du eine Online-KI verbindest.'],
     ],
   },
   price: {
