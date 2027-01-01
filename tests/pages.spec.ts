@@ -112,7 +112,7 @@ for (const width of [360, 768, 1024, 1100, 1440, 1920]) {
     page.on('pageerror', (error) => errors.push(String(error)));
     page.on('response', (answer) => { if (answer.status() >= 400) errors.push(`${answer.status()} ${answer.url()}`); });
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/de', '/blog', '/de/blog', ARTICLE, '/blog/transcription-software-mac', '/de/blog/wispr-flow-alternativen', '/de/blog/word-diktierfunktion', '/de/blog/getting-started-with-speakquick', '/privacy', '/de/datenschutz', '/de/impressum', '/thank-you']) {
+    for (const path of ['/', '/de', '/blog', '/de/blog', ARTICLE, '/blog/transcription-software-mac', '/blog/wispr-flow-alternatives', '/de/blog/wispr-flow-alternativen', '/de/blog/word-diktierfunktion', '/de/blog/getting-started-with-speakquick', '/privacy', '/de/datenschutz', '/de/impressum', '/thank-you']) {
       await page.goto(path);
       expect(await page.evaluate(() => [document.documentElement, document.body].map((e) => e.scrollWidth - innerWidth).filter((more) => more > 0)), path).toEqual([]);
     }
