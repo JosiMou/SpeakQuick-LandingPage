@@ -1,9 +1,10 @@
 ---
 import type { Copy } from '../../copy/types';
+import Bar from '../Bar.astro';
 import Cursor from '../Cursor.astro';
 import Window from '../Window.astro';
 interface Props { copy: Copy }
-const { speed } = Astro.props.copy;
+const { bar, speed } = Astro.props.copy;
 ---
 <section class="speed">
   <div class="stage">
@@ -13,7 +14,7 @@ const { speed } = Astro.props.copy;
     </div>
     <div class="spoken">
       <h3>{speed.spoken}</h3>
-      <Window title={speed.window} day><p class="text"><span data-spoken>{speed.message}</span> <Cursor size={1} paper /></p></Window>
+      <Window title={speed.window} day><p class="text" data-spoken>{speed.message} <Cursor size={1} paper /></p><div class="listens"><Bar>{bar.listening}</Bar></div></Window>
     </div>
     <div class="typed">
       <h3>{speed.typed}</h3>
@@ -31,6 +32,10 @@ const { speed } = Astro.props.copy;
   .text { padding: 20px 20px 26px; font-size: 21px; line-height: 31px; letter-spacing: -.01em; min-height: 108px; }
   .typed .text { min-height: 78px; }
   .text :global(.cursor) { display: inline-block; vertical-align: .35em; }
+  /* While the person speaks, the bar listens where the words will be. */
+  .listens { display: none; position: absolute; inset: 0; align-items: center; padding: 0 20px; }
+  .waiting { visibility: hidden; }
+  .waiting + .listens { display: flex; }
   i { display: inline-block; width: 2px; height: 1.15em; margin-left: 3px; vertical-align: -.2em; background: var(--quiet); }
   @media (min-width: 1100px) {
     .stage { position: relative; display: block; width: calc(1440 * var(--u)); height: calc(770 * var(--u)); margin: auto; padding: calc(110 * var(--u)) calc(72 * var(--u)) 0; }
@@ -43,6 +48,7 @@ const { speed } = Astro.props.copy;
     .typed { left: calc(748 * var(--u)); top: calc(396 * var(--u)); width: calc(620 * var(--u)); }
     .text, .typed .text { padding: calc(28 * var(--u)) calc(32 * var(--u)); font-size: calc(28 * var(--u)); line-height: calc(40 * var(--u)); min-height: calc(150 * var(--u)); }
     .typed .text { min-height: calc(100 * var(--u)); }
+    .listens { padding: 0 calc(32 * var(--u)); }
   }
 </style>
 <script>
@@ -53,7 +59,7 @@ const { speed } = Astro.props.copy;
   const start = spoken.getBoundingClientRect().top;
   if (start > innerHeight && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const text = typed.textContent!, seconds = 4;
-    spoken.style.visibility = 'hidden';
+    spoken.classList.add('waiting');
     typed.textContent = '';
     new IntersectionObserver(([entry], watch) => {
       if (!entry.isIntersecting) return;
@@ -63,7 +69,7 @@ const { speed } = Astro.props.copy;
         const part = Math.min(1, (now - began) / 1000 / seconds);
         typed.textContent = text.slice(0, Math.round(text.length * part));
         if (part < 1) return void requestAnimationFrame(step);
-        spoken.style.visibility = '';
+        spoken.classList.remove('waiting');
       };
       requestAnimationFrame(step);
     }, { threshold: 0.6 }).observe(spoken.closest('.window')!);

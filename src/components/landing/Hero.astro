@@ -65,7 +65,8 @@ const filler = /^(um|uh|ähm|äh)$/;
   .text:not(.first) { display: none; }
   .voice { display: none; }
   .pause { display: none; }
-  :global(html[data-moves]) {
+  /* Astro does not scope what is inside a :global() block: without .hero this hides every .text on the page. */
+  :global(html[data-moves] .hero) {
     .text, .said { display: none; }
     .text.now, .said.now { display: block; }
     .text { transition: opacity 200ms ease; }

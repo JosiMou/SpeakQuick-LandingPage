@@ -61,6 +61,35 @@ test('the picture at the top tells its story, and can be stopped', async ({ page
   await expect(page.locator('.hero .head span')).toHaveText('Saturday');
 });
 
+test('movement at the top hides nothing on the rest of the page', async ({ page }) => {
+  // Every section has the same height with and without movement: a hidden text makes its window collapse.
+  const sections = () => page.locator('section:not(.hero)').evaluateAll((all) => all.map((one) =>
+    [one.className, ...[one, ...one.querySelectorAll('.window, .window .body > :not(.listens)')].map((part) => Math.round(part.getBoundingClientRect().height))].join(' ')));
+  for (const width of [390, 1440]) for (const path of ['/', '/de']) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(path);
+    const still = await sections();
+    expect(still.length).toBeGreaterThan(5);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(path);
+    await expect(page.locator('html')).toHaveAttribute('data-moves');
+    expect(await sections(), `${path} at ${width}px`).toEqual(still);
+  }
+});
+
+test('the spoken message comes at once after four seconds', async ({ page }) => {
+  await page.goto('/');
+  const spoken = page.locator('.speed .spoken .text'), bar = page.locator('.speed .listens');
+  await expect(spoken).toBeHidden();
+  await page.locator('.speed').scrollIntoViewIfNeeded();
+  await page.locator('.speed .spoken').scrollIntoViewIfNeeded();
+  await expect(bar).toBeVisible();
+  await expect(spoken).toBeVisible({ timeout: 8000 });
+  await expect(bar).toBeHidden();
+  await expect(page.locator('.speed .typed .text')).toHaveText(/^I’m running ten min$/);
+});
+
 test('without movement the text is simply there', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
