@@ -67,6 +67,6 @@ const draw = async (html, selector) => {
 };
 for (const [name, html] of Object.entries(covers))
   await (await draw(`<div class="cover">${html}</div>`, '.cover')).jpeg({ quality: 88, mozjpeg: true }).toFile(new URL(`src/assets/covers/${name}.jpg`, root).pathname);
-for (const [name, title, keyboard] of [['og-image', 'Type with<br>your voice.', windows], ['og-image-de', 'Sprich, statt<br>zu tippen.', windowsDe]])
+for (const [name, title, keyboard] of [['og-image', 'Type by voice.<br>Pay once.', windows], ['og-image-de', 'Diktieren<br>ohne Abo.', windowsDe]])
   await (await draw(share(title, keyboard), '.share')).resize(1200).png({ palette: true, quality: 90 }).toFile(new URL(`public/${name}.png`, root).pathname);
 await browser.close();

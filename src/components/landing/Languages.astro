@@ -1,6 +1,6 @@
 ---
 import type { Copy } from '../../copy/types';
-import { languages, type Kind } from '../../lib/languages';
+import { languages } from '../../lib/languages';
 interface Props { copy: Copy }
 const { lang, languages: { title, text, legend } } = Astro.props.copy;
 const all = languages.map((one) => ({ name: one[lang], kind: one.kind })).sort((a, b) => a.name.localeCompare(b.name, lang));
@@ -11,9 +11,9 @@ const all = languages.map((one) => ({ name: one[lang], kind: one.kind })).sort((
     <p>{text}</p>
   </div>
   <ul>
-    {all.map(({ name, kind }) => <li class={kind}>{name}{kind && <span class="hidden"> ({legend[kind][1]})</span>}</li>)}
+    {all.map(({ name, kind }) => <li class:list={{ start: kind === 'start' }}>{name}</li>)}
   </ul>
-  <p class="legend" aria-hidden="true">{(Object.keys(legend) as Kind[]).map((kind) => <span><b class={kind}>{legend[kind][0]}</b>: {legend[kind][1]}</span>)}</p>
+  <p class="legend"><b class="start">{legend[0]}</b>: {legend[1]}</p>
 </section>
 <style>
   .languages { padding: 72px var(--side); background: var(--paper); color: var(--ink-text); }
@@ -22,11 +22,9 @@ const all = languages.map((one) => ({ name: one[lang], kind: one.kind })).sort((
   ul { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 32px 0; list-style: none; color: var(--ink); font-size: 18px; line-height: 31px; letter-spacing: -.01em; }
   li { position: relative; white-space: nowrap; }
   .start { color: var(--cursor-on-paper); }
-  .untested { color: #786d64; }
-  .mistakes { color: var(--ink); text-decoration: underline dotted 2px var(--cursor-on-paper); text-underline-offset: .22em; }
-  .legend { display: flex; flex-direction: column; gap: 4px; font-size: 17px; line-height: 27px; }
+  .legend { font-size: 17px; line-height: 27px; }
   b { font-weight: 600; }
-  @media (min-width: 700px) { .legend { flex-direction: row; gap: 40px; } ul { font-size: 20px; line-height: 35px; gap: 4px 20px; } }
+  @media (min-width: 700px) { ul { font-size: 20px; line-height: 35px; gap: 4px 20px; } }
   @media (min-width: 1100px) {
     .languages { padding: calc(112 * var(--u)) var(--edge); }
     .words { flex-direction: row; justify-content: space-between; gap: 0; max-width: none; font-size: max(17px, calc(20 * var(--u))); line-height: 1.6; }

@@ -7,7 +7,7 @@ const ARTICLE = '/blog/best-dictation-software-for-mac';
 
 test.beforeEach(({ page }) => page.route(/openpanel/, (route) => route.abort()));
 
-for (const [name, userAgent, first, keys] of [['Windows', WINDOWS, process.env.PUBLIC_DOWNLOAD_WINDOWS ? 'Download for Windows' : 'Windows: coming soon', 'Hold two keys'], ['Mac', MAC, 'Download for Mac', 'Hold one key']] as const) {
+for (const [name, userAgent, first, keys] of [['Windows', WINDOWS, process.env.PUBLIC_DOWNLOAD_WINDOWS ? 'Download for Windows' : 'Windows: coming soon', 'Hold Ctrl \\+ Win'], ['Mac', MAC, 'Download for Mac', 'Hold Fn']] as const) {
   test.describe(name, () => {
     test.use({ userAgent });
     test('gets its own button first and its own keys', async ({ page }) => {
